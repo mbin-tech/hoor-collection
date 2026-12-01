@@ -1,178 +1,401 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>حور کالکشن | پوشاک زنانه اسپرت</title>
+
 <link rel="icon" type="image/jpeg" href="logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+
+<style>
+/* ===== اصلاح ورود به فروشگاه ===== */
+#landing-page {
+    z-index: 9999;
+    position: relative;
+}
+
+#main-page {
+    display: none;
+}
+
+#landing-page.hide {
+    display: none !important;
+}
+
+/* ===== پرداخت کارت به کارت ===== */
+.payment-card {
+    border: 1px solid #efd6df;
+    background: #fffafb;
+    border-radius: 16px;
+    padding: 18px;
+    margin-top: 15px;
+}
+
+.payment-card-number {
+    direction: ltr;
+    text-align: center;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    background: #fff;
+    border: 1px dashed #dba6b7;
+    border-radius: 12px;
+    padding: 15px 8px;
+    margin: 12px 0;
+    color: #a85d73;
+}
+
+.payment-card-owner {
+    text-align: center;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.copy-card-btn {
+    width: 100%;
+    background: #f5e4eb;
+    color: #a85d73;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.receipt-upload-box {
+    border: 2px dashed #dba6b7;
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+    background: #fffafb;
+    margin-top: 15px;
+}
+
+.receipt-upload-box input {
+    width: 100%;
+    margin-top: 15px;
+}
+
+.receipt-preview {
+    max-width: 100%;
+    max-height: 300px;
+    border-radius: 12px;
+    margin-top: 15px;
+    display: none;
+}
+
+.receipt-submit-btn {
+    width: 100%;
+    border: none;
+    background: #a85d73;
+    color: white;
+    padding: 16px;
+    border-radius: 13px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    margin-top: 18px;
+    cursor: pointer;
+}
+
+.receipt-submit-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.payment-warning {
+    background: #fff4f1;
+    color: #9c5145;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 2;
+    margin-top: 15px;
+}
+
+#cardPaymentSection {
+    display: none;
+}
+
+#receiptStatus {
+    text-align: center;
+    margin-top: 12px;
+    font-size: 13px;
+}
+</style>
 </head>
+
 <body>
 
 <!-- ===== LANDING PAGE ===== -->
 <div id="landing-page">
     <div class="landing-box">
+
         <div class="landing-logo-wrap">
-            <img src="logo.jpg" alt="حور کالکشن" onerror="this.parentElement.innerHTML='<span style=\'font-size:26px;font-weight:800;color:#A85D73;font-family:serif;\'>Hoor</span>'">
+            <img src="logo.jpg" alt="حور کالکشن"
+            onerror="this.parentElement.innerHTML='<span style=\'font-size:26px;font-weight:800;color:#A85D73;font-family:serif;\'>Hoor</span>'">
         </div>
+
         <h1 class="landing-title">حور کالکشن</h1>
+
         <p class="landing-sub">
             <span class="sub-line">پروانه‌ای برای بال‌های تو</span>
             <span class="sub-line small">پوشاک زنانه اسپرت با طعم لطافت</span>
         </p>
-        <button class="enter-btn" type="button"
-onclick="goToShop()">
-ورود به فروشگاه
+
+        <button class="enter-btn" type="button" onclick="goToShop()">
+            ورود به فروشگاه
         </button>
+
+    </div>
 </div>
 
 <!-- ===== MAIN PAGE ===== -->
 <div id="main-page">
+
     <header class="site-header">
+
         <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
         <div class="header-logo-wrap">
-            <img src="logo.jpg" alt="حور" onerror="this.parentElement.innerHTML='<span style=\'font-size:18px;font-weight:800;color:#A85D73;font-family:serif;\'>Hoor</span>'">
+            <img src="logo.jpg" alt="حور"
+            onerror="this.parentElement.innerHTML='<span style=\'font-size:18px;font-weight:800;color:#A85D73;font-family:serif;\'>Hoor</span>'">
         </div>
+
         <div class="header-actions">
-            <button class="icon-btn" onclick="openFavorites()"><span class="heart-icon">♡</span></button>
+            <button class="icon-btn" onclick="openFavorites()">
+                <span class="heart-icon">♡</span>
+            </button>
+
             <button class="icon-btn" onclick="openCart()">
                 <span class="bag-icon">🛍</span>
                 <span class="badge" id="cartBadge" style="display:none;">0</span>
             </button>
         </div>
+
     </header>
 
     <div id="sideMenu" class="side-menu">
+
         <div class="menu-header">
             <div class="menu-logo-wrap">
-                <img src="logo.jpg" alt="حور" onerror="this.parentElement.innerHTML='<span style=\'font-size:16px;font-weight:800;color:#A85D73;font-family:serif;\'>Hoor</span>'">
+                <img src="logo.jpg" alt="حور"
+                onerror="this.parentElement.innerHTML='<span style=\'font-size:16px;font-weight:800;color:#A85D73;font-family:serif;\'>Hoor</span>'">
             </div>
+
             <button onclick="toggleMenu()">✕</button>
         </div>
+
         <button onclick="openUserAccount()">👤 <span>حساب کاربری</span></button>
         <button onclick="openOrders()">📦 <span>سفارشات من</span></button>
         <button onclick="openFavorites()">❤️ <span>علاقه‌مندی‌ها</span></button>
+
         <div class="menu-divider"></div>
+
         <button onclick="openContact()">📞 <span>تماس با ما</span></button>
         <button onclick="openAbout()">ℹ️ <span>درباره حور</span></button>
         <button type="button" onclick="openPage('rulesPage')">📋 <span>قوانین و مقررات</span></button>
         <button onclick="openInstagram()">📱 <span>اینستاگرام</span></button>
+
     </div>
 
     <div id="menuOverlay" class="menu-overlay" onclick="toggleMenu()"></div>
 
+    <!-- جستجو -->
     <div class="search-section">
+
         <img src="butterfly.png" class="search-butterfly" alt="">
-        <input type="text" class="search-input" id="searchInput" placeholder="جستجو در محصولات..." oninput="searchProducts()">
+
+        <input type="text"
+        class="search-input"
+        id="searchInput"
+        placeholder="جستجو در محصولات..."
+        oninput="searchProducts()">
+
         <div id="searchResults" class="search-results"></div>
+
     </div>
 
+    <!-- اسلایدر -->
     <section class="hero-slider">
+
         <div class="slides-wrapper" id="sliderWrapper">
+
             <div class="slide slide-1">
                 <div class="slide-content">
                     <h2>کالکشن جدید</h2>
                     <p>پوشاک زنانه اسپرت با کیفیت بالا</p>
                 </div>
             </div>
+
             <div class="slide slide-2">
                 <div class="slide-content">
                     <h2>تخفیف ویژه</h2>
                     <p>تا ۴۰٪ تخفیف روی محصولات انتخابی</p>
                 </div>
             </div>
+
             <div class="slide slide-3">
                 <div class="slide-content">
                     <h2>ارسال سریع</h2>
                     <p>ارسال به سراسر کشور با تیپاکس</p>
                 </div>
             </div>
+
         </div>
+
         <button class="slider-nav prev" onclick="slidePrev()">‹</button>
         <button class="slider-nav next" onclick="slideNext()">›</button>
+
         <div class="slider-dots" id="sliderDots"></div>
+
     </section>
 
+    <!-- دسته بندی -->
     <section class="section-container">
+
         <div class="section-header">
             <h2 class="section-title">دسته‌بندی‌ها</h2>
         </div>
+
         <div class="categories-scroll" id="categoriesGrid"></div>
+
     </section>
 
+    <!-- محصولات ویژه -->
     <section class="section-container">
+
         <div class="section-header">
             <h2 class="section-title">پیشنهاد ویژه</h2>
             <a class="section-link" onclick="openAllProducts()">مشاهده همه ›</a>
         </div>
+
         <div class="products-grid" id="featuredGrid"></div>
+
     </section>
 
+    <!-- فوتر -->
     <footer class="site-footer">
+
         <div class="footer-logo-wrap">
-            <img src="logo.jpg" alt="حور کالکشن" onerror="this.parentElement.innerHTML='<span style=\'font-size:18px;font-weight:800;color:#A85D73;font-family:serif;\'>Hoor</span>'">
+            <img src="logo.jpg" alt="حور کالکشن"
+            onerror="this.parentElement.innerHTML='<span style=\'font-size:18px;font-weight:800;color:#A85D73;font-family:serif;\'>Hoor</span>'">
         </div>
-        <div class="footer-item"><span class="icon">📍</span> درگز - جانبازان ۴ نبش کوچه آرامش</div>
-        <div class="footer-item"><span class="icon">🛍️</span> فروش فقط آنلاین</div>
-        <div class="footer-item"><span class="icon">🚚</span> ارسال با تیپاکس</div>
-        <div class="footer-item"><span class="icon">📞</span> ۰۹۱۵۵۸۳۸۷۰۷</div>
+
         <div class="footer-item">
-            <span onclick="openInstagram()" class="footer-link" style="cursor:pointer;">Instagram</span>
-            <span style="color:#A09098;margin:0 6px;">•</span>
-            <a href="https://wa.me/989155838707" target="_blank" class="footer-link">WhatsApp</a>
+            <span class="icon">📍</span>
+            درگز - جانبازان ۴ نبش کوچه آرامش
         </div>
+
+        <div class="footer-item">
+            <span class="icon">🛍️</span>
+            فروش فقط آنلاین
+        </div>
+
+        <div class="footer-item">
+            <span class="icon">🚚</span>
+            ارسال با تیپاکس
+        </div>
+
+        <div class="footer-item">
+            <span class="icon">📞</span>
+            ۰۹۱۵۵۸۳۸۷۰۷
+        </div>
+
+        <div class="footer-item">
+            <span onclick="openInstagram()" class="footer-link" style="cursor:pointer;">
+                Instagram
+            </span>
+
+            <span style="color:#A09098;margin:0 6px;">•</span>
+
+            <a href="https://wa.me/989155838707" target="_blank" class="footer-link">
+                WhatsApp
+            </a>
+        </div>
+
         <span class="footer-divider"></span>
+
         <div class="footer-copy">© ۱۴۰۵ حور کالکشن</div>
+
     </footer>
 
+    <!-- نوار سبد -->
     <div id="cartBar" class="cart-bar" style="display:none;">
+
         <div class="cart-info">
             <span id="cartCount">۰ آیتم</span>
             <span id="cartTotal">۰ تومان</span>
         </div>
+
         <button onclick="openCart()">مشاهده سبد</button>
+
     </div>
+
 </div>
 
 <!-- ===== ALL PRODUCTS PAGE ===== -->
 <div id="allProductsPage" class="all-products-page">
+
     <header class="site-header">
+
         <button class="menu-btn" onclick="closeAllProducts()">←</button>
+
         <div class="header-logo">
             <h2 style="font-size:18px;color:#2D1F2A;">همه محصولات</h2>
         </div>
+
         <div class="header-actions">
             <button class="icon-btn" onclick="openCart()">
                 <span class="bag-icon">🛍</span>
                 <span class="badge" id="cartBadge2" style="display:none;">0</span>
             </button>
         </div>
+
     </header>
+
     <div class="filter-tabs" id="filterTabs"></div>
+
     <div class="products-grid" id="allProductsGrid" style="padding:16px;"></div>
+
 </div>
 
 <!-- ===== MODAL: CART ===== -->
 <div id="cartModal" class="modal">
+
     <div class="modal-box">
+
         <button class="modal-close" onclick="closeModal('cartModal')">✕</button>
+
         <h2>سبد خرید</h2>
+
         <div id="cartItems" class="cart-items"></div>
-        <div class="cart-total-box">جمع کل: <span id="cartModalTotal">۰ تومان</span></div>
+
+        <div class="cart-total-box">
+            جمع کل: <span id="cartModalTotal">۰ تومان</span>
+        </div>
+
         <button onclick="checkout()">ادامه و پرداخت</button>
+
     </div>
+
 </div>
 
 <!-- ===== MODAL: PRODUCT DETAILS ===== -->
 <div id="productModal" class="modal">
+
     <div class="modal-box">
+
         <button class="modal-close" onclick="closeModal('productModal')">✕</button>
+
         <div id="productDetails"></div>
+
     </div>
+
 </div>
 
 <div class="toast" id="toast"></div>
@@ -190,89 +413,142 @@ onclick="goToShop()">
 
 <!-- ===== SUB PAGE: USER ACCOUNT ===== -->
 <div id="userPage" class="sub-page">
+
     <header class="sub-page-header">
         <button class="back-btn" onclick="closePage('userPage')">→</button>
         <h2>حساب کاربری</h2>
         <div></div>
     </header>
+
     <div class="sub-page-body">
+
         <div id="userLoggedOut">
+
             <div class="page-icon-circle">👤</div>
+
             <h3 class="page-title">خوش آمدید</h3>
+
             <p class="page-sub">برای ثبت سفارش و مشاهده تاریخچه، وارد شوید</p>
+
             <div class="form-group">
                 <label>شماره موبایل</label>
                 <input type="tel" id="userPhoneSub" placeholder="۰۹۱۲۳۴۵۶۷۸۹">
             </div>
+
             <div class="form-group">
                 <label>نام و نام خانوادگی</label>
                 <input type="text" id="userNameSub" placeholder="نام شما">
             </div>
+
             <div class="form-group">
                 <label>رمز عبور</label>
                 <input type="password" id="userPasswordSub" placeholder="••••••">
             </div>
+
             <button class="primary-btn" onclick="loginUserSub()">ورود / ثبت‌نام</button>
+
         </div>
 
         <div id="userLoggedIn" style="display:none;">
+
             <div class="page-icon-circle">👤</div>
+
             <h3 class="page-title" id="welcomeName">خوش آمدید</h3>
+
             <p class="page-sub" id="welcomePhone">۰۹۱۲۳۴۵۶۷۸۹</p>
+
             <div class="menu-list">
-                <button onclick="closePage('userPage');openPage('ordersPage')"><span>📦</span><span>سفارشات من</span><span class="arrow">‹</span></button>
-                <button onclick="closePage('userPage');openPage('favoritesPage')"><span>❤️</span><span>علاقه‌مندی‌ها</span><span class="arrow">‹</span></button>
-                <button onclick="closePage('userPage');openPage('contactPage')"><span>📞</span><span>تماس با ما</span><span class="arrow">‹</span></button>
+
+                <button onclick="closePage('userPage');openPage('ordersPage')">
+                    <span>📦</span>
+                    <span>سفارشات من</span>
+                    <span class="arrow">‹</span>
+                </button>
+
+                <button onclick="closePage('userPage');openPage('favoritesPage')">
+                    <span>❤️</span>
+                    <span>علاقه‌مندی‌ها</span>
+                    <span class="arrow">‹</span>
+                </button>
+
+                <button onclick="closePage('userPage');openPage('contactPage')">
+                    <span>📞</span>
+                    <span>تماس با ما</span>
+                    <span class="arrow">‹</span>
+                </button>
+
             </div>
+
             <button class="logout-btn" onclick="logoutUser()">خروج از حساب</button>
+
         </div>
+
     </div>
+
 </div>
 
 <!-- ===== SUB PAGE: ORDERS ===== -->
 <div id="ordersPage" class="sub-page">
+
     <header class="sub-page-header">
         <button class="back-btn" onclick="closePage('ordersPage')">→</button>
         <h2>سفارشات من</h2>
         <div></div>
     </header>
+
     <div class="sub-page-body">
+
         <div class="page-icon-circle">📦</div>
+
         <h3 class="page-title">تاریخچه سفارشات</h3>
+
         <p class="page-sub">آخرین سفارش‌های شما اینجا نمایش داده می‌شوند</p>
+
         <div id="ordersList">
             <div class="empty-state">
                 <span class="empty-icon">📭</span>
                 <p>هنوز سفارشی ثبت نکرده‌اید</p>
             </div>
         </div>
+
     </div>
+
 </div>
 
 <!-- ===== SUB PAGE: FAVORITES ===== -->
 <div id="favoritesPage" class="sub-page">
+
     <header class="sub-page-header">
         <button class="back-btn" onclick="closePage('favoritesPage')">→</button>
         <h2>علاقه‌مندی‌ها</h2>
         <div></div>
     </header>
+
     <div class="sub-page-body">
         <div id="favoritesPageList"></div>
     </div>
+
 </div>
 
 <!-- ===== SUB PAGE: CONTACT ===== -->
 <div id="contactPage" class="sub-page">
+
     <header class="sub-page-header">
         <button class="back-btn" onclick="closePage('contactPage')">→</button>
         <h2>تماس با ما</h2>
         <div></div>
     </header>
+
     <div class="sub-page-body">
+
         <div class="page-icon-circle">📞</div>
+
         <h3 class="page-title">در خدمت شماییم</h3>
+
         <p class="page-sub">هر سوال یا پیشنهادی داشتید، خوشحال می‌شویم بشنویم</p>
+
         <div class="contact-cards">
+
             <a href="tel:09155838707" class="contact-card">
                 <span class="contact-icon">📱</span>
                 <div class="contact-info">
@@ -280,6 +556,7 @@ onclick="goToShop()">
                     <span class="contact-value">۰۹۱۵۵۸۳۸۷۰۷</span>
                 </div>
             </a>
+
             <a href="https://wa.me/989155838707" target="_blank" class="contact-card">
                 <span class="contact-icon">💬</span>
                 <div class="contact-info">
@@ -287,6 +564,7 @@ onclick="goToShop()">
                     <span class="contact-value">ارسال پیام</span>
                 </div>
             </a>
+
             <div class="contact-card" onclick="openInstagram()">
                 <span class="contact-icon">📷</span>
                 <div class="contact-info">
@@ -294,6 +572,7 @@ onclick="goToShop()">
                     <span class="contact-value">@Hoor_collectioon</span>
                 </div>
             </div>
+
             <div class="contact-card no-click">
                 <span class="contact-icon">📍</span>
                 <div class="contact-info">
@@ -301,6 +580,7 @@ onclick="goToShop()">
                     <span class="contact-value">درگز - جانبازان ۴ نبش کوچه آرامش</span>
                 </div>
             </div>
+
             <div class="contact-card no-click">
                 <span class="contact-icon">🕒</span>
                 <div class="contact-info">
@@ -308,44 +588,86 @@ onclick="goToShop()">
                     <span class="contact-value">۹ صبح تا ۹ شب</span>
                 </div>
             </div>
+
         </div>
+
     </div>
+
 </div>
 
 <!-- ===== SUB PAGE: ABOUT ===== -->
 <div id="aboutPage" class="sub-page">
+
     <header class="sub-page-header">
         <button class="back-btn" onclick="closePage('aboutPage')">→</button>
         <h2>درباره حور</h2>
         <div></div>
     </header>
+
     <div class="sub-page-body">
+
         <div class="about-hero">
             <img src="logo.jpg" alt="حور" onerror="this.style.display='none'">
         </div>
+
         <h3 class="page-title">داستان ما</h3>
-        <p class="about-text">حور کالکشن، از دل یک رویای کوچک متولد شد؛ رویایی برای اینکه هر بانویی بتواند زیبایی و لطافت را در زندگی روزمره‌اش احساس کند.</p>
-        <p class="about-text">ما با انتخاب دقیق جنس‌ها، طراحی‌های مدرن و رنگ‌های آرام، تلاش می‌کنیم لباس‌هایی بسازیم که هم راحت باشند و هم حس خوبی به شما منتقل کنند.</p>
+
+        <p class="about-text">
+            حور کالکشن، از دل یک رویای کوچک متولد شد؛ رویایی برای اینکه هر بانویی بتواند زیبایی و لطافت را در زندگی روزمره‌اش احساس کند.
+        </p>
+
+        <p class="about-text">
+            ما با انتخاب دقیق جنس‌ها، طراحی‌های مدرن و رنگ‌های آرام، تلاش می‌کنیم لباس‌هایی بسازیم که هم راحت باشند و هم حس خوبی به شما منتقل کنند.
+        </p>
+
         <div class="about-values">
-            <div class="value-item"><span class="value-icon">✨</span><span class="value-title">کیفیت بالا</span></div>
-            <div class="value-item"><span class="value-icon">🌸</span><span class="value-title">طراحی خاص</span></div>
-            <div class="value-item"><span class="value-icon">🚚</span><span class="value-title">ارسال سریع</span></div>
-            <div class="value-item"><span class="value-icon">❤️</span><span class="value-title">رضایت شما</span></div>
+
+            <div class="value-item">
+                <span class="value-icon">✨</span>
+                <span class="value-title">کیفیت بالا</span>
+            </div>
+
+            <div class="value-item">
+                <span class="value-icon">🌸</span>
+                <span class="value-title">طراحی خاص</span>
+            </div>
+
+            <div class="value-item">
+                <span class="value-icon">🚚</span>
+                <span class="value-title">ارسال سریع</span>
+            </div>
+
+            <div class="value-item">
+                <span class="value-icon">❤️</span>
+                <span class="value-title">رضایت شما</span>
+            </div>
+
         </div>
-        <div class="designer-sign">طراحی و توسعه توسط <span onclick="openPortfolio()">Mbin.Tech</span></div>
+
+        <div class="designer-sign">
+            طراحی و توسعه توسط <span onclick="openPortfolio()">Mbin.Tech</span>
+        </div>
+
     </div>
+
 </div>
 
 <!-- ===== SUB PAGE: CHECKOUT ===== -->
 <div id="checkoutPage" class="sub-page">
+
     <header class="sub-page-header">
         <button class="back-btn" onclick="closePage('checkoutPage')">→</button>
         <h2>تکمیل سفارش</h2>
         <div></div>
     </header>
+
     <div class="sub-page-body" style="text-align:right;">
+
         <div class="page-icon-circle" style="margin:0 auto 15px;">🛍️</div>
-        <h3 class="page-title" style="text-align:center;margin-bottom:25px;">اطلاعات تحویل و پرداخت</h3>
+
+        <h3 class="page-title" style="text-align:center;margin-bottom:25px;">
+            اطلاعات تحویل و پرداخت
+        </h3>
 
         <div class="form-group">
             <label>نام و نام خانوادگی</label>
@@ -359,54 +681,175 @@ onclick="goToShop()">
 
         <div class="form-group">
             <label>آدرس کامل پستی</label>
-            <textarea id="checkoutAddress" placeholder="استان، شهر، خیابان، پلاک و واحد..." rows="3" style="width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--pink-light);background:var(--white);font-family:inherit;font-size:14px;outline:none;text-align:right;resize:vertical;"></textarea>
+            <textarea id="checkoutAddress"
+            placeholder="استان، شهر، خیابان، پلاک و واحد..."
+            rows="3"
+            style="width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--pink-light);background:var(--white);font-family:inherit;font-size:14px;outline:none;text-align:right;resize:vertical;"></textarea>
         </div>
 
         <div class="form-group">
             <label>کد پستی <span style="color:#D45B78;">*</span></label>
-            <input type="text" id="checkoutPostalCode" placeholder="کد پستی ۱۰ رقمی" inputmode="numeric" maxlength="10" autocomplete="postal-code" style="width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--pink-light);background:var(--white);font-family:inherit;font-size:14px;outline:none;text-align:right;">
+            <input type="text"
+            id="checkoutPostalCode"
+            placeholder="کد پستی ۱۰ رقمی"
+            inputmode="numeric"
+            maxlength="10"
+            autocomplete="postal-code"
+            style="width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--pink-light);background:var(--white);font-family:inherit;font-size:14px;outline:none;text-align:right;">
         </div>
 
         <div class="form-group">
             <label>توضیحات سفارش (اختیاری)</label>
-            <textarea id="checkoutDescription" placeholder="توضیحات تکمیلی برای ارسال سفارش..." rows="3" style="width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--pink-light);background:var(--white);font-family:inherit;font-size:14px;outline:none;text-align:right;resize:vertical;"></textarea>
+            <textarea id="checkoutDescription"
+            placeholder="توضیحات تکمیلی برای ارسال سفارش..."
+            rows="3"
+            style="width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--pink-light);background:var(--white);font-family:inherit;font-size:14px;outline:none;text-align:right;resize:vertical;"></textarea>
         </div>
 
-        <h3 class="page-title" style="font-size:15px;margin-top:30px;margin-bottom:15px;border-top:1px dashed var(--pink);padding-top:20px;">روش پرداخت را انتخاب کنید</h3>
+        <h3 class="page-title"
+        style="font-size:15px;margin-top:30px;margin-bottom:15px;border-top:1px dashed var(--pink);padding-top:20px;">
+            روش پرداخت را انتخاب کنید
+        </h3>
 
         <div class="menu-list">
-            <button onclick="payWithTorobPay()">
+
+            <!-- ترب پی -->
+            <button type="button" onclick="payWithTorobPay()">
                 <span style="font-size:20px;">💰</span>
+
                 <div style="flex:1;text-align:right;margin-right:10px;">
                     <div style="font-weight:700;font-size:14px;">پرداخت اقساطی (ترب پی)</div>
-                    <div style="font-size:11px;color:var(--text-light);margin-top:4px;">پرداخت در ۴ قسط بدون بهره</div>
+                    <div style="font-size:11px;color:var(--text-light);margin-top:4px;">
+                        پرداخت در ۴ قسط بدون بهره
+                    </div>
                 </div>
+
                 <span class="arrow">‹</span>
             </button>
-            <button onclick="payWithZarinpal()" style="opacity:0.6;">
+
+            <!-- زرین پال -->
+            <button type="button" onclick="payWithZarinpal()" style="opacity:0.6;">
                 <span style="font-size:20px;">💳</span>
+
                 <div style="flex:1;text-align:right;margin-right:10px;">
                     <div style="font-weight:700;font-size:14px;">پرداخت آنلاین (زرین‌پال)</div>
-                    <div style="font-size:11px;color:var(--text-light);margin-top:4px;">به زودی...</div>
+                    <div style="font-size:11px;color:var(--text-light);margin-top:4px;">
+                        به زودی...
+                    </div>
                 </div>
+
                 <span class="arrow">‹</span>
             </button>
+
+            <!-- کارت به کارت -->
+            <button type="button" onclick="showCardPayment()">
+
+                <span style="font-size:20px;">🏦</span>
+
+                <div style="flex:1;text-align:right;margin-right:10px;">
+                    <div style="font-weight:700;font-size:14px;">کارت‌به‌کارت</div>
+                    <div style="font-size:11px;color:var(--text-light);margin-top:4px;">
+                        پرداخت و بارگذاری تصویر رسید
+                    </div>
+                </div>
+
+                <span class="arrow">‹</span>
+
+            </button>
+
         </div>
+
+        <!-- ===== CARD TRANSFER SECTION ===== -->
+        <div id="cardPaymentSection">
+
+            <div class="payment-card">
+
+                <h3 style="text-align:center;color:#A85D73;margin:0;">
+                    💳 پرداخت کارت‌به‌کارت
+                </h3>
+
+                <p style="font-size:13px;text-align:center;line-height:2;margin-top:12px;">
+                    مبلغ سفارش را به شماره کارت زیر واریز کرده و تصویر رسید را بارگذاری کنید.
+                </p>
+
+                <!-- شماره کارت را بعداً با شماره واقعی فروشگاه جایگزین کنید -->
+                <div class="payment-card-number" id="storeCardNumber">
+                    شماره کارت فروشگاه
+                </div>
+
+                <div class="payment-card-owner" id="storeCardOwner">
+                    نام صاحب کارت
+                </div>
+
+                <button type="button" class="copy-card-btn" onclick="copyStoreCard()">
+                    📋 کپی شماره کارت
+                </button>
+
+                <div class="payment-warning">
+                    ⚠️ پس از واریز، تصویر رسید پرداخت را بارگذاری کنید.
+                    سفارش شما پس از بررسی و تأیید پرداخت نهایی می‌شود.
+                </div>
+
+            </div>
+
+            <!-- آپلود رسید -->
+            <div class="receipt-upload-box">
+
+                <div style="font-size:35px;">📷</div>
+
+                <h4 style="margin:10px 0;color:#A85D73;">
+                    بارگذاری تصویر رسید
+                </h4>
+
+                <p style="font-size:12px;line-height:2;color:#888;">
+                    تصویر رسید پرداخت را انتخاب کنید.
+                    JPG، PNG یا عکس؛ حداکثر ۸ مگابایت.
+                </p>
+
+                <input
+                    type="file"
+                    id="paymentReceipt"
+                    accept="image/jpeg,image/png,image/webp"
+                    onchange="previewReceipt(this)"
+                >
+
+                <img id="receiptPreview" class="receipt-preview" alt="پیش‌نمایش رسید">
+
+            </div>
+
+            <div id="receiptStatus"></div>
+
+            <button
+                type="button"
+                id="receiptSubmitBtn"
+                class="receipt-submit-btn"
+                onclick="submitCardTransferOrder()"
+            >
+                ثبت سفارش و ارسال رسید
+            </button>
+
+        </div>
+
     </div>
+
 </div>
 
 <!-- ===== SUB PAGE: PRODUCT DETAIL ===== -->
 <div id="productPage" class="sub-page">
+
     <header class="sub-page-header">
         <button class="back-btn" onclick="closePage('productPage')">→</button>
         <h2 id="productPageTitle">جزئیات محصول</h2>
         <div style="width:40px;"></div>
     </header>
+
     <div id="productPageBody"></div>
+
 </div>
 
 <!-- ===== SUB PAGE: RULES ===== -->
 <div id="rulesPage" class="sub-page">
+
     <header class="sub-page-header">
         <button class="back-btn" type="button" onclick="closePage('rulesPage')">→</button>
         <h2>قوانین و مقررات</h2>
@@ -422,50 +865,92 @@ onclick="goToShop()">
         </div>
 
         <section class="rules-card">
-            <div class="rules-card-title"><span>🛍️</span> ثبت سفارش</div>
-            <p>لطفاً هنگام ثبت سفارش، نام و نام خانوادگی، شماره تماس و نشانی کامل گیرنده را با دقت وارد کنید. مسئولیت صحت اطلاعات واردشده بر عهده خریدار است.</p>
+            <div class="rules-card-title">
+                <span>🛍️</span> ثبت سفارش
+            </div>
+
+            <p>
+                لطفاً هنگام ثبت سفارش، نام و نام خانوادگی، شماره تماس و نشانی کامل گیرنده را با دقت وارد کنید.
+                مسئولیت صحت اطلاعات واردشده بر عهده خریدار است.
+            </p>
         </section>
 
         <section class="rules-card">
-            <div class="rules-card-title"><span>💳</span> پرداخت و بیعانه</div>
+            <div class="rules-card-title">
+                <span>💳</span> پرداخت و بیعانه
+            </div>
+
             <p>پرداخت سفارش طبق روش پرداخت اعلام‌شده توسط فروشگاه انجام می‌شود.</p>
-            <p>بیعانه پرداخت‌شده قابل برگشت نیست. لطفاً پیش از پرداخت بیعانه، از انتخاب و مشخصات کالا اطمینان حاصل کنید.</p>
+
+            <p>
+                بیعانه پرداخت‌شده قابل برگشت نیست.
+                لطفاً پیش از پرداخت بیعانه، از انتخاب و مشخصات کالا اطمینان حاصل کنید.
+            </p>
         </section>
 
         <section class="rules-card">
-            <div class="rules-card-title"><span>🚚</span> روش ارسال و هزینه آن</div>
+            <div class="rules-card-title">
+                <span>🚚</span> روش ارسال و هزینه آن
+            </div>
+
             <p>ارسال سفارش به سایر شهرها از طریق تیپاکس انجام می‌شود.</p>
+
             <p>ارسال سفارش‌های شهر درگز از طریق پیک انجام می‌شود.</p>
+
             <p>هزینه ارسال در هر دو روش بر عهده مشتری است.</p>
         </section>
 
         <section class="rules-card">
-            <div class="rules-card-title"><span>⏱️</span> زمان تحویل سفارش</div>
+            <div class="rules-card-title">
+                <span>⏱️</span> زمان تحویل سفارش
+            </div>
+
             <p>سفارش‌های سایر شهرها طی ۳ الی ۴ روز کاری تحویل داده می‌شوند.</p>
+
             <p>سفارش‌های شهر درگز معمولاً طی ۱ روز تحویل داده می‌شوند.</p>
+
             <p>زمان تحویل ممکن است با توجه به شرایط ارسال و شرکت حمل‌ونقل تغییر کند.</p>
         </section>
 
         <section class="rules-card">
-            <div class="rules-card-title"><span>🔄</span> شرایط تعویض کالا</div>
+            <div class="rules-card-title">
+                <span>🔄</span> شرایط تعویض کالا
+            </div>
+
             <p>تعویض کالا فقط در صورت وجود خرابی در محصول امکان‌پذیر است.</p>
+
             <p>مشتری باید حداکثر تا ۲۴ ساعت پس از تحویل کالا، خرابی محصول را به فروشگاه اطلاع دهد.</p>
+
             <p>برای بررسی خرابی، ارسال عکس یا فیلم از محصول الزامی است.</p>
         </section>
 
         <section class="rules-card">
-            <div class="rules-card-title"><span>🧾</span> لغو سفارش و بازگشت وجه</div>
-            <p>بیعانه پرداخت‌شده قابل برگشت نیست. پیش از ثبت سفارش و پرداخت بیعانه، لطفاً از انتخاب خود اطمینان حاصل کنید.</p>
+            <div class="rules-card-title">
+                <span>🧾</span> لغو سفارش و بازگشت وجه
+            </div>
+
+            <p>
+                بیعانه پرداخت‌شده قابل برگشت نیست.
+                پیش از ثبت سفارش و پرداخت بیعانه، لطفاً از انتخاب خود اطمینان حاصل کنید.
+            </p>
         </section>
 
         <div class="rules-contact">
+
             <span>💗</span>
+
             <div>
                 <strong>سوالی دارید؟</strong>
+
                 <p>برای راهنمایی بیشتر با ما در ارتباط باشید.</p>
+
                 <a href="tel:09155838707">۰۹۱۵۵۸۳۸۷۰۷</a>
-                <a href="https://wa.me/989155838707" target="_blank" rel="noopener">ارسال پیام در واتساپ</a>
+
+                <a href="https://wa.me/989155838707" target="_blank" rel="noopener">
+                    ارسال پیام در واتساپ
+                </a>
             </div>
+
         </div>
 
         <p class="rules-note">
@@ -473,7 +958,266 @@ onclick="goToShop()">
         </p>
 
     </div>
+
 </div>
 
+<!-- ===== FIX LANDING + RECEIPT UI ===== -->
+<script>
+
+/* ==========================
+   ورود به فروشگاه - اصلاح
+========================== */
+function goToShop() {
+
+    var landing = document.getElementById('landing-page');
+    var main = document.getElementById('main-page');
+
+    if (landing) {
+        landing.style.display = 'none';
+        landing.classList.add('hide');
+    }
+
+    if (main) {
+        main.style.display = 'block';
+        main.style.visibility = 'visible';
+        main.style.opacity = '1';
+    }
+
+    document.body.style.overflow = '';
+
+    window.scrollTo(0, 0);
+}
+
+window.goToShop = goToShop;
+
+
+/* ==========================
+   نمایش پرداخت کارت به کارت
+========================== */
+function showCardPayment() {
+
+    var section = document.getElementById('cardPaymentSection');
+
+    if (!section) return;
+
+    section.style.display = 'block';
+
+    section.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+    });
+
+}
+
+
+/* ==========================
+   کپی شماره کارت
+========================== */
+function copyStoreCard() {
+
+    var cardElement = document.getElementById('storeCardNumber');
+
+    if (!cardElement) return;
+
+    var cardNumber = cardElement.innerText.replace(/\s/g, '');
+
+    if (!cardNumber || cardNumber === 'شماره کارت فروشگاه') {
+        alert('شماره کارت فروشگاه هنوز وارد نشده است.');
+        return;
+    }
+
+    if (navigator.clipboard) {
+
+        navigator.clipboard.writeText(cardNumber)
+        .then(function() {
+            alert('شماره کارت کپی شد.');
+        })
+        .catch(function() {
+            alert('لطفاً شماره کارت را دستی کپی کنید.');
+        });
+
+    } else {
+
+        alert('لطفاً شماره کارت را دستی کپی کنید.');
+
+    }
+
+}
+
+
+/* ==========================
+   پیش نمایش رسید
+========================== */
+function previewReceipt(input) {
+
+    var preview = document.getElementById('receiptPreview');
+    var status = document.getElementById('receiptStatus');
+
+    if (!input.files || !input.files[0]) {
+        preview.style.display = 'none';
+        preview.src = '';
+        return;
+    }
+
+    var file = input.files[0];
+
+    var allowedTypes = [
+        'image/jpeg',
+        'image/png',
+        'image/webp'
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+
+        alert('لطفاً تصویر JPG یا PNG انتخاب کنید.');
+
+        input.value = '';
+        preview.style.display = 'none';
+
+        return;
+    }
+
+    if (file.size > 8 * 1024 * 1024) {
+
+        alert('حجم تصویر رسید باید کمتر از ۸ مگابایت باشد.');
+
+        input.value = '';
+        preview.style.display = 'none';
+
+        return;
+    }
+
+    preview.src = URL.createObjectURL(file);
+    preview.style.display = 'block';
+
+    if (status) {
+        status.innerText = 'تصویر رسید انتخاب شد.';
+        status.style.color = '#57865C';
+    }
+
+}
+
+
+/* ==========================
+   ثبت سفارش کارت به کارت
+========================== */
+
+/*
+  برای ارسال واقعی سفارش و تصویر رسید به تلگرام
+  باید آدرس API امن سرور در این قسمت قرار بگیرد.
+
+  توکن ربات تلگرام را هرگز داخل HTML قرار ندهید.
+
+  مثال:
+  https://your-server.com/api/card-payment
+*/
+
+const CARD_PAYMENT_API = 'YOUR_SECURE_SERVER_ENDPOINT';
+
+
+async function submitCardTransferOrder() {
+
+    var name = document.getElementById('checkoutName').value.trim();
+    var phone = document.getElementById('checkoutPhone').value.trim();
+    var address = document.getElementById('checkoutAddress').value.trim();
+    var postalCode = document.getElementById('checkoutPostalCode').value.trim();
+    var description = document.getElementById('checkoutDescription').value.trim();
+    var receipt = document.getElementById('paymentReceipt').files[0];
+
+    var status = document.getElementById('receiptStatus');
+    var button = document.getElementById('receiptSubmitBtn');
+
+    if (!name || !phone || !address || !postalCode) {
+
+        alert('لطفاً تمام اطلاعات ضروری سفارش را تکمیل کنید.');
+
+        return;
+    }
+
+    if (postalCode.length !== 10) {
+
+        alert('کد پستی باید ۱۰ رقم باشد.');
+
+        return;
+    }
+
+    if (!receipt) {
+
+        alert('لطفاً تصویر رسید پرداخت را انتخاب کنید.');
+
+        return;
+    }
+
+    if (CARD_PAYMENT_API === 'YOUR_SECURE_SERVER_ENDPOINT') {
+
+        alert(
+            'بخش ارسال رسید هنوز به سرور تلگرام متصل نشده است.\n' +
+            'اطلاعات واردشده پاک نمی‌شود. ابتدا اتصال سرور باید انجام شود.'
+        );
+
+        return;
+    }
+
+    button.disabled = true;
+    button.innerText = 'در حال ارسال سفارش...';
+
+    status.innerText = 'در حال ارسال اطلاعات و رسید...';
+    status.style.color = '#A85D73';
+
+    try {
+
+        var formData = new FormData();
+
+        formData.append('name', name);
+        formData.append('phone', phone);
+        formData.append('address', address);
+        formData.append('postalCode', postalCode);
+        formData.append('description', description);
+        formData.append('receipt', receipt);
+
+        /*
+          اطلاعات سبد خرید نیز باید از اسکریپت فروشگاه
+          به این درخواست اضافه شود.
+        */
+
+        var response = await fetch(CARD_PAYMENT_API, {
+            method: 'POST',
+            body: formData
+        });
+
+        if (!response.ok) {
+            throw new Error('خطا در ارسال اطلاعات سفارش');
+        }
+
+        var result = await response.json();
+
+        if (!result.success) {
+            throw new Error(result.message || 'سفارش ارسال نشد.');
+        }
+
+        status.innerText = 'سفارش و رسید با موفقیت ارسال شدند.';
+        status.style.color = 'green';
+
+        alert('سفارش شما ثبت شد. پس از بررسی رسید، با شما تماس گرفته می‌شود.');
+
+        button.innerText = 'سفارش ثبت شد';
+        button.disabled = true;
+
+    } catch (error) {
+
+        console.error(error);
+
+        status.innerText = 'ارسال سفارش ناموفق بود. لطفاً دوباره تلاش کنید.';
+        status.style.color = 'red';
+
+        button.disabled = false;
+        button.innerText = 'ثبت سفارش و ارسال رسید';
+
+    }
+
+}
+
+</script>
+
 </body>
-</html>
+                </html>
