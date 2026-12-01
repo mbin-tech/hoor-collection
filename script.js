@@ -82,13 +82,19 @@ function resetSliderTimer() {
 // ===== LANDING =====
 function goToShop() {
     var landing = document.getElementById('landing-page');
-    if (!landing) return;
+    var main = document.getElementById('main-page');
 
-    landing.classList.add('hide');
-
-    setTimeout(function() {
+    if (landing) {
         landing.style.display = 'none';
-    }, 600);
+    }
+
+    if (main) {
+        main.style.display = 'block';
+        main.style.visibility = 'visible';
+        main.style.opacity = '1';
+    }
+
+    document.body.style.overflow = '';
 }
 
 
