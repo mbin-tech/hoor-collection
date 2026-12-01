@@ -85,18 +85,20 @@ function goToShop() {
     var main = document.getElementById('main-page');
 
     if (landing) {
-        landing.style.display = 'none';
+        landing.classList.add('hide');
+
+        setTimeout(function () {
+            landing.style.display = 'none';
+        }, 600);
     }
 
     if (main) {
         main.style.display = 'block';
-        main.style.visibility = 'visible';
-        main.style.opacity = '1';
+        main.classList.add('show');
     }
 
-    document.body.style.overflow = '';
+    window.scrollTo(0, 0);
 }
-
 
 // ===== MENU =====
 function toggleMenu() {
