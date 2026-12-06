@@ -148,14 +148,6 @@
     </div>
 </div>
 
-<!-- ===== MODAL: PRODUCT DETAILS (Legacy) ===== -->
-<div id="productModal" class="modal">
-    <div class="modal-box">
-        <button class="modal-close" onclick="closeModal('productModal')">✕</button>
-        <div id="productDetails"></div>
-    </div>
-</div>
-
 <div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -296,6 +288,47 @@
                     <div style="font-size: 11px; color: var(--text-light); margin-top: 4px;">به زودی...</div>
                 </div>
                 <span class="arrow">‹</span>
+            </button>
+            <button type="button" onclick="showCardPayment()">
+                <span style="font-size: 20px;">🏦</span>
+                <div style="flex: 1; text-align: right; margin-right: 10px;">
+                    <div style="font-weight: 700; font-size: 14px;">کارت به کارت</div>
+                    <div style="font-size: 11px; color: var(--text-light); margin-top: 4px;">پرداخت و آپلود رسید</div>
+                </div>
+                <span class="arrow">‹</span>
+            </button>
+        </div>
+
+        <!-- ===== بخش کارت به کارت ===== -->
+        <div id="cardPaymentSection" style="display:none; margin-top: 20px;">
+            <div style="background: #fffafb; border: 1px solid #efd6df; border-radius: 16px; padding: 18px;">
+                <h3 style="text-align: center; color: #A85D73; margin-bottom: 12px;">💳 پرداخت کارت به کارت</h3>
+                <p style="font-size: 13px; text-align: center; line-height: 2; margin-bottom: 15px;">مبلغ سفارش را به شماره کارت زیر واریز کرده و تصویر رسید را بارگذاری کنید.</p>
+                
+                <div style="direction: ltr; text-align: center; font-size: 19px; font-weight: 800; letter-spacing: 2px; background: #fff; border: 1px dashed #dba6b7; border-radius: 12px; padding: 15px 8px; color: #a85d73; margin: 12px 0;">
+                    6037-9975-1234-5678
+                </div>
+                
+                <div style="text-align: center; font-size: 14px; margin-bottom: 12px;">به نام: مبینا احمدی</div>
+                
+                <button type="button" onclick="copyCardNumber()" style="width: 100%; background: #f5e4eb; color: #a85d73; border: none; padding: 12px; border-radius: 10px; font-family: inherit; cursor: pointer;">
+                    📋 کپی شماره کارت
+                </button>
+                
+                <div style="background: #fff4f1; color: #9c5145; padding: 12px; border-radius: 10px; font-size: 12px; line-height: 2; margin-top: 15px;">
+                    ⚠️ پس از واریز، تصویر رسید پرداخت را بارگذاری کنید. سفارش شما پس از بررسی و تأیید پرداخت نهایی می‌شود.
+                </div>
+            </div>
+
+            <div style="border: 2px dashed #dba6b7; border-radius: 14px; padding: 20px; text-align: center; background: #fffafb; margin-top: 15px;">
+                <div style="font-size: 35px;">📷</div>
+                <h4 style="margin: 10px 0; color: #A85D73;">بارگذاری تصویر رسید</h4>
+                <input type="file" id="paymentReceipt" accept="image/*" style="width: 100%; margin-top: 10px;">
+                <img id="receiptPreview" style="max-width: 100%; max-height: 300px; border-radius: 12px; margin-top: 15px; display: none;">
+            </div>
+
+            <button type="button" onclick="submitCardPayment()" style="width: 100%; border: none; background: #a85d73; color: white; padding: 16px; border-radius: 13px; font-family: inherit; font-size: 15px; font-weight: bold; margin-top: 18px; cursor: pointer;">
+                ثبت سفارش و ارسال رسید
             </button>
         </div>
     </div>
