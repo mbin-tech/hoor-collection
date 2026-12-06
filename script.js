@@ -55,18 +55,8 @@ function resetSliderTimer() {
 function goToShop() {
     var landing = document.getElementById('landing-page');
     var main = document.getElementById('main-page');
-
-    if (landing) {
-        landing.classList.add('hide');
-        setTimeout(function() {
-            landing.style.display = 'none';
-        }, 600);
-    }
-    if (main) {
-        main.style.display = 'block';
-        main.style.opacity = '1';
-        main.style.visibility = 'visible';
-    }
+    if (landing) { landing.classList.add('hide'); setTimeout(function() { landing.style.display = 'none'; }, 600); }
+    if (main) { main.style.display = 'block'; main.style.opacity = '1'; main.style.visibility = 'visible'; }
     window.scrollTo(0, 0);
 }
 
@@ -93,18 +83,12 @@ function openCart() { openModal('cartModal'); renderCartItems(); }
 function openPage(pageId) {
     if (!pageId) return;
     closeMenu();
-
-    document.querySelectorAll('.sub-page').forEach(function(p) {
-        p.classList.remove('show');
-    });
-
+    document.querySelectorAll('.sub-page').forEach(function(p) { p.classList.remove('show'); });
     var page = document.getElementById(pageId);
     if (!page) return;
-
     page.classList.add('show');
     document.body.style.overflow = 'hidden';
     page.scrollTop = 0;
-
     if (pageId === 'userPage') checkUserLogin();
     if (pageId === 'favoritesPage') renderFavoritesPage();
 }
@@ -135,22 +119,4 @@ function openPortfolio() {
     }
 }
 
-// ===== TEMP DATA =====
-var tempCategories = [
-    { id: 1, name: 'شلوار و دامن', icon: 'cat-shlvar.png' },
-    { id: 2, name: 'شال و روسری', icon: 'cat-shal.png' },
-    { id: 3, name: 'اکسسوری', icon: 'cat-aksessory.png' },
-    { id: 4, name: 'دورس', icon: 'cat-doores.png' },
-    { id: 5, name: 'هودی و کت', icon: 'cat-hoody.png' },
-    { id: 6, name: 'بلوز', icon: 'cat-bloooz.png' }
-];
-
-var tempProducts = [];
-var currentFilter = 'all';
-var cart = JSON.parse(localStorage.getItem('hoor_cart')) || [];
-var favorites = JSON.parse(localStorage.getItem('hoor_favorites')) || [];
-
-// ===== PRODUCTS FROM SUPABASE =====
-async function loadProductsFromSupabase() {
-    try {
-        if (typeof db === 'undefined' || !db) return;
+// =
