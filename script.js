@@ -1,3 +1,4 @@
+
 /* eslint-disable */
 // @ts-nocheck
 
@@ -55,15 +56,8 @@ function resetSliderTimer() {
 function goToShop() {
     var landing = document.getElementById('landing-page');
     var main = document.getElementById('main-page');
-    if (landing) { 
-        landing.classList.add('hide'); 
-        setTimeout(function() { landing.style.display = 'none'; }, 600); 
-    }
-    if (main) { 
-        main.style.display = 'block'; 
-        main.style.opacity = '1'; 
-        main.style.visibility = 'visible'; 
-    }
+    if (landing) { landing.classList.add('hide'); setTimeout(function() { landing.style.display = 'none'; }, 600); }
+    if (main) { main.style.display = 'block'; main.style.opacity = '1'; main.style.visibility = 'visible'; }
     window.scrollTo(0, 0);
 }
 
@@ -149,10 +143,21 @@ try {
     favorites = [];
 }
 
+// ===== محصولات آفلاین (در صورت قطع بودن Supabase) =====
+var offlineProducts = [
+    { id: "1", name: 'کت آهویی', category: 'هودی و کت', price: 4980000, old_price: null, img: 'kat-ahooi-1.jpg', images: ['kat-ahooi-1.jpg'], stock: 3, description: 'فری سایز تا ۴۴' },
+    { id: "2", name: 'کت کابوی', category: 'هودی و کت', price: 5100000, old_price: null, img: 'kat-cowboy-1.jpg', images: ['kat-cowboy-1.jpg'], stock: 3, description: 'قد ۶۰ - فری سایز تا ۴۴' },
+    { id: "3", name: 'بافت', category: 'بلوز', price: 3980000, old_price: null, img: 'bafte-1.jpg', images: ['bafte-1.jpg', 'bafte-2.jpg', 'bafte-3.jpg', 'bafte-4.jpg', 'bafte-5.jpg'], stock: 1, description: 'قد ۵۶ - فری سایز ۳۴ تا ۴۴' },
+    { id: "4", name: 'دورس', category: 'دورس', price: 3980000, old_price: null, img: 'doores-1.jpg', images: ['doores-1.jpg','doores-2.jpg', 'doores-3.jpg', 'doores-4.jpg', 'doores-5.jpg'], stock: 1, description: '' },
+    { id: "5", name: 'تل پرادا', category: 'اکسسوری', price: 480000, old_price: null, img: 'telle-parada-1.jpg', images: ['telle-parada-1.jpg'], stock: 11, description: 'تزئین مو' }
+];
+
 // ===== PRODUCTS FROM SUPABASE =====
 async function loadProductsFromSupabase() {
     try {
-        if (typeof db === 'undefined' || !db) return;
+        if (typeof db === 'undefined' || !db) {
+            throw new Error('Database not available');
+        }
         const { data, error } = await db.from('products').select('*').eq('active', true).order('created_at', { ascending: false });
         if (error) throw error;
 
@@ -169,17 +174,21 @@ async function loadProductsFromSupabase() {
                 images: p.image ? [p.image] : []
             };
         });
-
-        renderCategories();
-        renderFeaturedProducts();
-
-        var allPage = document.getElementById('allProductsPage');
-        if (allPage && allPage.classList.contains('show')) {
-            renderAllProducts(currentFilter);
+        
+        if (tempProducts.length === 0) {
+            tempProducts = offlineProducts;
         }
     } catch (e) {
-        console.error('Error loading products:', e);
-        showToast('خطا در بارگذاری محصولات');
+        console.warn('Using offline products:', e);
+        tempProducts = offlineProducts;
+    }
+
+    renderCategories();
+    renderFeaturedProducts();
+
+    var allPage = document.getElementById('allProductsPage');
+    if (allPage && allPage.classList.contains('show')) {
+        renderAllProducts(currentFilter);
     }
 }
 
@@ -616,7 +625,6 @@ function copyCardNumber() {
     }
 }
 
-// پیش‌نمایش رسید
 document.addEventListener('change', function(e) {
     if (e.target && e.target.id === 'paymentReceipt') {
         var file = e.target.files[0];
@@ -713,23 +721,4 @@ async function submitCardPayment() {
 async function loadSettings() {
     try {
         if (typeof db === 'undefined' || !db) return;
-        const { data, error } = await db.from('settings').select('*').eq('id', 1).single();
-        if (error) throw error;
-        if (!data) return;
-
-        var subLines = document.querySelectorAll('.landing-sub .sub-line');
-        if (subLines.length >= 2) {
-            subLines[0].textContent = data.hero_text || 'پروانه‌ای برای بال‌های تو';
-            subLines[1].textContent = data.hero_subtitle || 'پوشاک زنانه اسپرت با طعم لطافت';
-        }
-        var aboutTexts = document.querySelectorAll('#aboutPage .about-text');
-        if (aboutTexts.length > 0 && data.about_text) aboutTexts[0].textContent = data.about_text;
-        var contactValues = document.querySelectorAll('.contact-value');
-        if (contactValues.length > 0 && data.phone) contactValues[0].textContent = data.phone;
-        if (contactValues.length >= 4 && data.address) contactValues[3].textContent = data.address;
-        if (contactValues.length >= 3 && data.instagram) contactValues[2].textContent = '@' + data.instagram;
-        var footerItems = document.querySelectorAll('.footer-item');
-        if (footerItems.length > 0 && data.address) footerItems[0].innerHTML = '<span class="icon">📍</span> ' + data.address;
-        if (footerItems.length > 3 && data.phone) footerItems[3].innerHTML = '<span class="icon">📞</span> ' + data.phone;
-    } catch (e) {
-        console.error('Error
+        const
