@@ -268,7 +268,21 @@
         
         <div class="form-group"><label>نام و نام خانوادگی</label><input type="text" id="checkoutName" placeholder="نام گیرنده"></div>
         <div class="form-group"><label>شماره موبایل</label><input type="tel" id="checkoutPhone" placeholder="۰۹۱۲..."></div>
-        <div class="form-group"><label>آدرس کامل پستی</label><textarea id="checkoutAddress" placeholder="استان، شهر، خیابان..." rows="3" style="width:100%; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--pink-light); background: var(--white); font-family: inherit; font-size: 14px; outline: none; text-align: right; resize: vertical;"></textarea></div>
+        
+        <div class="form-group" style="display: flex; gap: 10px;">
+            <div style="flex: 1;">
+                <label>استان</label>
+                <input type="text" id="checkoutProvince" placeholder="مثلاً: خراسان رضوی">
+            </div>
+            <div style="flex: 1;">
+                <label>شهر</label>
+                <input type="text" id="checkoutCity" placeholder="مثلاً: درگز">
+            </div>
+        </div>
+
+        <div class="form-group"><label>آدرس کامل پستی</label><textarea id="checkoutAddress" placeholder="خیابان، کوچه، پلاک و واحد..." rows="3" style="width:100%; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--pink-light); background: var(--white); font-family: inherit; font-size: 14px; outline: none; text-align: right; resize: vertical;"></textarea></div>
+        
+        <div class="form-group"><label>کد پستی ۱۰ رقمی</label><input type="text" id="checkoutPostalCode" placeholder="۱۲۳۴۵۶۷۸۹۰" maxlength="10" inputmode="numeric"></div>
 
         <h3 class="page-title" style="font-size: 15px; margin-top: 30px; margin-bottom: 15px; border-top: 1px dashed var(--pink); padding-top: 20px;">روش پرداخت را انتخاب کنید</h3>
         
@@ -289,7 +303,7 @@
                 </div>
                 <span class="arrow">‹</span>
             </button>
-            <button type="button" onclick="showCardPayment()">
+            <button type="button" onclick="openCardPaymentPage()">
                 <span style="font-size: 20px;">🏦</span>
                 <div style="flex: 1; text-align: right; margin-right: 10px;">
                     <div style="font-weight: 700; font-size: 14px;">کارت به کارت</div>
@@ -298,39 +312,42 @@
                 <span class="arrow">‹</span>
             </button>
         </div>
+    </div>
+</div>
 
-        <!-- ===== بخش کارت به کارت ===== -->
-        <div id="cardPaymentSection" style="display:none; margin-top: 20px;">
-            <div style="background: #fffafb; border: 1px solid #efd6df; border-radius: 16px; padding: 18px;">
-                <h3 style="text-align: center; color: #A85D73; margin-bottom: 12px;">💳 پرداخت کارت به کارت</h3>
-                <p style="font-size: 13px; text-align: center; line-height: 2; margin-bottom: 15px;">مبلغ سفارش را به شماره کارت زیر واریز کرده و تصویر رسید را بارگذاری کنید.</p>
-                
-                <div style="direction: ltr; text-align: center; font-size: 19px; font-weight: 800; letter-spacing: 2px; background: #fff; border: 1px dashed #dba6b7; border-radius: 12px; padding: 15px 8px; color: #a85d73; margin: 12px 0;">
-                    6037-9975-1234-5678
-                </div>
-                
-                <div style="text-align: center; font-size: 14px; margin-bottom: 12px;">به نام: مبینا احمدی</div>
-                
-                <button type="button" onclick="copyCardNumber()" style="width: 100%; background: #f5e4eb; color: #a85d73; border: none; padding: 12px; border-radius: 10px; font-family: inherit; cursor: pointer;">
-                    📋 کپی شماره کارت
-                </button>
-                
-                <div style="background: #fff4f1; color: #9c5145; padding: 12px; border-radius: 10px; font-size: 12px; line-height: 2; margin-top: 15px;">
-                    ⚠️ پس از واریز، تصویر رسید پرداخت را بارگذاری کنید. سفارش شما پس از بررسی و تأیید پرداخت نهایی می‌شود.
-                </div>
-            </div>
+<!-- ===== SUB PAGE: CARD TO CARD PAYMENT ===== -->
+<div id="cardPaymentPage" class="sub-page">
+    <header class="sub-page-header">
+        <button class="back-btn" onclick="closePage('cardPaymentPage')">→</button>
+        <h2>پرداخت کارت به کارت</h2>
+        <div style="width: 40px;"></div>
+    </header>
+    <div class="sub-page-body" style="text-align: right;">
+        
+        <div class="page-icon-circle" style="margin: 0 auto 15px; background: #fff4f1; color: #a85d73; border-color: #efd6df;">🏦</div>
+        <h3 class="page-title" style="text-align: center; margin-bottom: 10px;">واریز مبلغ سفارش</h3>
+        <p class="page-sub" style="text-align: center; margin-bottom: 20px;">مبلغ سفارش را به کارت زیر واریز و تصویر رسید را بارگذاری کنید.</p>
 
-            <div style="border: 2px dashed #dba6b7; border-radius: 14px; padding: 20px; text-align: center; background: #fffafb; margin-top: 15px;">
-                <div style="font-size: 35px;">📷</div>
-                <h4 style="margin: 10px 0; color: #A85D73;">بارگذاری تصویر رسید</h4>
-                <input type="file" id="paymentReceipt" accept="image/*" style="width: 100%; margin-top: 10px;">
-                <img id="receiptPreview" style="max-width: 100%; max-height: 300px; border-radius: 12px; margin-top: 15px; display: none;">
-            </div>
-
-            <button type="button" onclick="submitCardPayment()" style="width: 100%; border: none; background: #a85d73; color: white; padding: 16px; border-radius: 13px; font-family: inherit; font-size: 15px; font-weight: bold; margin-top: 18px; cursor: pointer;">
-                ثبت سفارش و ارسال رسید
-            </button>
+        <div style="background: #fffafb; border: 1px solid #efd6df; border-radius: 16px; padding: 18px; margin-bottom: 20px;">
+            <div style="text-align: center; font-size: 13px; margin-bottom: 10px; color: #888;">شماره کارت مقصد</div>
+            <div style="direction: ltr; text-align: center; font-size: 20px; font-weight: 800; letter-spacing: 2px; background: #fff; border: 1px dashed #dba6b7; border-radius: 12px; padding: 15px 8px; color: #a85d73; margin: 12px 0;">6037-9975-1234-5678</div>
+            <div style="text-align: center; font-size: 14px; font-weight: 700; margin-bottom: 15px;">به نام: مبینا احمدی</div>
+            <button type="button" onclick="copyCardNumber()" style="width: 100%; background: #f5e4eb; color: #a85d73; border: none; padding: 12px; border-radius: 10px; font-family: inherit; cursor: pointer; font-weight: bold;">📋 کپی شماره کارت</button>
         </div>
+
+        <div style="border: 2px dashed #dba6b7; border-radius: 14px; padding: 20px; text-align: center; background: #fffafb;">
+            <div style="font-size: 35px;">📷</div>
+            <h4 style="margin: 10px 0; color: #A85D73;">بارگذاری تصویر رسید</h4>
+            <p style="font-size: 11px; color: #888; margin-bottom: 15px;">حداکثر حجم عکس ۵ مگابایت</p>
+            <input type="file" id="paymentReceipt" accept="image/*" style="width: 100%;">
+            <img id="receiptPreview" style="max-width: 100%; max-height: 300px; border-radius: 12px; margin-top: 15px; display: none;">
+        </div>
+
+        <div style="background: #fff4f1; color: #9c5145; padding: 12px; border-radius: 10px; font-size: 12px; line-height: 2; margin-top: 20px;">
+            ⚠️ پس از واریز، تصویر رسید پرداخت را بارگذاری کنید. سفارش شما پس از بررسی و تأیید پرداخت نهایی می‌شود.
+        </div>
+
+        <button type="button" onclick="submitCardPayment()" style="width: 100%; border: none; background: #a85d73; color: white; padding: 16px; border-radius: 13px; font-family: inherit; font-size: 15px; font-weight: bold; margin-top: 20px; cursor: pointer;">ثبت سفارش و ارسال رسید</button>
     </div>
 </div>
 
@@ -355,55 +372,32 @@
             <h3>راهنمای خرید از حور کالکشن</h3>
             <p>لطفاً پیش از ثبت سفارش، موارد زیر را مطالعه کنید.</p>
         </div>
-
         <section class="rules-card">
             <div class="rules-card-title"><span>🛍️</span> ثبت سفارش</div>
             <p>لطفاً هنگام ثبت سفارش، نام و نام خانوادگی، شماره تماس و نشانی کامل گیرنده را با دقت وارد کنید. مسئولیت صحت اطلاعات واردشده بر عهده خریدار است.</p>
         </section>
-
         <section class="rules-card">
             <div class="rules-card-title"><span>💳</span> پرداخت و بیعانه</div>
             <p>پرداخت سفارش طبق روش پرداخت اعلام‌شده توسط فروشگاه انجام می‌شود.</p>
-            <p>بیعانه پرداخت‌شده قابل برگشت نیست. لطفاً پیش از پرداخت بیعانه، از انتخاب و مشخصات کالا اطمینان حاصل کنید.</p>
+            <p>بیعانه پرداخت‌شده قابل برگشت نیست.</p>
         </section>
-
         <section class="rules-card">
-            <div class="rules-card-title"><span>🚚</span> روش ارسال و هزینه آن</div>
-            <p>ارسال سفارش به سایر شهرها از طریق تیپاکس انجام می‌شود.</p>
-            <p>ارسال سفارش‌های شهر درگز از طریق پیک انجام می‌شود.</p>
-            <p>هزینه ارسال در هر دو روش بر عهده مشتری است.</p>
+            <div class="rules-card-title"><span>🚚</span> روش ارسال</div>
+            <p>ارسال به سایر شهرها با تیپاکس و در شهر درگز با پیک انجام می‌شود. هزینه ارسال بر عهده مشتری است.</p>
         </section>
-
         <section class="rules-card">
-            <div class="rules-card-title"><span>⏱️</span> زمان تحویل سفارش</div>
-            <p>سفارش‌های سایر شهرها طی ۳ الی ۴ روز کاری تحویل داده می‌شوند.</p>
-            <p>سفارش‌های شهر درگز معمولاً طی ۱ روز تحویل داده می‌شوند.</p>
-            <p>زمان تحویل ممکن است با توجه به شرایط ارسال و شرکت حمل‌ونقل تغییر کند.</p>
+            <div class="rules-card-title"><span>🔄</span> شرایط تعویض</div>
+            <p>تعویض فقط در صورت وجود خرابی و حداکثر تا ۲۴ ساعت پس از تحویل، با ارسال عکس یا فیلم امکان‌پذیر است.</p>
         </section>
-
-        <section class="rules-card">
-            <div class="rules-card-title"><span>🔄</span> شرایط تعویض کالا</div>
-            <p>تعویض کالا فقط در صورت وجود خرابی در محصول امکان‌پذیر است.</p>
-            <p>مشتری باید حداکثر تا ۲۴ ساعت پس از تحویل کالا، خرابی محصول را به فروشگاه اطلاع دهد.</p>
-            <p>برای بررسی خرابی، ارسال عکس یا فیلم از محصول الزامی است.</p>
-        </section>
-
-        <section class="rules-card">
-            <div class="rules-card-title"><span>🧾</span> لغو سفارش و بازگشت وجه</div>
-            <p>بیعانه پرداخت‌شده قابل برگشت نیست. پیش از ثبت سفارش و پرداخت بیعانه، لطفاً از انتخاب خود اطمینان حاصل کنید.</p>
-        </section>
-
         <div class="rules-contact">
             <span>💗</span>
             <div>
                 <strong>سوالی دارید؟</strong>
-                <p>برای راهنمایی بیشتر با ما در ارتباط باشید.</p>
                 <a href="tel:09155838707">۰۹۱۵۵۸۳۸۷۰۷</a>
-                <a href="https://wa.me/989155838707" target="_blank" rel="noopener">ارسال پیام در واتساپ</a>
+                <a href="https://wa.me/989155838707" target="_blank" rel="noopener">واتساپ</a>
             </div>
         </div>
-
-        <p class="rules-note">ثبت سفارش در حور کالکشن به منزله آگاهی و پذیرش قوانین و مقررات فروشگاه است.</p>
+        <p class="rules-note">ثبت سفارش به منزله پذیرش قوانین فروشگاه است.</p>
     </div>
 </div>
 
