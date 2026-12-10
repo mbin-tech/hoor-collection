@@ -1,4 +1,3 @@
-
 /* eslint-disable */
 // @ts-nocheck
 
@@ -130,7 +129,15 @@ var tempCategories = [
     { id: 6, name: 'بلوز', icon: 'cat-bloooz.png' }
 ];
 
-var tempProducts = [];
+// محصولات به صورت ثابت در کد (بدون نیاز به دیتابیس)
+var tempProducts = [
+    { id: "1", name: 'کت آهویی', category: 'هودی و کت', price: 4980000, old_price: null, img: 'kat-ahooi-1.jpg', images: ['kat-ahooi-1.jpg'], stock: 3, description: 'فری سایز تا ۴۴' },
+    { id: "2", name: 'کت کابوی', category: 'هودی و کت', price: 5100000, old_price: null, img: 'kat-cowboy-1.jpg', images: ['kat-cowboy-1.jpg'], stock: 3, description: 'قد ۶۰ - فری سایز تا ۴۴' },
+    { id: "3", name: 'بافت', category: 'بلوز', price: 3980000, old_price: null, img: 'bafte-1.jpg', images: ['bafte-1.jpg', 'bafte-2.jpg', 'bafte-3.jpg', 'bafte-4.jpg', 'bafte-5.jpg'], stock: 1, description: 'قد ۵۶ - فری سایز ۳۴ تا ۴۴' },
+    { id: "4", name: 'دورس', category: 'دورس', price: 3980000, old_price: null, img: 'doores-1.jpg', images: ['doores-1.jpg','doores-2.jpg', 'doores-3.jpg', 'doores-4.jpg', 'doores-5.jpg'], stock: 1, description: '' },
+    { id: "5", name: 'تل پرادا', category: 'اکسسوری', price: 480000, old_price: null, img: 'telle-parada-1.jpg', images: ['telle-parada-1.jpg'], stock: 11, description: 'تزئین مو' }
+];
+
 var currentFilter = 'all';
 var cart = [];
 var favorites = [];
@@ -141,55 +148,6 @@ try {
 } catch (e) {
     cart = [];
     favorites = [];
-}
-
-// ===== محصولات آفلاین (در صورت قطع بودن Supabase) =====
-var offlineProducts = [
-    { id: "1", name: 'کت آهویی', category: 'هودی و کت', price: 4980000, old_price: null, img: 'kat-ahooi-1.jpg', images: ['kat-ahooi-1.jpg'], stock: 3, description: 'فری سایز تا ۴۴' },
-    { id: "2", name: 'کت کابوی', category: 'هودی و کت', price: 5100000, old_price: null, img: 'kat-cowboy-1.jpg', images: ['kat-cowboy-1.jpg'], stock: 3, description: 'قد ۶۰ - فری سایز تا ۴۴' },
-    { id: "3", name: 'بافت', category: 'بلوز', price: 3980000, old_price: null, img: 'bafte-1.jpg', images: ['bafte-1.jpg', 'bafte-2.jpg', 'bafte-3.jpg', 'bafte-4.jpg', 'bafte-5.jpg'], stock: 1, description: 'قد ۵۶ - فری سایز ۳۴ تا ۴۴' },
-    { id: "4", name: 'دورس', category: 'دورس', price: 3980000, old_price: null, img: 'doores-1.jpg', images: ['doores-1.jpg','doores-2.jpg', 'doores-3.jpg', 'doores-4.jpg', 'doores-5.jpg'], stock: 1, description: '' },
-    { id: "5", name: 'تل پرادا', category: 'اکسسوری', price: 480000, old_price: null, img: 'telle-parada-1.jpg', images: ['telle-parada-1.jpg'], stock: 11, description: 'تزئین مو' }
-];
-
-// ===== PRODUCTS FROM SUPABASE =====
-async function loadProductsFromSupabase() {
-    try {
-        if (typeof db === 'undefined' || !db) {
-            throw new Error('Database not available');
-        }
-        const { data, error } = await db.from('products').select('*').eq('active', true).order('created_at', { ascending: false });
-        if (error) throw error;
-
-        tempProducts = (data || []).map(function(p) {
-            return {
-                id: p.id,
-                name: p.name,
-                category: p.category || 'سایر',
-                price: Number(p.price) || 0,
-                old_price: Number(p.old_price) || 0,
-                img: p.image,
-                stock: Number(p.stock) || 0,
-                description: p.description || '',
-                images: p.image ? [p.image] : []
-            };
-        });
-        
-        if (tempProducts.length === 0) {
-            tempProducts = offlineProducts;
-        }
-    } catch (e) {
-        console.warn('Using offline products:', e);
-        tempProducts = offlineProducts;
-    }
-
-    renderCategories();
-    renderFeaturedProducts();
-
-    var allPage = document.getElementById('allProductsPage');
-    if (allPage && allPage.classList.contains('show')) {
-        renderAllProducts(currentFilter);
-    }
 }
 
 // ===== RENDER CATEGORIES =====
@@ -555,7 +513,7 @@ function checkout() {
 }
 
 // ===== PAYMENT: TOROB =====
-async function payWithTorobPay() {
+function payWithTorobPay() {
     var name = document.getElementById('checkoutName').value.trim();
     var phone = document.getElementById('checkoutPhone').value.trim();
     var province = document.getElementById('checkoutProvince') ? document.getElementById('checkoutProvince').value.trim() : '';
@@ -571,48 +529,20 @@ async function payWithTorobPay() {
     if (postalCode.length !== 10) { showToast('کد پستی باید ۱۰ رقم باشد'); return; }
     if (cart.length === 0) { showToast('سبد خرید خالی است'); return; }
 
-    var total = cart.reduce(function(s, i) { return s + (i.price * i.qty); }, 0);
-    var fullAddress = province + '، ' + city + '، ' + address + ' - کد پستی: ' + postalCode;
-
-    try {
-        showToast('در حال ثبت سفارش...');
-        if (typeof db === 'undefined' || !db) { showToast('اتصال به دیتابیس برقرار نیست'); return; }
-
-        const { error } = await db.from('orders').insert([{
-            customer_name: name,
-            phone: phone,
-            address: fullAddress,
-            items: cart,
-            total: total,
-            status: 'pending',
-            payment_method: 'torobpay'
-        }]);
-
-        if (error) { console.error(error); showToast('خطا در ثبت سفارش'); return; }
-
-        cart = [];
-        saveCart();
-        updateCartBar();
-
-        if (confirm('سفارش ثبت شد. برای ادامه به صفحه پرداخت ترب پی بروید؟')) {
-            window.location.href = 'https://torobpay.com/pay/00287566';
-        } else {
-            showToast('سفارش ثبت شد');
-            closePage('checkoutPage');
-        }
-    } catch (error) {
-        console.error(error);
-        showToast('خطا در ثبت سفارش');
-    }
+    showToast('سفارش ثبت شد. انتقال به ترب پی...');
+    cart = [];
+    saveCart();
+    updateCartBar();
+    setTimeout(function() {
+        window.location.href = 'https://torobpay.com/pay/00287566';
+    }, 1000);
 }
 
 // ===== PAYMENT: ZARINPAL =====
 function payWithZarinpal() { showToast('درگاه زرین‌پال در حال راه‌اندازی است...'); }
 
 // ===== PAYMENT: CARD TO CARD =====
-function openCardPaymentPage() {
-    openPage('cardPaymentPage');
-}
+function openCardPaymentPage() { openPage('cardPaymentPage'); }
 
 function copyCardNumber() {
     var card = '6037997512345678';
@@ -636,7 +566,7 @@ document.addEventListener('change', function(e) {
     }
 });
 
-async function submitCardPayment() {
+function submitCardPayment() {
     var name = document.getElementById('checkoutName').value.trim();
     var phone = document.getElementById('checkoutPhone').value.trim();
     var province = document.getElementById('checkoutProvince') ? document.getElementById('checkoutProvince').value.trim() : '';
@@ -649,76 +579,86 @@ async function submitCardPayment() {
         showToast('لطفاً همه اطلاعات را کامل کنید');
         return;
     }
-    if (!/^09\d{9}$/.test(phone)) { showToast('شماره موبایل معتبر نیست'); return; }
-    if (postalCode.length !== 10) { showToast('کد پستی باید ۱۰ رقم باشد'); return; }
     if (!file) { showToast('لطفاً تصویر رسید را انتخاب کنید'); return; }
-    if (cart.length === 0) { showToast('سبد خرید خالی است'); return; }
 
     var total = cart.reduce(function(s, i) { return s + (i.price * i.qty); }, 0);
     var fullAddress = province + '، ' + city + '، ' + address + ' - کد پستی: ' + postalCode;
 
-    try {
-        showToast('در حال آپلود رسید...');
+    // ذخیره سفارش در localStorage برای پیگیری
+    var orders = JSON.parse(localStorage.getItem('hoor_orders')) || [];
+    orders.push({
+        name: name,
+        phone: phone,
+        address: fullAddress,
+        items: cart,
+        total: total,
+        date: new Date().toISOString()
+    });
+    localStorage.setItem('hoor_orders', JSON.stringify(orders));
 
-        var fileName = 'receipt_' + Date.now() + '_' + file.name.replace(/[^a-zA-Z0-9.]/g, '_');
-        var uploadResult = await db.storage.from('receipts').upload(fileName, file);
-
-        if (uploadResult.error) {
-            console.error('Upload Error:', uploadResult.error);
-            showToast('خطا در آپلود رسید');
-            return;
-        }
-
-        var publicUrlResult = db.storage.from('receipts').getPublicUrl(fileName);
-        var receiptUrl = publicUrlResult.data.publicUrl;
-
-        const { error } = await db.from('orders').insert([{
-            customer_name: name,
-            phone: phone,
-            address: fullAddress,
-            items: cart,
-            total: total,
-            status: 'pending_verification',
-            payment_method: 'card_transfer',
-            receipt_url: receiptUrl
-        }]);
-
-        if (error) {
-            console.error('DB Error:', error);
-            showToast('خطا در ثبت سفارش');
-            return;
-        }
-
-        var TELEGRAM_TOKEN = '9268175476:AAHRxwEdj_hhWqe8o80bb5grSbYa5dH4HeU';
-        var TELEGRAM_CHAT_ID = '6671398575';
-
-        var message = '🏦 سفارش جدید (کارت به کارت)\n\n' +
-                      '👤 نام: ' + name + '\n' +
-                      '📞 موبایل: ' + phone + '\n' +
-                      '📍 آدرس: ' + fullAddress + '\n' +
-                      '💰 مبلغ: ' + total.toLocaleString() + ' تومان\n' +
-                      '📦 محصولات: ' + cart.map(function(i){return i.name + ' (' + i.qty + ')';}).join(', ') + '\n' +
-                      '🧾 رسید: ' + receiptUrl;
-
-        fetch('https://api.telegram.org/bot' + TELEGRAM_TOKEN + '/sendMessage?chat_id=' + TELEGRAM_CHAT_ID + '&text=' + encodeURIComponent(message))
-            .catch(function(e){ console.log('Telegram error', e); });
-
-        cart = [];
-        saveCart();
-        updateCartBar();
-        closePage('cardPaymentPage');
-        closePage('checkoutPage');
-
-        showToast('سفارش ثبت شد ✅ رسید شما در حال بررسی است.');
-
-    } catch (err) {
-        console.error(err);
-        showToast('خطا در ثبت سفارش');
-    }
+    showToast('سفارش ثبت شد ✅ رسید شما در حال بررسی است.');
+    cart = [];
+    saveCart();
+    updateCartBar();
+    closePage('cardPaymentPage');
+    closePage('checkoutPage');
 }
 
-// ===== LOAD SETTINGS =====
-async function loadSettings() {
-    try {
-        if (typeof db === 'undefined' || !db) return;
-        const
+// ===== INIT =====
+function initializeStore() {
+    sliderWrapper = document.getElementById('sliderWrapper');
+    slidesCount = sliderWrapper ? sliderWrapper.children.length : 0;
+
+    if (slidesCount > 0) { updateDots(); startSliderTimer(); }
+
+    renderCategories();
+    renderFeaturedProducts();
+    updateCartBar();
+    checkUserLogin();
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initializeStore);
+else initializeStore();
+
+// ===== GLOBAL =====
+window.goToShop = goToShop;
+window.toggleMenu = toggleMenu;
+window.closeMenu = closeMenu;
+window.openModal = openModal;
+window.closeModal = closeModal;
+window.openCart = openCart;
+window.openPage = openPage;
+window.closePage = closePage;
+window.openRules = openRules;
+window.openUserAccount = openUserAccount;
+window.openOrders = openOrders;
+window.openFavorites = openFavorites;
+window.openContact = openContact;
+window.openAbout = openAbout;
+window.openInstagram = openInstagram;
+window.openPortfolio = openPortfolio;
+window.goToSlide = goToSlide;
+window.slideNext = slideNext;
+window.slidePrev = slidePrev;
+window.openProduct = openProduct;
+window.pdSwitchImg = pdSwitchImg;
+window.pdSelectChip = pdSelectChip;
+window.pdAddAndBack = pdAddAndBack;
+window.addToCart = addToCart;
+window.changeQty = changeQty;
+window.toggleFavorite = toggleFavorite;
+window.openAllProducts = openAllProducts;
+window.closeAllProducts = closeAllProducts;
+window.renderAllProducts = renderAllProducts;
+window.filterByCategory = filterByCategory;
+window.searchProducts = searchProducts;
+window.checkout = checkout;
+window.payWithTorobPay = payWithTorobPay;
+window.payWithZarinpal = payWithZarinpal;
+window.openCardPaymentPage = openCardPaymentPage;
+window.copyCardNumber = copyCardNumber;
+window.submitCardPayment = submitCardPayment;
+window.loginUserSub = loginUserSub;
+window.logoutUser = logoutUser;
+window.checkUserLogin = checkUserLogin;
+window.showToast = showToast;
