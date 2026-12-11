@@ -19,7 +19,7 @@
             <span class="sub-line">پروانه‌ای برای بال‌های تو</span>
             <span class="sub-line small">پوشاک زنانه اسپرت</span>
         </p>
-        <button class="enter-btn" onclick="openShop()">ورود به فروشگاه</button>
+        <button class="enter-btn" type="button" onclick="document.getElementById('landing-page').style.display='none'; document.getElementById('main-page').style.display='block';">ورود به فروشگاه</button>
     </div>
 </div>
 
@@ -114,7 +114,7 @@
 
 <div class="toast" id="toast"></div>
 
-<div id="userPage" class="sub-page"><header class="sub-page-header"><button class="back-btn" onclick="closeSubPage('userPage')">→</button><h2>حساب کاربری</h2></header><div class="sub-page-body"><div class="form-group"><label>موبایل</label><input id="uPhone"></div><div class="form-group"><label>نام</label><input id="uName"></div><button class="primary-btn" onclick="doLogin()">ورود</button><p id="welcomeMsg" style="display:none;text-align:center;"></p></div></div>
+<div id="userPage" class="sub-page"><header class="sub-page-header"><button class="back-btn" onclick="closeSubPage('userPage')">→</button><h2>حساب کاربری</h2></header><div class="sub-page-body"><div class="form-group"><label>موبایل</label><input id="uPhone"></div><div class="form-group"><label>نام</label><input id="uName"></div><button class="primary-btn" onclick="doLogin()">ورود</button><p id="welcomeMsg" style="display:none;text-align:center;margin-top:15px;"></p></div></div>
 <div id="ordersPage" class="sub-page"><header class="sub-page-header"><button class="back-btn" onclick="closeSubPage('ordersPage')">→</button><h2>سفارشات</h2></header><div class="sub-page-body"><div class="empty-state"><span class="empty-icon">📭</span><p>سفارشی ثبت نکردید</p></div></div></div>
 <div id="favoritesPage" class="sub-page"><header class="sub-page-header"><button class="back-btn" onclick="closeSubPage('favoritesPage')">→</button><h2>علاقه‌مندی‌ها</h2></header><div class="sub-page-body"><div id="favList"></div></div></div>
 <div id="contactPage" class="sub-page"><header class="sub-page-header"><button class="back-btn" onclick="closeSubPage('contactPage')">→</button><h2>تماس</h2></header><div class="sub-page-body" style="text-align:center;padding-top:40px;"><p style="font-size:22px;color:#A85D73;">۰۹۱۵۵۸۳۸۷۰۷</p><p style="margin-top:15px;">درگز</p></div></div>
