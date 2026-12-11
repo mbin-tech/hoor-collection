@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>حور کالکشن | پوشاک زنانه اسپرت</title>
-<link rel="icon" type="image/jpeg" href="logo.jpg">
+<title>حور کالکشن</title>
+<link rel="icon" href="logo.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
@@ -128,7 +128,6 @@
 
 <div class="toast" id="toast"></div>
 
-<!-- ==== صفحات داخلی ==== -->
 <div id="userPage" class="sub-page">
     <header class="sub-page-header">
         <button class="back-btn" onclick="closeSubPage('userPage')">→</button>
@@ -244,7 +243,6 @@
 </div>
 
 <script>
-// ==== محصولات ====
 var products = [
     { id: "1", name: 'کت آهویی', category: 'هودی و کت', price: 4980000, img: 'kat-ahooi-1.jpg', stock: 3, description: 'فری سایز تا ۴۴' },
     { id: "2", name: 'کت کابوی', category: 'هودی و کت', price: 5100000, img: 'kat-cowboy-1.jpg', stock: 3, description: 'قد ۶۰' },
@@ -272,25 +270,21 @@ var currentSlide = 0;
 var slides = document.querySelectorAll('.slide');
 var sliderInterval;
 
-// ==== ورود ====
 function openShop() {
     document.getElementById('landing-page').style.display = 'none';
     document.getElementById('main-page').style.display = 'block';
     window.scrollTo(0, 0);
 }
 
-// ==== منو ====
 function toggleMenu() {
     document.getElementById('sideMenu').classList.toggle('show');
     document.getElementById('menuOverlay').classList.toggle('show');
 }
 
-// ==== مودال ====
 function openModal(id) { document.getElementById(id).classList.add('show'); }
 function closeModal(id) { document.getElementById(id).classList.remove('show'); }
 function openCart() { openModal('cartModal'); renderCart(); }
 
-// ==== صفحات داخلی ====
 function openSubPage(id) {
     document.querySelectorAll('.sub-page').forEach(function(p) { p.classList.remove('show'); });
     document.getElementById(id).classList.add('show');
@@ -301,17 +295,17 @@ function closeSubPage(id) {
     document.body.style.overflow = '';
 }
 
-function goToUser() { openSubPage('userPage'); checkLogin(); }
-function goToOrders() { openSubPage('ordersPage'); }
-function goToFavorites() { openSubPage('favoritesPage'); renderFav(); }
-function goToContact() { openSubPage('contactPage'); }
-function goToAbout() { openSubPage('aboutPage'); }
-function goToRules() { openSubPage('rulesPage'); }
+function goToUser() { toggleMenu(); openSubPage('userPage'); checkLogin(); }
+function goToOrders() { toggleMenu(); openSubPage('ordersPage'); }
+function goToFavorites() { toggleMenu(); openSubPage('favoritesPage'); renderFav(); }
+function goToContact() { toggleMenu(); openSubPage('contactPage'); }
+function goToAbout() { toggleMenu(); openSubPage('aboutPage'); }
+function goToRules() { toggleMenu(); openSubPage('rulesPage'); }
 function goToInstagram() {
+    toggleMenu();
     if (confirm('VPN روشن است؟')) window.location.href = 'https://instagram.com/Hoor_collectioon';
 }
 
-// ==== اسلایدر ====
 function updateDots() {
     var dots = document.getElementById('sliderDots');
     var html = '';
@@ -329,7 +323,6 @@ function slideNext() { currentSlide = (currentSlide + 1) % slides.length; goToSl
 function slidePrev() { currentSlide = (currentSlide - 1 + slides.length) % slides.length; goToSlide(currentSlide); }
 function startSlider() { sliderInterval = setInterval(slideNext, 5000); }
 
-// ==== دسته‌بندی ====
 function renderCategories() {
     var html = '';
     categories.forEach(function(cat) {
@@ -343,7 +336,6 @@ function renderCategories() {
     document.getElementById('categoriesGrid').innerHTML = html;
 }
 
-// ==== کارت ====
 function makeCard(p) {
     var badge = p.stock <= 0 ? '<span class="product-badge sold-out">ناموجود</span>' : '';
     var btn = p.stock > 0
@@ -397,7 +389,6 @@ function renderAll(filter) {
     renderTabs();
 }
 
-// ==== توست ====
 function toast(msg) {
     var t = document.getElementById('toast');
     t.textContent = msg;
@@ -405,7 +396,6 @@ function toast(msg) {
     setTimeout(function() { t.classList.remove('show'); }, 2500);
 }
 
-// ==== سبد ====
 function saveCart() { localStorage.setItem('hoor_cart', JSON.stringify(cart)); }
 function addToCart(id) {
     var p = products.find(function(x) { return x.id === id; });
@@ -466,7 +456,6 @@ function changeQty(id, d) {
     saveCart(); renderCart(); updateCartBar();
 }
 
-// ==== علاقه‌مندی ====
 function saveFav() { localStorage.setItem('hoor_favorites', JSON.stringify(favorites)); }
 function toggleFav(id) {
     var idx = favorites.indexOf(id);
@@ -491,7 +480,6 @@ function renderFav() {
     c.innerHTML = html;
 }
 
-// ==== جستجو ====
 function doSearch() {
     var q = document.getElementById('searchInput').value.trim().toLowerCase();
     var r = document.getElementById('searchResults');
@@ -511,7 +499,6 @@ function doSearch() {
 }
 function filterCat(cat) { openAllProducts(); renderAll(cat); }
 
-// ==== محصول ====
 function openProduct(id) {
     var p = products.find(function(x) { return x.id === id; });
     if (!p) return;
@@ -531,7 +518,6 @@ function openProduct(id) {
     openSubPage('productPage');
 }
 
-// ==== ورود کاربر ====
 function checkLogin() {
     var u = null;
     try { u = JSON.parse(localStorage.getItem('hoor_user')); } catch(e) {}
@@ -563,7 +549,6 @@ function doLogout() {
     checkLogin();
 }
 
-// ==== پرداخت ====
 function goToCheckout() {
     if (cart.length === 0) { toast('سبد خالی است'); return; }
     var u = null;
@@ -580,7 +565,6 @@ function payTorob() {
     setTimeout(function() { window.location.href = 'https://torobpay.com/pay/00287566'; }, 1000);
 }
 
-// ==== شروع ====
 window.addEventListener('load', function() {
     renderCategories();
     renderFeatured();
