@@ -19,7 +19,7 @@
             <span class="sub-line">پروانه‌ای برای بال‌های تو</span>
             <span class="sub-line small">پوشاک زنانه اسپرت</span>
         </p>
-        <button class="enter-btn" type="button" onclick="document.getElementById('landing-page').style.display='none'; document.getElementById('main-page').style.display='block';">ورود به فروشگاه</button>
+        <button class="enter-btn" type="button" onclick="goToShop()">ورود به فروشگاه</button>
     </div>
 </div>
 
@@ -28,7 +28,7 @@
         <button class="menu-btn" onclick="toggleMenu()">☰</button>
         <div class="header-logo-wrap"><img src="logo.jpg"></div>
         <div class="header-actions">
-            <button class="icon-btn" onclick="goToFavorites()"><span class="heart-icon">♡</span></button>
+            <button class="icon-btn" onclick="openFavorites()"><span class="heart-icon">♡</span></button>
             <button class="icon-btn" onclick="openCart()"><span class="bag-icon">🛍</span><span class="badge" id="cartBadge" style="display:none;">0</span></button>
         </div>
     </header>
@@ -38,20 +38,20 @@
             <div class="menu-logo-wrap"><img src="logo.jpg"></div>
             <button onclick="toggleMenu()">✕</button>
         </div>
-        <button onclick="goToUser()">👤 <span>حساب کاربری</span></button>
-        <button onclick="goToOrders()">📦 <span>سفارشات من</span></button>
-        <button onclick="goToFavorites()">❤️ <span>علاقه‌مندی‌ها</span></button>
+        <button onclick="openUserAccount()">👤 <span>حساب کاربری</span></button>
+        <button onclick="openOrders()">📦 <span>سفارشات من</span></button>
+        <button onclick="openFavorites()">❤️ <span>علاقه‌مندی‌ها</span></button>
         <div class="menu-divider"></div>
-        <button onclick="goToContact()">📞 <span>تماس با ما</span></button>
-        <button onclick="goToAbout()">ℹ️ <span>درباره حور</span></button>
-        <button onclick="goToRules()">📋 <span>قوانین</span></button>
-        <button onclick="goToInstagram()">📱 <span>اینستاگرام</span></button>
+        <button onclick="openContact()">📞 <span>تماس با ما</span></button>
+        <button onclick="openAbout()">ℹ️ <span>درباره حور</span></button>
+        <button onclick="openRules()">📋 <span>قوانین</span></button>
+        <button onclick="openInstagram()">📱 <span>اینستاگرام</span></button>
     </div>
     <div id="menuOverlay" class="menu-overlay" onclick="toggleMenu()"></div>
 
     <div class="search-section">
         <img src="butterfly.png" class="search-butterfly">
-        <input type="text" class="search-input" id="searchInput" placeholder="جستجو..." oninput="doSearch()">
+        <input type="text" class="search-input" id="searchInput" placeholder="جستجو..." oninput="searchProducts()">
         <div id="searchResults" class="search-results"></div>
     </div>
 
@@ -108,20 +108,71 @@
         <h2>سبد خرید</h2>
         <div id="cartItems" class="cart-items"></div>
         <div class="cart-total-box">جمع: <span id="cartModalTotal">۰</span></div>
-        <button onclick="goToCheckout()">ادامه و پرداخت</button>
+        <button onclick="checkout()">ادامه و پرداخت</button>
     </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
-<div id="userPage" class="sub-page"><header class="sub-page-header"><button class="back-btn" onclick="closeSubPage('userPage')">→</button><h2>حساب کاربری</h2></header><div class="sub-page-body"><div class="form-group"><label>موبایل</label><input id="uPhone"></div><div class="form-group"><label>نام</label><input id="uName"></div><button class="primary-btn" onclick="doLogin()">ورود</button><p id="welcomeMsg" style="display:none;text-align:center;margin-top:15px;"></p></div></div>
-<div id="ordersPage" class="sub-page"><header class="sub-page-header"><button class="back-btn" onclick="closeSubPage('ordersPage')">→</button><h2>سفارشات</h2></header><div class="sub-page-body"><div class="empty-state"><span class="empty-icon">📭</span><p>سفارشی ثبت نکردید</p></div></div></div>
-<div id="favoritesPage" class="sub-page"><header class="sub-page-header"><button class="back-btn" onclick="closeSubPage('favoritesPage')">→</button><h2>علاقه‌مندی‌ها</h2></header><div class="sub-page-body"><div id="favList"></div></div></div>
-<div id="contactPage" class="sub-page"><header class="sub-page-header"><button class="back-btn" onclick="closeSubPage('contactPage')">→</button><h2>تماس</h2></header><div class="sub-page-body" style="text-align:center;padding-top:40px;"><p style="font-size:22px;color:#A85D73;">۰۹۱۵۵۸۳۸۷۰۷</p><p style="margin-top:15px;">درگز</p></div></div>
-<div id="aboutPage" class="sub-page"><header class="sub-page-header"><button class="back-btn" onclick="closeSubPage('aboutPage')">→</button><h2>درباره</h2></header><div class="sub-page-body"><p style="text-align:right;line-height:2;">حور کالکشن، فروشگاه آنلاین پوشاک زنانه اسپرت.</p></div></div>
-<div id="rulesPage" class="sub-page"><header class="sub-page-header"><button class="back-btn" onclick="closeSubPage('rulesPage')">→</button><h2>قوانین</h2></header><div class="sub-page-body"><p style="text-align:right;line-height:2;">ارسال با تیپاکس. بیعانه قابل برگشت نیست.</p></div></div>
-<div id="checkoutPage" class="sub-page"><header class="sub-page-header"><button class="back-btn" onclick="closeSubPage('checkoutPage')">→</button><h2>تکمیل سفارش</h2></header><div class="sub-page-body" style="text-align:right;"><div class="form-group"><label>نام</label><input id="cName"></div><div class="form-group"><label>موبایل</label><input id="cPhone"></div><div class="form-group"><label>آدرس</label><textarea id="cAddr" style="width:100%;padding:12px;border-radius:12px;border:1px solid #eee;"></textarea></div><button class="primary-btn" onclick="payTorob()" style="margin-top:15px;">پرداخت با ترب پی 💰</button></div></div>
-<div id="productPage" class="sub-page"><header class="sub-page-header"><button class="back-btn" onclick="closeSubPage('productPage')">→</button><h2 id="pTitle">محصول</h2></header><div id="pBody"></div></div>
+<div id="userPage" class="sub-page">
+    <header class="sub-page-header"><button class="back-btn" onclick="closePage('userPage')">→</button><h2>حساب کاربری</h2></header>
+    <div class="sub-page-body">
+        <div id="userLoggedOut">
+            <div class="form-group"><label>موبایل</label><input id="userPhoneSub" type="tel"></div>
+            <div class="form-group"><label>نام</label><input id="userNameSub"></div>
+            <div class="form-group"><label>رمز</label><input id="userPasswordSub" type="password"></div>
+            <button class="primary-btn" onclick="loginUserSub()">ورود</button>
+        </div>
+        <div id="userLoggedIn" style="display:none;">
+            <h3 id="welcomeName" style="text-align:center;"></h3>
+            <p id="welcomePhone" style="text-align:center;margin-bottom:20px;"></p>
+            <button class="logout-btn" onclick="logoutUser()">خروج</button>
+        </div>
+    </div>
+</div>
+
+<div id="ordersPage" class="sub-page">
+    <header class="sub-page-header"><button class="back-btn" onclick="closePage('ordersPage')">→</button><h2>سفارشات</h2></header>
+    <div class="sub-page-body"><div class="empty-state"><span class="empty-icon">📭</span><p>سفارشی نیست</p></div></div>
+</div>
+
+<div id="favoritesPage" class="sub-page">
+    <header class="sub-page-header"><button class="back-btn" onclick="closePage('favoritesPage')">→</button><h2>علاقه‌مندی‌ها</h2></header>
+    <div class="sub-page-body"><div id="favoritesPageList"></div></div>
+</div>
+
+<div id="contactPage" class="sub-page">
+    <header class="sub-page-header"><button class="back-btn" onclick="closePage('contactPage')">→</button><h2>تماس</h2></header>
+    <div class="sub-page-body" style="text-align:center;padding-top:40px;">
+        <p style="font-size:22px;color:#A85D73;">۰۹۱۵۵۸۳۸۷۰۷</p>
+        <p style="margin-top:15px;">درگز</p>
+    </div>
+</div>
+
+<div id="aboutPage" class="sub-page">
+    <header class="sub-page-header"><button class="back-btn" onclick="closePage('aboutPage')">→</button><h2>درباره</h2></header>
+    <div class="sub-page-body"><p style="text-align:right;line-height:2;">حور کالکشن، فروشگاه آنلاین پوشاک زنانه اسپرت.</p></div>
+</div>
+
+<div id="rulesPage" class="sub-page">
+    <header class="sub-page-header"><button class="back-btn" onclick="closePage('rulesPage')">→</button><h2>قوانین</h2></header>
+    <div class="sub-page-body"><p style="text-align:right;line-height:2;">ارسال با تیپاکس.</p></div>
+</div>
+
+<div id="checkoutPage" class="sub-page">
+    <header class="sub-page-header"><button class="back-btn" onclick="closePage('checkoutPage')">→</button><h2>تکمیل سفارش</h2></header>
+    <div class="sub-page-body" style="text-align:right;">
+        <div class="form-group"><label>نام</label><input id="checkoutName"></div>
+        <div class="form-group"><label>موبایل</label><input id="checkoutPhone" type="tel"></div>
+        <div class="form-group"><label>آدرس</label><textarea id="checkoutAddress" rows="2" style="width:100%;padding:12px;border-radius:12px;border:1px solid #eee;"></textarea></div>
+        <button class="primary-btn" onclick="payWithTorobPay()" style="margin-top:15px;">پرداخت با ترب پی 💰</button>
+    </div>
+</div>
+
+<div id="productPage" class="sub-page">
+    <header class="sub-page-header"><button class="back-btn" onclick="closePage('productPage')">→</button><h2 id="productPageTitle">محصول</h2></header>
+    <div id="productPageBody"></div>
+</div>
 
 <script src="app.js"></script>
 </body>
