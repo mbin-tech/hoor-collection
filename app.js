@@ -14,13 +14,7 @@ try { favs = JSON.parse(localStorage.getItem('hoor_favorites')) || []; } catch(e
 
 var currentFilter = 'all', currentSlide = 0;
 var slides = document.querySelectorAll('.slide');
-var sliderInterval;
 
-function openShop() {
-    document.getElementById('landing-page').style.display = 'none';
-    document.getElementById('main-page').style.display = 'block';
-    window.scrollTo(0, 0);
-}
 function toggleMenu() {
     document.getElementById('sideMenu').classList.toggle('show');
     document.getElementById('menuOverlay').classList.toggle('show');
@@ -130,7 +124,7 @@ function addToCart(id) {
     if (!p || p.stock <= 0) { toast('ناموجود'); return; }
     var ex = cart.find(function(i) { return i.id === id; });
     if (ex) ex.qty++; else cart.push({ id: p.id, name: p.name, price: p.price, qty: 1 });
-    toast('به سبد اضافه شد ✓'); saveCart(); updateCartBar();
+    toast('✓'); saveCart(); updateCartBar();
 }
 function updateCartBar() {
     var count = cart.reduce(function(s, i) { return s + i.qty; }, 0);
@@ -140,17 +134,14 @@ function updateCartBar() {
         bar.style.display = 'flex';
         if (badge) { badge.style.display = 'flex'; badge.textContent = count; }
         document.getElementById('cartCount').textContent = count;
-        document.getElementById('cartTotal').textContent = total.toLocaleString() + ' تومان';
-    } else {
-        bar.style.display = 'none';
-        if (badge) badge.style.display = 'none';
-    }
+        document.getElementById('cartTotal').textContent = total.toLocaleString();
+    } else { bar.style.display = 'none'; if (badge) badge.style.display = 'none'; }
     saveCart();
 }
 function renderCart() {
     var c = document.getElementById('cartItems');
     if (!cart.length) {
-        c.innerHTML = '<p style="text-align:center;color:#999;padding:30px;">خالی است</p>';
+        c.innerHTML = '<p style="text-align:center;color:#999;padding:30px;">خالی</p>';
         document.getElementById('cartModalTotal').textContent = '۰';
         return;
     }
@@ -172,7 +163,7 @@ function changeQty(id, d) {
 
 function toggleFav(id) {
     var idx = favs.indexOf(id);
-    if (idx === -1) { favs.push(id); toast('♥'); } else { favs.splice(idx, 1); toast('حذف'); }
+    if (idx === -1) { favs.push(id); } else { favs.splice(idx, 1); }
     localStorage.setItem('hoor_favorites', JSON.stringify(favs));
     renderFeatured(); renderFav();
 }
@@ -204,7 +195,7 @@ function openProduct(id) {
     var p = products.find(function(x) { return x.id === id; });
     if (!p) return;
     var html = '<div style="margin:15px;border-radius:18px;overflow:hidden;height:350px;"><img src="' + p.img + '" style="width:100%;height:100%;object-fit:cover;"></div>';
-    html += '<div style="padding:15px;"><h1 style="font-size:20px;margin-bottom:8px;">' + p.name + '</h1><div style="color:#999;font-size:12px;margin-bottom:12px;">' + p.category + '</div><div style="font-size:20px;font-weight:800;color:#A85D73;">' + p.price.toLocaleString() + ' تومان</div></div>';
+    html += '<div style="padding:15px;"><h1 style="font-size:20px;">' + p.name + '</h1><div style="color:#999;font-size:12px;margin:8px 0;">' + p.category + '</div><div style="font-size:20px;font-weight:800;color:#A85D73;">' + p.price.toLocaleString() + ' تومان</div></div>';
     html += '<div style="padding:15px;position:fixed;bottom:0;left:0;right:0;background:#fff;"><button onclick="addToCart(\'' + p.id + '\')" style="width:100%;padding:15px;border-radius:12px;background:#B56B82;color:#fff;border:none;font-family:inherit;font-weight:700;">افزودن به سبد</button></div>';
     document.getElementById('pTitle').textContent = p.name;
     document.getElementById('pBody').innerHTML = html;
@@ -238,5 +229,5 @@ window.addEventListener('load', function() {
     renderFeatured();
     updateCartBar();
     goToSlide(0);
-    sliderInterval = setInterval(slideNext, 5000);
+    setInterval(slideNext, 5000);
 });
