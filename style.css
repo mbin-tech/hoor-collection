@@ -719,3 +719,203 @@ img { max-width: 100%; display: block; }
     .section-title { font-size: 18px; }
     .hero-slider { height: 200px; }
    }
+
+
+/* ===== اصلاح نهایی صفحات قوانین و تماس ===== */
+
+.rules-hero h2 {
+    color: var(--pink-deep);
+    font-size: 18px;
+    margin: 0 0 10px;
+}
+
+.rules-hero p {
+    color: var(--text-mid);
+    line-height: 2;
+    margin: 0;
+    font-size: 13px;
+}
+
+.rules-card h3 {
+    color: var(--pink-deep);
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0 0 12px;
+}
+
+.rules-card ul {
+    padding-right: 20px;
+    margin: 0;
+}
+
+.rules-card li {
+    margin-bottom: 5px;
+}
+
+.rules-contact h3 {
+    color: var(--pink-deep);
+    font-size: 15px;
+    margin: 0 0 10px;
+}
+
+.rules-contact p {
+    color: var(--text-mid);
+    line-height: 2;
+    font-size: 13px;
+}
+
+.rules-contact a {
+    color: var(--pink-deep);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.contact-hero {
+    text-align: center;
+    padding: 25px 15px;
+    background: linear-gradient(135deg, #fff1f5, #fff8fa);
+    border-radius: 22px;
+    margin-bottom: 22px;
+}
+
+.contact-hero img {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    margin: 0 auto 10px;
+}
+
+.contact-hero h2 {
+    color: #A85D73;
+    font-size: 22px;
+    margin: 8px 0;
+}
+
+.contact-hero p {
+    color: #777;
+    line-height: 2;
+    margin: 0;
+}
+
+.contact-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+}
+
+.contact-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    background: #fff;
+    border: 1px solid #f1e2e7;
+    border-radius: 18px;
+    box-shadow: 0 4px 12px rgba(168, 93, 115, .06);
+}
+
+.contact-card .contact-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff0f4;
+    border-radius: 14px;
+    font-size: 23px;
+}
+
+.contact-card h3 {
+    color: #A85D73;
+    font-size: 15px;
+    margin: 0 0 6px;
+}
+
+.contact-card p {
+    color: #555;
+    margin: 0;
+    line-height: 1.9;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.contact-card a {
+    color: #A85D73;
+    text-decoration: none;
+}
+
+.contact-note {
+    margin-top: 20px;
+    padding: 16px;
+    background: #fff6f8;
+    border-radius: 16px;
+    color: #777;
+    line-height: 2;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* ===== تکمیل سفارش ===== */
+
+.checkout-form {
+    background: #fff;
+    border-radius: 20px;
+    padding: 18px;
+}
+
+.checkout-form .form-group {
+    margin-bottom: 16px;
+}
+
+.checkout-form label {
+    display: block;
+    margin-bottom: 8px;
+    color: #555;
+    font-weight: 600;
+}
+
+.checkout-form input,
+.checkout-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    border: 1px solid #eadde2;
+    border-radius: 12px;
+    font-family: Vazirmatn, sans-serif;
+    font-size: 14px;
+    outline: none;
+    text-align: right;
+}
+
+.checkout-form input:focus,
+.checkout-form textarea:focus {
+    border-color: #A85D73;
+}
+
+.checkout-description {
+    color: #888;
+    line-height: 2;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+/* ===== اصلاح نمایش موبایل ===== */
+
+@media (max-width: 400px) {
+    .rules-body {
+        padding: 12px;
+    }
+
+    .rules-card {
+        padding: 15px;
+    }
+
+    .contact-card {
+        padding: 14px;
+    }
+
+    .checkout-form {
+        padding: 14px;
+    }
+}
