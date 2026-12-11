@@ -150,7 +150,7 @@
 
 <div class="toast" id="toast"></div>
 
-<!-- ===== اسکریپت‌ها ===== -->
+<!-- ===== اسکریپت ===== -->
 <script src="script.js"></script>
 
 <!-- Decorations -->
@@ -302,51 +302,7 @@
                 </div>
                 <span class="arrow">‹</span>
             </button>
-            <button type="button" onclick="openCardPaymentPage()">
-                <span style="font-size: 20px;">🏦</span>
-                <div style="flex: 1; text-align: right; margin-right: 10px;">
-                    <div style="font-weight: 700; font-size: 14px;">کارت به کارت</div>
-                    <div style="font-size: 11px; color: var(--text-light); margin-top: 4px;">پرداخت و آپلود رسید</div>
-                </div>
-                <span class="arrow">‹</span>
-            </button>
         </div>
-    </div>
-</div>
-
-<!-- ===== SUB PAGE: CARD TO CARD PAYMENT ===== -->
-<div id="cardPaymentPage" class="sub-page">
-    <header class="sub-page-header">
-        <button class="back-btn" onclick="closePage('cardPaymentPage')">→</button>
-        <h2>پرداخت کارت به کارت</h2>
-        <div style="width: 40px;"></div>
-    </header>
-    <div class="sub-page-body" style="text-align: right;">
-        
-        <div class="page-icon-circle" style="margin: 0 auto 15px; background: #fff4f1; color: #a85d73; border-color: #efd6df;">🏦</div>
-        <h3 class="page-title" style="text-align: center; margin-bottom: 10px;">واریز مبلغ سفارش</h3>
-        <p class="page-sub" style="text-align: center; margin-bottom: 20px;">مبلغ سفارش را به کارت زیر واریز و تصویر رسید را بارگذاری کنید.</p>
-
-        <div style="background: #fffafb; border: 1px solid #efd6df; border-radius: 16px; padding: 18px; margin-bottom: 20px;">
-            <div style="text-align: center; font-size: 13px; margin-bottom: 10px; color: #888;">شماره کارت مقصد</div>
-            <div style="direction: ltr; text-align: center; font-size: 20px; font-weight: 800; letter-spacing: 2px; background: #fff; border: 1px dashed #dba6b7; border-radius: 12px; padding: 15px 8px; color: #a85d73; margin: 12px 0;">6037-9975-1234-5678</div>
-            <div style="text-align: center; font-size: 14px; font-weight: 700; margin-bottom: 15px;">به نام: مبینا احمدی</div>
-            <button type="button" onclick="copyCardNumber()" style="width: 100%; background: #f5e4eb; color: #a85d73; border: none; padding: 12px; border-radius: 10px; font-family: inherit; cursor: pointer; font-weight: bold;">📋 کپی شماره کارت</button>
-        </div>
-
-        <div style="border: 2px dashed #dba6b7; border-radius: 14px; padding: 20px; text-align: center; background: #fffafb;">
-            <div style="font-size: 35px;">📷</div>
-            <h4 style="margin: 10px 0; color: #A85D73;">بارگذاری تصویر رسید</h4>
-            <p style="font-size: 11px; color: #888; margin-bottom: 15px;">حداکثر حجم عکس ۵ مگابایت</p>
-            <input type="file" id="paymentReceipt" accept="image/*" style="width: 100%;">
-            <img id="receiptPreview" style="max-width: 100%; max-height: 300px; border-radius: 12px; margin-top: 15px; display: none;">
-        </div>
-
-        <div style="background: #fff4f1; color: #9c5145; padding: 12px; border-radius: 10px; font-size: 12px; line-height: 2; margin-top: 20px;">
-            ⚠️ پس از واریز، تصویر رسید پرداخت را بارگذاری کنید. سفارش شما پس از بررسی و تأیید پرداخت نهایی می‌شود.
-        </div>
-
-        <button type="button" onclick="submitCardPayment()" style="width: 100%; border: none; background: #a85d73; color: white; padding: 16px; border-radius: 13px; font-family: inherit; font-size: 15px; font-weight: bold; margin-top: 20px; cursor: pointer;">ثبت سفارش و ارسال رسید</button>
     </div>
 </div>
 
@@ -401,4 +357,4 @@
 </div>
 
 </body>
-</html>
+    </html>
