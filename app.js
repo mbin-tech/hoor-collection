@@ -1,597 +1,183 @@
-/* eslint-disable */
-// @ts-nocheck
-
-// ===== SLIDER =====
-var currentSlide = 0;
-var sliderWrapper = document.getElementById('sliderWrapper');
-var slidesCount = sliderWrapper ? sliderWrapper.children.length : 0;
-var sliderInterval = null;
-
-function updateDots() {
-    var dotsContainer = document.getElementById('sliderDots');
-    if (!dotsContainer) return;
-    var html = '';
-    for (var i = 0; i < slidesCount; i++) {
-        html += '<span class="' + (i === currentSlide ? 'active' : '') + '" onclick="goToSlide(' + i + ')"></span>';
-    }
-    dotsContainer.innerHTML = html;
-}
-function goToSlide(index) {
-    if (!sliderWrapper || !slidesCount) return;
-    currentSlide = (index + slidesCount) % slidesCount;
-    sliderWrapper.style.transform = 'translateX(' + (currentSlide * 100) + '%)';
-    updateDots();
-    resetSliderTimer();
-}
-function slideNext() {
-    if (!sliderWrapper || !slidesCount) return;
-    currentSlide = (currentSlide + 1) % slidesCount;
-    sliderWrapper.style.transform = 'translateX(' + (currentSlide * 100) + '%)';
-    updateDots();
-    resetSliderTimer();
-}
-function slidePrev() {
-    if (!sliderWrapper || !slidesCount) return;
-    currentSlide = (currentSlide - 1 + slidesCount) % slidesCount;
-    sliderWrapper.style.transform = 'translateX(' + (currentSlide * 100) + '%)';
-    updateDots();
-    resetSliderTimer();
-}
-function startSliderTimer() {
-    if (!slidesCount) return;
-    clearInterval(sliderInterval);
-    sliderInterval = setInterval(function() {
-        currentSlide = (currentSlide + 1) % slidesCount;
-        sliderWrapper.style.transform = 'translateX(' + (currentSlide * 100) + '%)';
-        updateDots();
-    }, 5000);
-}
-function resetSliderTimer() {
-    clearInterval(sliderInterval);
-    startSliderTimer();
-}
-
-// ===== LANDING =====
 function goToShop() {
-    var landing = document.getElementById('landing-page');
-    var main = document.getElementById('main-page');
-    if (landing) { landing.classList.add('hide'); setTimeout(function() { landing.style.display = 'none'; }, 600); }
-    if (main) { main.style.display = 'block'; main.style.opacity = '1'; main.style.visibility = 'visible'; }
+    document.getElementById('landing-page').style.display = 'none';
+    document.getElementById('main-page').style.display = 'block';
     window.scrollTo(0, 0);
 }
 
-// ===== MENU =====
 function toggleMenu() {
-    var menu = document.getElementById('sideMenu');
-    var overlay = document.getElementById('menuOverlay');
-    if (menu) menu.classList.toggle('show');
-    if (overlay) overlay.classList.toggle('show');
-}
-function closeMenu() {
-    var menu = document.getElementById('sideMenu');
-    var overlay = document.getElementById('menuOverlay');
-    if (menu) menu.classList.remove('show');
-    if (overlay) overlay.classList.remove('show');
+    document.getElementById('sideMenu').classList.toggle('show');
+    document.getElementById('menuOverlay').classList.toggle('show');
 }
 
-// ===== MODALS =====
-function openModal(id) { var el = document.getElementById(id); if (el) el.classList.add('show'); }
-function closeModal(id) { var el = document.getElementById(id); if (el) el.classList.remove('show'); }
-function openCart() { openModal('cartModal'); renderCartItems(); }
-
-// ===== SUB PAGES =====
-function openPage(pageId) {
-    if (!pageId) return;
-    closeMenu();
+function openPage(id) {
+    document.getElementById('sideMenu').classList.remove('show');
+    document.getElementById('menuOverlay').classList.remove('show');
     document.querySelectorAll('.sub-page').forEach(function(p) { p.classList.remove('show'); });
-    var page = document.getElementById(pageId);
-    if (!page) return;
-    page.classList.add('show');
+    document.getElementById(id).classList.add('show');
     document.body.style.overflow = 'hidden';
-    page.scrollTop = 0;
-    if (pageId === 'userPage') checkUserLogin();
-    if (pageId === 'favoritesPage') renderFavoritesPage();
-}
-function closePage(pageId) {
-    var page = document.getElementById(pageId);
-    if (page) page.classList.remove('show');
-    var another = document.querySelector('.sub-page.show');
-    if (!another) document.body.style.overflow = '';
 }
 
-function openRules() { openPage('rulesPage'); }
+function closePage(id) {
+    document.getElementById(id).classList.remove('show');
+    document.body.style.overflow = '';
+}
+
 function openUserAccount() { openPage('userPage'); }
 function openOrders() { openPage('ordersPage'); }
 function openFavorites() { openPage('favoritesPage'); }
 function openContact() { openPage('contactPage'); }
 function openAbout() { openPage('aboutPage'); }
+function openRules() { openPage('rulesPage'); }
+function openInstagram() { if (confirm('VPN روشن است؟')) window.location.href = 'https://instagram.com/Hoor_collectioon'; }
 
-function openInstagram() {
-    closeMenu();
-    if (confirm('⚠️ برای دیدن پیج اینستاگرام، لطفاً ابتدا وی‌پی‌ان (VPN) خود را روشن کنید.\n\nآیا VPN شما روشن است؟')) {
-        window.location.href = 'https://instagram.com/Hoor_collectioon';
-    }
-}
-function openPortfolio() {
-    closeMenu();
-    if (confirm('برای دیدن نمونه‌کارهای بیشتر به پیج ما مراجعه کنید:\n@mbin.tech\n\nآیا می‌خواهید باز شود؟')) {
-        window.location.href = 'https://instagram.com/mbin.tech';
-    }
-}
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+function openModal(id) { document.getElementById(id).classList.add('show'); }
+function openCart() { openModal('cartModal'); }
 
-// ===== TEMP DATA =====
-var tempCategories = [
-    { id: 1, name: 'شلوار و دامن', icon: 'cat-shlvar.png' },
-    { id: 2, name: 'شال و روسری', icon: 'cat-shal.png' },
-    { id: 3, name: 'اکسسوری', icon: 'cat-aksessory.png' },
-    { id: 4, name: 'دورس', icon: 'cat-doores.png' },
-    { id: 5, name: 'هودی و کت', icon: 'cat-hoody.png' },
-    { id: 6, name: 'بلوز', icon: 'cat-bloooz.png' }
+// محصولات
+var products = [
+    { id: '1', name: 'کت آهویی', category: 'هودی و کت', price: 4980000, img: 'kat-ahooi-1.jpg', stock: 3, description: 'فری سایز تا ۴۴' },
+    { id: '2', name: 'کت کابوی', category: 'هودی و کت', price: 5100000, img: 'kat-cowboy-1.jpg', stock: 3, description: 'قد ۶۰' },
+    { id: '3', name: 'بافت', category: 'بلوز', price: 3980000, img: 'bafte-1.jpg', stock: 1, description: 'قد ۵۶' },
+    { id: '4', name: 'دورس', category: 'دورس', price: 3980000, img: 'doores-1.jpg', stock: 1, description: '' },
+    { id: '5', name: 'تل پرادا', category: 'اکسسوری', price: 480000, img: 'telle-parada-1.jpg', stock: 11, description: 'تزئین مو' }
 ];
 
-var tempProducts = [
-    { id: "1", name: 'کت آهویی', category: 'هودی و کت', price: 4980000, old_price: null, img: 'kat-ahooi-1.jpg', images: ['kat-ahooi-1.jpg'], stock: 3, description: 'فری سایز تا ۴۴' },
-    { id: "2", name: 'کت کابوی', category: 'هودی و کت', price: 5100000, old_price: null, img: 'kat-cowboy-1.jpg', images: ['kat-cowboy-1.jpg'], stock: 3, description: 'قد ۶۰ - فری سایز تا ۴۴' },
-    { id: "3", name: 'بافت', category: 'بلوز', price: 3980000, old_price: null, img: 'bafte-1.jpg', images: ['bafte-1.jpg', 'bafte-2.jpg', 'bafte-3.jpg', 'bafte-4.jpg', 'bafte-5.jpg'], stock: 1, description: 'قد ۵۶ - فری سایز ۳۴ تا ۴۴' },
-    { id: "4", name: 'دورس', category: 'دورس', price: 3980000, old_price: null, img: 'doores-1.jpg', images: ['doores-1.jpg','doores-2.jpg', 'doores-3.jpg', 'doores-4.jpg', 'doores-5.jpg'], stock: 1, description: '' },
-    { id: "5", name: 'تل پرادا', category: 'اکسسوری', price: 480000, old_price: null, img: 'telle-parada-1.jpg', images: ['telle-parada-1.jpg'], stock: 11, description: 'تزئین مو' }
+var categories = [
+    { name: 'شلوار و دامن', icon: 'cat-shlvar.png' },
+    { name: 'شال و روسری', icon: 'cat-shal.png' },
+    { name: 'اکسسوری', icon: 'cat-aksessory.png' },
+    { name: 'دورس', icon: 'cat-doores.png' },
+    { name: 'هودی و کت', icon: 'cat-hoody.png' },
+    { name: 'بلوز', icon: 'cat-bloooz.png' }
 ];
 
-var currentFilter = 'all';
-var cart = [];
-var favorites = [];
-
-try {
-    cart = JSON.parse(localStorage.getItem('hoor_cart')) || [];
-    favorites = JSON.parse(localStorage.getItem('hoor_favorites')) || [];
-} catch (e) {
-    cart = [];
-    favorites = [];
-}
-
-// ===== RENDER CATEGORIES =====
 function renderCategories() {
-    var grid = document.getElementById('categoriesGrid');
-    if (!grid) return;
-
     var html = '';
-    tempCategories.forEach(function(cat) {
-        var count = tempProducts.filter(function(p) { return p.category === cat.name; }).length;
-        html += '<div class="category-card" onclick="filterByCategory(\'' + cat.name + '\')">';
-        html += '<img src="' + cat.icon + '" alt="' + cat.name + '" class="category-icon" onerror="this.style.display=\'none\'">';
-        html += '<span class="category-name">' + cat.name + '</span>';
+    categories.forEach(function(c) {
+        var count = products.filter(function(p) { return p.category === c.name; }).length;
+        html += '<div class="category-card" onclick="filterByCategory(\'' + c.name + '\')">';
+        html += '<img src="' + c.icon + '" class="category-icon" onerror="this.style.display=\'none\'">';
+        html += '<span class="category-name">' + c.name + '</span>';
         html += '<span class="category-count">' + count + ' محصول</span>';
         html += '</div>';
     });
-    grid.innerHTML = html;
+    document.getElementById('categoriesGrid').innerHTML = html;
 }
 
-// ===== CREATE PRODUCT CARD =====
-function createProductCard(p) {
-    var id = p.id;
-    var badge = '';
-
-    if (p.stock <= 0) {
-        badge = '<span class="product-badge sold-out">اتمام موجودی</span>';
-    } else if (p.old_price) {
-        badge = '<span class="product-badge">تخفیف</span>';
-    }
-
-    var priceHtml = p.price.toLocaleString() + ' تومان';
-    if (p.old_price) {
-        priceHtml = p.price.toLocaleString() + ' <span class="old">' + p.old_price.toLocaleString() + '</span>';
-    }
-
-    var btnHtml = p.stock > 0
-        ? '<button class="add-to-cart-btn" onclick="event.stopPropagation(); addToCart(\'' + id + '\')">افزودن به سبد</button>'
-        : '<button class="add-to-cart-btn" disabled>اتمام موجودی</button>';
-
-    var isFav = favorites.indexOf(String(id)) !== -1;
-
-    var html = '<div class="product-card" onclick="openProduct(\'' + id + '\')">';
+function card(p) {
+    var btn = p.stock > 0 ? '<button class="add-to-cart-btn" onclick="event.stopPropagation();addToCart(\'' + p.id + '\')">افزودن به سبد</button>' : '<button class="add-to-cart-btn" disabled>ناموجود</button>';
+    var html = '<div class="product-card" onclick="openProduct(\'' + p.id + '\')">';
     html += '<div class="product-img">';
-    html += '<button class="fav-btn ' + (isFav ? 'active' : '') + '" onclick="event.stopPropagation(); toggleFavorite(\'' + id + '\')">' + (isFav ? '♥' : '♡') + '</button>';
-    if (badge) html += badge;
-    if (p.img) { html += '<img src="' + p.img + '" alt="' + p.name + '">'; } else { html += '👗'; }
+    html += '<button class="fav-btn" onclick="event.stopPropagation();toggleFav(\'' + p.id + '\')">♡</button>';
+    if (p.img) html += '<img src="' + p.img + '">'; else html += '👗';
     html += '</div><div class="product-info">';
     html += '<div class="product-name">' + p.name + '</div>';
     html += '<div class="product-cat">' + p.category + '</div>';
-    html += '<div class="product-price">' + priceHtml + '</div>';
-    html += btnHtml + '</div></div>';
-
+    html += '<div class="product-price">' + p.price.toLocaleString() + ' تومان</div>';
+    html += btn + '</div></div>';
     return html;
 }
 
-// ===== RENDER FEATURED =====
-function renderFeaturedProducts() {
-    var grid = document.getElementById('featuredGrid');
-    if (!grid) return;
-    var featured = tempProducts.slice(0, 4);
+function renderFeatured() {
     var html = '';
-    featured.forEach(function(p) { html += createProductCard(p); });
-    grid.innerHTML = html;
+    products.slice(0, 4).forEach(function(p) { html += card(p); });
+    document.getElementById('featuredGrid').innerHTML = html;
 }
 
-// ===== ALL PRODUCTS PAGE =====
 function openAllProducts() {
-    var page = document.getElementById('allProductsPage');
-    if (!page) return;
-    closeMenu();
-    document.querySelectorAll('.sub-page').forEach(function(p) { p.classList.remove('show'); });
-    page.classList.add('show');
-    page.scrollTop = 0;
+    document.getElementById('allProductsPage').classList.add('show');
     document.body.style.overflow = 'hidden';
-    currentFilter = 'all';
-    renderFilterTabs();
-    renderAllProducts('all');
+    renderAll('all');
 }
-function closeAllProducts() { closePage('allProductsPage'); }
-
-function renderFilterTabs() {
-    var container = document.getElementById('filterTabs');
-    if (!container) return;
-    var html = '<button class="' + (currentFilter === 'all' ? 'active' : '') + '" onclick="renderAllProducts(\'all\')">همه</button>';
-    tempCategories.forEach(function(cat) {
-        html += '<button class="' + (currentFilter === cat.name ? 'active' : '') + '" onclick="renderAllProducts(\'' + cat.name + '\')">' + cat.name + '</button>';
-    });
-    container.innerHTML = html;
+function closeAllProducts() {
+    document.getElementById('allProductsPage').classList.remove('show');
+    document.body.style.overflow = '';
 }
-function renderAllProducts(filter) {
-    currentFilter = filter;
-    var grid = document.getElementById('allProductsGrid');
-    if (!grid) return;
-    var products = filter === 'all' ? tempProducts : tempProducts.filter(function(p) { return p.category === filter; });
-    if (products.length === 0) {
-        grid.innerHTML = '<p style="text-align:center;grid-column:1/-1;padding:40px;color:#A09098;">محصولی در این دسته وجود ندارد</p>';
-        renderFilterTabs();
-        return;
-    }
+function renderAll(filter) {
+    var list = filter === 'all' ? products : products.filter(function(p) { return p.category === filter; });
     var html = '';
-    products.forEach(function(p) { html += createProductCard(p); });
-    grid.innerHTML = html;
-    renderFilterTabs();
+    if (list.length === 0) html = '<p style="text-align:center;padding:40px;">محصولی نیست</p>';
+    else list.forEach(function(p) { html += card(p); });
+    document.getElementById('allProductsGrid').innerHTML = html;
 }
+function filterByCategory(cat) { openAllProducts(); renderAll(cat); }
 
-// ===== TOAST =====
-function showToast(msg) {
-    var t = document.getElementById('toast');
-    if (!t) return;
-    t.textContent = msg;
-    t.classList.add('show');
-    setTimeout(function() { t.classList.remove('show'); }, 2500);
-}
-
-// ===== CART =====
-function saveCart() { localStorage.setItem('hoor_cart', JSON.stringify(cart)); }
-
-function addToCart(productId) {
-    var product = tempProducts.find(function(p) { return String(p.id) === String(productId); });
-    if (!product) return;
-    if (product.stock <= 0) { showToast('این محصول اتمام موجودی است'); return; }
-
-    var existing = cart.find(function(item) { return String(item.id) === String(productId); });
-    var alreadyInCart = existing ? existing.qty : 0;
-    if (alreadyInCart >= product.stock) { showToast('بیشتر از موجودی نمی‌توانید سفارش دهید'); return; }
-
-    if (existing) { existing.qty++; }
-    else { cart.push({ id: productId, name: product.name, price: product.price, qty: 1 }); }
-
-    showToast('به سبد اضافه شد ✓');
-    saveCart();
-    updateCartBar();
-}
-
-function updateCartBar() {
-    var count = cart.reduce(function(sum, i) { return sum + Number(i.qty || 0); }, 0);
-    var total = cart.reduce(function(sum, i) { return sum + (Number(i.price) * Number(i.qty)); }, 0);
-    var bar = document.getElementById('cartBar');
-    var badge = document.getElementById('cartBadge');
-    var badge2 = document.getElementById('cartBadge2');
-
-    if (bar) {
-        if (count > 0) {
-            bar.style.display = 'flex';
-            if (badge) { badge.style.display = 'flex'; badge.textContent = count; }
-            if (badge2) { badge2.style.display = 'flex'; badge2.textContent = count; }
-            var cartCount = document.getElementById('cartCount');
-            var cartTotal = document.getElementById('cartTotal');
-            if (cartCount) cartCount.textContent = count + ' آیتم';
-            if (cartTotal) cartTotal.textContent = total.toLocaleString() + ' تومان';
-        } else {
-            bar.style.display = 'none';
-            if (badge) badge.style.display = 'none';
-            if (badge2) badge2.style.display = 'none';
-        }
-    }
-    saveCart();
-}
-
-function renderCartItems() {
-    var container = document.getElementById('cartItems');
-    if (!container) return;
-    if (cart.length === 0) {
-        container.innerHTML = '<p style="text-align:center;color:#A09098;padding:30px;">سبد خرید خالی است</p>';
-        document.getElementById('cartModalTotal').textContent = '۰ تومان';
-        return;
-    }
-    var html = '';
-    var total = 0;
-    cart.forEach(function(item) {
-        total += item.price * item.qty;
-        html += '<div class="cart-item">';
-        html += '<div class="cart-item-info"><div class="cart-item-name">' + item.name + '</div>';
-        html += '<div class="cart-item-price">' + item.price.toLocaleString() + ' تومان</div></div>';
-        html += '<div class="cart-item-qty">';
-        html += '<button onclick="changeQty(\'' + item.id + '\', -1)">−</button>';
-        html += '<span>' + item.qty + '</span>';
-        html += '<button onclick="changeQty(\'' + item.id + '\', 1)">+</button>';
-        html += '</div></div>';
-    });
-    container.innerHTML = html;
-    document.getElementById('cartModalTotal').textContent = total.toLocaleString() + ' تومان';
-}
-
-function changeQty(id, delta) {
-    var item = cart.find(function(i) { return String(i.id) === String(id); });
-    if (!item) return;
-    if (delta > 0) {
-        var product = tempProducts.find(function(p) { return String(p.id) === String(id); });
-        if (product && item.qty >= product.stock) { showToast('بیشتر از موجودی نمی‌توانید سفارش دهید'); return; }
-    }
-    item.qty += delta;
-    if (item.qty <= 0) { cart = cart.filter(function(i) { return String(i.id) !== String(id); }); }
-    saveCart(); renderCartItems(); updateCartBar();
-}
-
-// ===== FAVORITES =====
-function saveFavorites() { localStorage.setItem('hoor_favorites', JSON.stringify(favorites)); }
-function toggleFavorite(id) {
-    id = String(id);
-    var idx = favorites.indexOf(id);
-    if (idx === -1) { favorites.push(id); showToast('به علاقه‌مندی‌ها اضافه شد ♥'); }
-    else { favorites.splice(idx, 1); showToast('از علاقه‌مندی‌ها حذف شد'); }
-    saveFavorites(); renderFeaturedProducts();
-    if (document.getElementById('allProductsPage').classList.contains('show')) renderAllProducts(currentFilter);
-    if (document.getElementById('favoritesPage').classList.contains('show')) renderFavoritesPage();
-}
-
-function renderFavoritesPage() {
-    var container = document.getElementById('favoritesPageList');
-    if (!container) return;
-    if (favorites.length === 0) {
-        container.innerHTML = '<div class="empty-state"><span class="empty-icon">💔</span><p>لیست علاقه‌مندی خالی است</p></div>';
-        return;
-    }
-    var html = '<div style="text-align:right;margin-bottom:15px;color:#A09098;font-size:12px;">' + favorites.length + ' محصول ذخیره شده</div>';
-    html += '<div class="products-grid" style="grid-template-columns:repeat(2,1fr);">';
-    favorites.forEach(function(id) {
-        var p = tempProducts.find(function(x) { return String(x.id) === String(id); });
-        if (p) html += createProductCard(p);
-    });
-    html += '</div>';
-    container.innerHTML = html;
-}
-
-// ===== SEARCH =====
-function searchProducts() {
-    var input = document.getElementById('searchInput');
-    var results = document.getElementById('searchResults');
-    if (!input || !results) return;
-    var query = input.value.trim().toLowerCase();
-    if (query.length === 0) { results.classList.remove('show'); return; }
-    var found = tempProducts.filter(function(p) {
-        return p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
-    });
-    if (found.length === 0) {
-        results.innerHTML = '<div style="padding:20px;text-align:center;color:#A09098;font-size:13px;">موردی یافت نشد</div>';
-    } else {
-        var html = '';
-        found.forEach(function(p) {
-            html += '<div style="padding:14px 18px;border-bottom:1px solid #F0E4EA;cursor:pointer;display:flex;justify-content:space-between;align-items:center;" onclick="openProduct(\'' + p.id + '\');document.getElementById(\'searchResults\').classList.remove(\'show\');">';
-            html += '<span style="font-size:13px;">' + p.name + '</span>';
-            html += '<span style="color:#A85D73;font-weight:700;font-size:12px;">' + p.price.toLocaleString() + ' ت</span></div>';
-        });
-        results.innerHTML = html;
-    }
-    results.classList.add('show');
-}
-
-// ===== CATEGORY =====
-function filterByCategory(catName) { openAllProducts(); renderAllProducts(catName); }
-
-// ===== PRODUCT DETAILS =====
 function openProduct(id) {
-    var p = tempProducts.find(function(x) { return String(x.id) === String(id); });
-    if (!p) { showToast('محصول یافت نشد'); return; }
-    var imgs = (p.images && p.images.length) ? p.images : (p.img ? [p.img] : []);
-    var html = '';
-
-    if (imgs.length > 0) {
-        html += '<div class="pd-gallery"><div class="pd-main-img"><img id="pdMainImg" src="' + imgs[0] + '" alt="' + p.name + '" onerror="this.parentElement.innerHTML=\'👗\'"></div>';
-        if (imgs.length > 1) {
-            html += '<div class="pd-thumbs">';
-            imgs.forEach(function(src, i) {
-                html += '<img src="' + src + '" class="' + (i === 0 ? 'active' : '') + '" onclick="pdSwitchImg(this, \'' + src + '\')" onerror="this.style.display=\'none\'">';
-            });
-            html += '</div>';
-        }
-        html += '</div>';
-    } else {
-        html += '<div class="pd-main-img" style="font-size:90px;">👗</div>';
-    }
-
-    html += '<div class="pd-info"><h1 class="pd-name">' + p.name + '</h1><div class="pd-cat">' + p.category + '</div>';
-    var priceHtml = '<span class="pd-price-now">' + p.price.toLocaleString() + ' تومان</span>';
-    if (p.old_price) {
-        var off = Math.round((1 - p.price / p.old_price) * 100);
-        priceHtml = '<span class="pd-price-old">' + p.old_price.toLocaleString() + '</span>' + priceHtml + '<span class="pd-off">٪' + off + ' تخفیف</span>';
-    }
-    html += '<div class="pd-price-row">' + priceHtml + '</div>';
-    if (p.description) { html += '<div class="pd-desc">' + p.description + '</div>'; }
-    if (p.stock <= 0) { html += '<div class="pd-stock">اتمام موجودی</div>'; }
+    var p = products.find(function(x) { return x.id === id; });
+    if (!p) return;
+    var html = '<div style="margin:15px;border-radius:18px;overflow:hidden;height:300px;"><img src="' + p.img + '" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.innerHTML=\'👗\'"></div>';
+    html += '<div style="padding:20px;"><h1 style="font-size:20px;">' + p.name + '</h1>';
+    html += '<div style="color:#999;margin:8px 0;">' + p.category + '</div>';
+    html += '<div style="font-size:22px;font-weight:800;color:#A85D73;">' + p.price.toLocaleString() + ' تومان</div>';
+    if (p.description) html += '<div style="background:#FBEDF2;padding:12px;border-radius:12px;margin-top:12px;">' + p.description + '</div>';
+    html += '<button onclick="addToCart(\'' + p.id + '\')" style="width:100%;margin-top:20px;padding:15px;background:#B56B82;color:#fff;border:none;border-radius:12px;font-family:inherit;font-weight:700;font-size:15px;">افزودن به سبد</button>';
     html += '</div>';
-    html += '<div class="pd-bottom-bar">';
-    if (p.stock > 0) { html += '<button class="pd-buy-btn" onclick="pdAddAndBack(\'' + p.id + '\')">افزودن به سبد خرید</button>'; }
-    else { html += '<button class="pd-buy-btn" disabled>اتمام موجودی</button>'; }
-    html += '</div>';
-
     document.getElementById('productPageTitle').textContent = p.name;
     document.getElementById('productPageBody').innerHTML = html;
     openPage('productPage');
 }
 
-function pdSwitchImg(el, src) {
-    document.getElementById('pdMainImg').src = src;
-    document.querySelectorAll('.pd-thumbs img').forEach(function(i) { i.classList.remove('active'); });
-    el.classList.add('active');
+function addToCart(id) {
+    alert('محصول اضافه شد (تست)');
 }
-function pdSelectChip(el) {
-    el.parentElement.querySelectorAll('.pd-chip').forEach(function(c) { c.classList.remove('active'); });
-    el.classList.add('active');
+
+function toggleFav(id) {
+    alert('علاقه‌مندی (تست)');
 }
-function pdAddAndBack(id) { addToCart(id); }
 
-// ===== LOGIN =====
-function checkUserLogin() {
-    var user = null;
-    try { user = JSON.parse(localStorage.getItem('hoor_user')) || null; } catch (e) { user = null; }
-    var loggedOut = document.getElementById('userLoggedOut');
-    var loggedIn = document.getElementById('userLoggedIn');
-    if (!loggedOut || !loggedIn) return;
-
-    if (user) {
-        loggedOut.style.display = 'none';
-        loggedIn.style.display = 'block';
-        var welcomeName = document.getElementById('welcomeName');
-        var welcomePhone = document.getElementById('welcomePhone');
-        if (welcomeName) welcomeName.textContent = 'سلام ' + user.name + ' 👋';
-        if (welcomePhone) welcomePhone.textContent = user.phone;
+function searchProducts() {
+    var q = document.getElementById('searchInput').value.trim().toLowerCase();
+    var r = document.getElementById('searchResults');
+    if (!q) { r.classList.remove('show'); return; }
+    var found = products.filter(function(p) { return p.name.toLowerCase().includes(q); });
+    if (found.length === 0) {
+        r.innerHTML = '<div style="padding:20px;text-align:center;">نیست</div>';
     } else {
-        loggedOut.style.display = 'block';
-        loggedIn.style.display = 'none';
+        var html = '';
+        found.forEach(function(p) { html += '<div style="padding:12px;border-bottom:1px solid #eee;cursor:pointer;" onclick="openProduct(\'' + p.id + '\');document.getElementById(\'searchResults\').classList.remove(\'show\');">' + p.name + '</div>'; });
+        r.innerHTML = html;
     }
+    r.classList.add('show');
 }
 
 function loginUserSub() {
-    var phoneEl = document.getElementById('userPhoneSub');
-    var nameEl = document.getElementById('userNameSub');
-    var passEl = document.getElementById('userPasswordSub');
-    if (!phoneEl || !nameEl || !passEl) return;
-
-    var phone = phoneEl.value.trim();
-    var name = nameEl.value.trim();
-    var pass = passEl.value.trim();
-
-    if (!phone || !name || !pass) { showToast('لطفاً همه فیلدها را پر کنید'); return; }
-    if (!/^09\d{9}$/.test(phone)) { showToast('شماره موبایل معتبر نیست'); return; }
-
+    var phone = document.getElementById('userPhoneSub').value.trim();
+    var name = document.getElementById('userNameSub').value.trim();
+    if (!phone || !name) { alert('همه فیلدها'); return; }
     localStorage.setItem('hoor_user', JSON.stringify({ phone: phone, name: name }));
-    showToast('خوش آمدید ' + name + ' 🌸');
-    checkUserLogin();
+    document.getElementById('userLoggedOut').style.display = 'none';
+    document.getElementById('userLoggedIn').style.display = 'block';
+    document.getElementById('welcomeName').textContent = 'سلام ' + name;
+    document.getElementById('welcomePhone').textContent = phone;
 }
+
 function logoutUser() {
-    if (!confirm('از حساب کاربری خارج می‌شوید؟')) return;
     localStorage.removeItem('hoor_user');
-    showToast('خارج شدید');
-    checkUserLogin();
+    document.getElementById('userLoggedOut').style.display = 'block';
+    document.getElementById('userLoggedIn').style.display = 'none';
 }
 
-// ===== CHECKOUT =====
-function checkout() {
-    if (cart.length === 0) { showToast('سبد خرید خالی است'); return; }
-    var user = null;
-    try { user = JSON.parse(localStorage.getItem('hoor_user')) || null; } catch (e) { user = null; }
-    if (!user) { showToast('اول وارد حساب کاربری شوید'); closeModal('cartModal'); openPage('userPage'); return; }
+function checkout() { alert('پرداخت (تست)'); }
+function payWithTorobPay() { alert('ترب پی (تست)'); }
 
-    closeModal('cartModal');
-    var nameInput = document.getElementById('checkoutName');
-    var phoneInput = document.getElementById('checkoutPhone');
-    if (nameInput) nameInput.value = user.name || '';
-    if (phoneInput) phoneInput.value = user.phone || '';
-    openPage('checkoutPage');
-}
+function slideNext() {}
+function slidePrev() {}
+function goToSlide(i) {}
 
-// ===== PAYMENT: TOROB =====
-function payWithTorobPay() {
-    var name = document.getElementById('checkoutName').value.trim();
-    var phone = document.getElementById('checkoutPhone').value.trim();
-    var province = document.getElementById('checkoutProvince') ? document.getElementById('checkoutProvince').value.trim() : '';
-    var city = document.getElementById('checkoutCity') ? document.getElementById('checkoutCity').value.trim() : '';
-    var address = document.getElementById('checkoutAddress').value.trim();
-    var postalCode = document.getElementById('checkoutPostalCode') ? document.getElementById('checkoutPostalCode').value.trim() : '';
-
-    if (!name || !phone || !address || !province || !city || !postalCode) {
-        showToast('لطفاً همه اطلاعات را کامل کنید');
-        return;
+function checkUserLogin() {
+    var u = null;
+    try { u = JSON.parse(localStorage.getItem('hoor_user')); } catch(e) {}
+    if (u) {
+        document.getElementById('userLoggedOut').style.display = 'none';
+        document.getElementById('userLoggedIn').style.display = 'block';
+        document.getElementById('welcomeName').textContent = 'سلام ' + u.name;
+        document.getElementById('welcomePhone').textContent = u.phone;
     }
-    if (!/^09\d{9}$/.test(phone)) { showToast('شماره موبایل معتبر نیست'); return; }
-    if (postalCode.length !== 10) { showToast('کد پستی باید ۱۰ رقم باشد'); return; }
-    if (cart.length === 0) { showToast('سبد خرید خالی است'); return; }
-
-    showToast('سفارش ثبت شد. انتقال به ترب پی...');
-    cart = [];
-    saveCart();
-    updateCartBar();
-    setTimeout(function() {
-        window.location.href = 'https://torobpay.com/pay/00287566';
-    }, 1000);
 }
 
-// ===== PAYMENT: ZARINPAL =====
-function payWithZarinpal() { showToast('درگاه زرین‌پال در حال راه‌اندازی است...'); }
-
-// ===== INIT =====
-function initializeStore() {
-    sliderWrapper = document.getElementById('sliderWrapper');
-    slidesCount = sliderWrapper ? sliderWrapper.children.length : 0;
-
-    if (slidesCount > 0) { updateDots(); startSliderTimer(); }
-
+window.addEventListener('load', function() {
     renderCategories();
-    renderFeaturedProducts();
-    updateCartBar();
+    renderFeatured();
     checkUserLogin();
-}
-
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initializeStore);
-else initializeStore();
-
-// ===== GLOBAL =====
-window.goToShop = goToShop;
-window.toggleMenu = toggleMenu;
-window.closeMenu = closeMenu;
-window.openModal = openModal;
-window.closeModal = closeModal;
-window.openCart = openCart;
-window.openPage = openPage;
-window.closePage = closePage;
-window.openRules = openRules;
-window.openUserAccount = openUserAccount;
-window.openOrders = openOrders;
-window.openFavorites = openFavorites;
-window.openContact = openContact;
-window.openAbout = openAbout;
-window.openInstagram = openInstagram;
-window.openPortfolio = openPortfolio;
-window.goToSlide = goToSlide;
-window.slideNext = slideNext;
-window.slidePrev = slidePrev;
-window.openProduct = openProduct;
-window.pdSwitchImg = pdSwitchImg;
-window.pdSelectChip = pdSelectChip;
-window.pdAddAndBack = pdAddAndBack;
-window.addToCart = addToCart;
-window.changeQty = changeQty;
-window.toggleFavorite = toggleFavorite;
-window.openAllProducts = openAllProducts;
-window.closeAllProducts = closeAllProducts;
-window.renderAllProducts = renderAllProducts;
-window.filterByCategory = filterByCategory;
-window.searchProducts = searchProducts;
-window.checkout = checkout;
-window.payWithTorobPay = payWithTorobPay;
-window.payWithZarinpal = payWithZarinpal;
-window.loginUserSub = loginUserSub;
-window.logoutUser = logoutUser;
-window.checkUserLogin = checkUserLogin;
-window.showToast = showToast;
+});
