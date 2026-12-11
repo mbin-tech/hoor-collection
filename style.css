@@ -133,7 +133,15 @@ img { max-width: 100%; display: block; }
 .toast.show { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
 
 /* صفحات داخلی */
-.sub-page { display: none; position: fixed; inset: 0; background: #fff; z-index: 99999; overflow-y: auto; }
+.sub-page { 
+    display: none; 
+    position: fixed; 
+    inset: 0; 
+    background: #fff; 
+    z-index: 99999; 
+    overflow-y: auto; /* فعال کردن اسکرول عمودی */
+    -webkit-overflow-scrolling: touch;
+}
 .sub-page.show { display: block; }
 .sub-page-header { position: sticky; top: 0; background: #fff; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #FBEDF2; z-index: 10; }
 .sub-page-header h2 { font-size: 17px; font-weight: 800; }
@@ -142,11 +150,17 @@ img { max-width: 100%; display: block; }
 .page-icon-circle { width: 80px; height: 80px; margin: 0 auto 20px; border-radius: 50%; background: #FBEDF2; border: 2px solid #F5D5E0; display: flex; align-items: center; justify-content: center; font-size: 36px; }
 .page-title { font-size: 20px; font-weight: 800; margin-bottom: 8px; text-align: center; }
 .page-sub { font-size: 13px; color: #A09098; margin-bottom: 30px; line-height: 1.8; text-align: center; }
-.form-group { margin-bottom: 14px; text-align: right; }
-.form-group label { display: block; font-size: 12px; font-weight: 700; color: #6B5762; margin-bottom: 6px; }
-.form-group input { width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid #F5D5E0; background: #fff; font-family: inherit; font-size: 14px; outline: none; text-align: right; }
-.form-group textarea { width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid #F5D5E0; background: #fff; font-family: inherit; font-size: 14px; outline: none; text-align: right; resize: vertical; }
-.primary-btn { width: 100%; padding: 15px; border-radius: 12px; background: #B56B82; color: #fff; font-size: 15px; font-weight: 700; margin-top: 10px; border: none; cursor: pointer; }
+
+/* فرم‌ها */
+.form-group { margin-bottom: 12px; text-align: right; }
+.form-group label { display: block; font-size: 13px; font-weight: 700; color: #6B5762; margin-bottom: 6px; }
+.form-group input, .form-group textarea { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid #F5D5E0; background: #FEFAFB; font-family: inherit; font-size: 13px; outline: none; text-align: right; color: #3D2C38; }
+.form-group input:focus, .form-group textarea:focus { border-color: #B56B82; background: #fff; }
+.form-group textarea { resize: vertical; min-height: 80px; }
+
+.primary-btn { width: 100%; padding: 14px; border-radius: 12px; background: #B56B82; color: #fff; font-size: 14px; font-weight: 700; margin-top: 10px; border: none; cursor: pointer; transition: 0.3s; }
+.primary-btn:hover { background: #96506A; }
+
 .menu-list { background: #fff; border-radius: 18px; overflow: hidden; border: 1px solid #F5D5E0; margin-bottom: 20px; }
 .menu-list button { width: 100%; padding: 16px 18px; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #FBEDF2; text-align: right; }
 .menu-list button:last-child { border-bottom: none; }
@@ -203,6 +217,12 @@ img { max-width: 100%; display: block; }
 .designer-sign { margin-top: 30px; font-size: 12px; color: #A09098; text-align: center; }
 .designer-sign span { color: #B56B82; font-weight: 700; cursor: pointer; }
 
+/* اصلاح گرید درباره ما */
+.about-features-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 25px; }
+.about-feature-item { background: #fff; border: 1px solid #F5D5E0; border-radius: 16px; padding: 20px 10px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.about-feature-item .icon { font-size: 32px; }
+.about-feature-item .title { font-size: 13px; font-weight: 700; color: #3D2C38; }
+
 /* استیکر */
 .deco-butterfly-1 { position: fixed; width: 60px; top: 25%; left: 5%; opacity: 0.4; pointer-events: none; z-index: 1; }
 .deco-butterfly-2 { position: fixed; width: 50px; bottom: 30%; left: 8%; opacity: 0.35; pointer-events: none; z-index: 1; }
@@ -221,4 +241,4 @@ img { max-width: 100%; display: block; }
     .section-title { font-size: 18px; }
     .hero-slider { height: 200px; }
     .pd-name { font-size: 20px; }
-              }
+                }
