@@ -91,6 +91,7 @@
         <div class="products-grid" id="featuredGrid"></div>
     </section>
 
+    <!-- فوتر اصلاح شده -->
     <footer class="site-footer">
         <div class="footer-logo-wrap">
             <img src="logo.jpg" alt="حور کالکشن" onerror="this.parentElement.innerHTML='<span style=\'font-size:18px;font-weight:800;color:#A85D73;font-family:serif;\'>Hoor</span>'">
@@ -112,10 +113,10 @@
     </div>
 </div>
 
-<div id="allProductsPage" class="all-products-page">
-    <header class="site-header">
-        <button class="menu-btn" onclick="closeAllProducts()">←</button>
-        <div class="header-logo"><h2 style="font-size:18px;color:#2D1F2A;">همه محصولات</h2></div>
+<div id="allProductsPage" class="all-products-page sub-page">
+    <header class="sub-page-header">
+        <button class="back-btn" onclick="closePage('allProductsPage')">→</button>
+        <h2 style="font-size:18px;color:#2D1F2A;">همه محصولات</h2>
         <div class="header-actions">
             <button class="icon-btn" onclick="openCart()">
                 <span class="bag-icon">🛍</span>
@@ -123,7 +124,7 @@
             </button>
         </div>
     </header>
-    <div class="filter-tabs" id="filterTabs"></div>
+    <div class="filter-tabs" id="filterTabs" style="padding: 0 16px; margin-top: 10px;"></div>
     <div class="products-grid" id="allProductsGrid" style="padding: 16px;"></div>
 </div>
 
@@ -139,6 +140,7 @@
 
 <div class="toast" id="toast"></div>
 
+<!-- استیکرها -->
 <img src="butterfly.png" class="deco-butterfly-1" alt="">
 <img src="butterfly.png" class="deco-butterfly-2" alt="">
 <img src="flower.png" class="deco-flower-1" alt="">
@@ -147,7 +149,7 @@
 <div id="userPage" class="sub-page">
     <header class="sub-page-header">
         <button class="back-btn" onclick="closePage('userPage')">→</button>
-        <h2>حساب کاربری</h2><div></div>
+        <h2>حساب کاربری</h2><div style="width:40px;"></div>
     </header>
     <div class="sub-page-body">
         <div id="userLoggedOut">
@@ -171,7 +173,7 @@
 <div id="ordersPage" class="sub-page">
     <header class="sub-page-header">
         <button class="back-btn" onclick="closePage('ordersPage')">→</button>
-        <h2>سفارشات من</h2><div></div>
+        <h2>سفارشات من</h2><div style="width:40px;"></div>
     </header>
     <div class="sub-page-body">
         <div class="page-icon-circle">📦</div>
@@ -186,7 +188,7 @@
 <div id="favoritesPage" class="sub-page">
     <header class="sub-page-header">
         <button class="back-btn" onclick="closePage('favoritesPage')">→</button>
-        <h2>علاقه‌مندی‌ها</h2><div></div>
+        <h2>علاقه‌مندی‌ها</h2><div style="width:40px;"></div>
     </header>
     <div class="sub-page-body"><div id="favoritesPageList"></div></div>
 </div>
@@ -194,7 +196,7 @@
 <div id="contactPage" class="sub-page">
     <header class="sub-page-header">
         <button class="back-btn" onclick="closePage('contactPage')">→</button>
-        <h2>تماس با ما</h2><div></div>
+        <h2>تماس با ما</h2><div style="width:40px;"></div>
     </header>
     <div class="sub-page-body">
         <div class="page-icon-circle">📞</div>
@@ -213,7 +215,7 @@
 <div id="aboutPage" class="sub-page">
     <header class="sub-page-header">
         <button class="back-btn" onclick="closePage('aboutPage')">→</button>
-        <h2>درباره حور</h2><div></div>
+        <h2>درباره حور</h2><div style="width:40px;"></div>
     </header>
     <div class="sub-page-body">
         <div class="about-hero"><img src="logo.jpg" alt="حور" onerror="this.style.display='none'"></div>
@@ -222,22 +224,10 @@
         <p class="about-text">ما با انتخاب دقیق جنس‌ها، طراحی‌های مدرن و رنگ‌های آرام، تلاش می‌کنیم لباس‌هایی بسازیم که هم راحت باشند و هم حس خوبی به شما منتقل کنند.</p>
         
         <div class="about-features-grid">
-            <div class="about-feature-item">
-                <span class="icon">🌸</span>
-                <span class="title">طراحی خاص</span>
-            </div>
-            <div class="about-feature-item">
-                <span class="icon">✨</span>
-                <span class="title">کیفیت بالا</span>
-            </div>
-            <div class="about-feature-item">
-                <span class="icon">❤️</span>
-                <span class="title">رضایت شما</span>
-            </div>
-            <div class="about-feature-item">
-                <span class="icon">🚚</span>
-                <span class="title">ارسال سریع</span>
-            </div>
+            <div class="about-feature-item"><span class="icon">🌸</span><span class="title">طراحی خاص</span></div>
+            <div class="about-feature-item"><span class="icon">✨</span><span class="title">کیفیت بالا</span></div>
+            <div class="about-feature-item"><span class="icon">❤️</span><span class="title">رضایت شما</span></div>
+            <div class="about-feature-item"><span class="icon">🚚</span><span class="title">ارسال سریع</span></div>
         </div>
 
         <div class="designer-sign">طراحی و توسعه توسط <span onclick="openPortfolio()">Mbin.Tech</span></div>
@@ -247,7 +237,7 @@
 <div id="checkoutPage" class="sub-page">
     <header class="sub-page-header">
         <button class="back-btn" onclick="closePage('checkoutPage')">→</button>
-        <h2>تکمیل سفارش</h2><div></div>
+        <h2>تکمیل سفارش</h2><div style="width:40px;"></div>
     </header>
     <div class="sub-page-body" style="text-align: right; padding-top: 15px;">
         <div class="page-icon-circle" style="margin: 0 auto 15px;">🛍️</div>
@@ -280,13 +270,13 @@
 
         <h3 class="page-title" style="font-size: 15px; margin-top: 25px; margin-bottom: 15px; border-top: 1px dashed #D48CA0; padding-top: 20px;">روش پرداخت</h3>
         
-        <button type="button" class="primary-btn" onclick="payWithTorobPay()" style="display: flex; align-items: center; justify-content: center; gap: 10px; background: linear-gradient(135deg, #B56B82, #D48CA0);">
+        <!-- دکمه‌های پرداخت اصلاح شده (طبق عکس) -->
+        <button type="button" class="primary-btn" onclick="payWithTorobPay()" style="display: flex; align-items: center; justify-content: center; gap: 10px; background: #B56B82; box-shadow: 0 8px 20px rgba(181,107,130,0.25);">
             <span style="font-size: 20px;">💰</span> پرداخت با ترب پی
         </button>
         <button type="button" class="primary-btn" onclick="payWithZarinpal()" style="background: #fff; color: #B56B82; border: 1.5px solid #D48CA0; margin-top: 12px; box-shadow: none;">
             <span style="font-size: 18px;">💳</span> پرداخت آنلاین (به زودی)
         </button>
-
     </div>
 </div>
 
@@ -301,7 +291,7 @@
 <div id="rulesPage" class="sub-page">
     <header class="sub-page-header">
         <button class="back-btn" type="button" onclick="closePage('rulesPage')">→</button>
-        <h2>قوانین و مقررات</h2><div></div>
+        <h2>قوانین و مقررات</h2><div style="width:40px;"></div>
     </header>
     <div class="sub-page-body rules-body">
         <div class="rules-hero">
@@ -338,6 +328,5 @@
 </div>
 
 <script src="script.js"></script>
-
 </body>
 </html>
