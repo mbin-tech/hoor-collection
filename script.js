@@ -246,7 +246,7 @@ function renderAllProducts(filter) {
     renderFilterTabs();
 }
 
-// ===== TOAST =====
+// ===== TOAST (اصلاح شده برای نمایش روی صفحات) =====
 function showToast(msg) {
     var t = document.getElementById('toast');
     if (!t) return;
@@ -473,15 +473,24 @@ function checkout() {
     openPage('checkoutPage');
 }
 
-// ===== PAYMENT =====
+// ===== PAYMENT (اصلاح شده برای نمایش پیام در همان صفحه) =====
 function payWithTorobPay() {
     var address = document.getElementById('checkoutAddress').value.trim();
-    if (!address) { showToast('آدرس را وارد کنید'); return; }
+    var province = document.getElementById('checkoutProvince').value.trim();
+    var city = document.getElementById('checkoutCity').value.trim();
+    var postal = document.getElementById('checkoutPostalCode').value.trim();
+
+    if (!province || !city || !address || !postal) { 
+        showToast('لطفاً استان، شهر، آدرس کامل و کد پستی را پر کنید'); 
+        return; 
+    }
+    
     showToast('سفارش ثبت شد. انتقال به ترب پی...');
     cart = []; saveCart(); updateCartBar();
+    
     setTimeout(function() {
         window.location.href = 'https://torobpay.com/pay/00287566';
-    }, 1000);
+    }, 1500);
 }
 function payWithZarinpal() { showToast('درگاه زرین‌پال در حال راه‌اندازی است...'); }
 
