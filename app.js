@@ -436,3 +436,32 @@ function initializeStore() {
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initializeStore);
 else initializeStore();
+
+window.goToShop = goToShop;
+window.openUserAccount = openUserAccount;
+window.openOrders = openOrders;
+window.openFavorites = openFavorites;
+window.openContact = openContact;
+window.openAbout = openAbout;
+window.openRules = openRules;
+window.openInstagram = openInstagram;
+window.toggleMenu = toggleMenu;
+window.openCart = openCart;
+window.closeModal = closeModal;
+window.openAllProducts = openAllProducts;
+window.closeAllProducts = closeAllProducts;
+window.filterByCategory = filterByCategory;
+window.searchProducts = searchProducts;
+window.openProduct = openProduct;
+window.loginUserSub = loginUserSub;
+window.logoutUser = logoutUser;
+window.checkout = checkout;
+window.payWithTorobPay = payWithTorobPay;
+window.changeQty = changeQty;
+window.toggleFavorite = toggleFavorite;
+window.addToCart = addToCart;
+window.slideNext = slideNext;
+window.slidePrev = slidePrev;
+window.goToSlide = goToSlide;
+window.closePage = closePage;
+window.renderAllProducts = renderAllProducts;
