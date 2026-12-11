@@ -3,288 +3,318 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>پنل مدیریت حور</title>
-<link rel="icon" type="image/jpeg" href="logo.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>مدیریت حور - نسخه ۲</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Vazirmatn', sans-serif; background: #FEFAFB; color: #3D2C38; padding: 15px; min-height: 100vh; }
-    #loginScreen { max-width: 400px; margin: 60px auto; background: #fff; border: 2px solid #F5D5E0; border-radius: 24px; padding: 35px 25px; box-shadow: 0 20px 60px rgba(181,107,130,0.15); }
-    #loginScreen h1 { color: #B56B82; text-align: center; font-size: 22px; margin-bottom: 25px; }
-    #loginScreen input { width: 100%; padding: 14px; margin-bottom: 12px; border: 2px solid #F5D5E0; border-radius: 12px; font-family: inherit; font-size: 14px; background: #FEFAFB; outline: none; }
-    #loginScreen input:focus { border-color: #D48CA0; background: #fff; }
-    #loginScreen button { width: 100%; padding: 14px; background: #B56B82; color: #fff; border: none; border-radius: 12px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 8px; }
-    #loginError { color: #e74c3c; font-size: 12px; text-align: center; margin-bottom: 10px; min-height: 18px; }
-    #panel { display: none; max-width: 650px; margin: 0 auto; }
-    .topbar { background: linear-gradient(135deg, #B56B82, #96506A); color: #fff; padding: 16px 20px; border-radius: 16px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-    .topbar h2 { font-size: 18px; }
-    .topbar button { background: rgba(255,255,255,0.2); color: #fff; border: none; padding: 8px 16px; border-radius: 10px; font-family: inherit; font-size: 13px; cursor: pointer; font-weight: 600; }
-    .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
-    .tab-btn { flex: 1; padding: 12px; background: #fff; border: 2px solid #F5D5E0; border-radius: 12px; font-family: inherit; font-size: 13px; font-weight: 700; color: #A09098; cursor: pointer; transition: 0.2s; }
-    .tab-btn.active { background: #FBEDF2; border-color: #B56B82; color: #96506A; }
-    .card { background: #fff; border: 1px solid #F5D5E0; border-radius: 18px; padding: 20px; margin-bottom: 16px; box-shadow: 0 4px 20px rgba(181,107,130,0.06); }
-    .card h3 { color: #96506A; font-size: 16px; margin-bottom: 15px; }
-    label { display: block; font-size: 12px; color: #96506A; font-weight: 600; margin-bottom: 5px; }
-    input, select, textarea { width: 100%; padding: 11px 13px; border: 2px solid #F5D5E0; border-radius: 10px; font-family: inherit; font-size: 13px; background: #FEFAFB; outline: none; margin-bottom: 10px; }
-    input:focus, select:focus, textarea:focus { border-color: #D48CA0; background: #fff; }
-    textarea { resize: vertical; min-height: 60px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .btn-add { width: 100%; padding: 14px; background: linear-gradient(135deg, #B56B82, #96506A); color: #fff; border: none; border-radius: 12px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 20px rgba(181,107,130,0.25); margin-top: 8px; }
-    .product-item { display: flex; gap: 12px; align-items: center; background: #FBEDF2; padding: 12px; border-radius: 12px; margin-bottom: 10px; border: 1px solid #F5D5E0; }
-    .product-item img { width: 60px; height: 60px; border-radius: 10px; object-fit: cover; background: #fff; border: 1px solid #F5D5E0; flex-shrink: 0; }
-    .product-item-info { flex: 1; min-width: 0; }
-    .product-item-info h4 { font-size: 14px; color: #3D2C38; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .product-item-info span { font-size: 11px; color: #96506A; }
-    .btn-icon { background: #fff; color: #96506A; border: 1px solid #F5D5E0; padding: 8px 10px; border-radius: 10px; font-size: 14px; cursor: pointer; margin-left: 4px; }
-    .btn-icon:hover { background: #F5D5E0; }
-    .btn-del { color: #C75B5B; }
-    .empty-msg { text-align: center; color: #A09098; padding: 30px; font-size: 13px; }
-    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px); background: #3D2C38; color: #fff; padding: 13px 24px; border-radius: 12px; font-size: 13px; font-weight: 600; transition: 0.3s; z-index: 9999; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
-    .toast.show { transform: translateX(-50%) translateY(0); }
-    .img-preview { max-width: 100px; max-height: 100px; border-radius: 10px; margin-bottom: 10px; display: none; border: 2px solid #F5D5E0; }
+    body { font-family: 'Vazirmatn', sans-serif; background: #FFF5F7; color: #333; padding: 15px; }
+    
+    /* لاگین */
+    .login-box { max-width: 380px; margin: 80px auto; background: #fff; padding: 30px; border-radius: 20px; box-shadow: 0 10px 40px rgba(181,107,130,0.15); }
+    .login-box h1 { text-align: center; color: #B56B82; margin-bottom: 25px; font-size: 22px; }
+    .login-box input { width: 100%; padding: 12px; margin-bottom: 10px; border: 2px solid #F5D5E0; border-radius: 10px; font-family: inherit; font-size: 14px; }
+    .login-box input:focus { outline: none; border-color: #B56B82; }
+    .login-box button { width: 100%; padding: 13px; background: #B56B82; color: #fff; border: none; border-radius: 10px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 5px; }
+    .login-box button:hover { background: #96506A; }
+    .err { color: #e74c3c; font-size: 12px; text-align: center; margin-bottom: 10px; min-height: 18px; }
+    
+    /* پنل */
+    .panel { display: none; max-width: 700px; margin: 0 auto; }
+    .header { background: linear-gradient(135deg, #B56B82, #96506A); color: #fff; padding: 15px 20px; border-radius: 15px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+    .header h2 { font-size: 17px; }
+    .header button { background: rgba(255,255,255,0.25); color: #fff; border: none; padding: 7px 14px; border-radius: 8px; font-family: inherit; font-size: 12px; cursor: pointer; }
+    
+    .nav-buttons { display: flex; gap: 8px; margin-bottom: 15px; }
+    .nav-buttons button { flex: 1; padding: 12px; background: #fff; border: 2px solid #F5D5E0; border-radius: 10px; font-family: inherit; font-size: 13px; font-weight: 700; color: #999; cursor: pointer; }
+    .nav-buttons button.active { background: #F5D5E0; border-color: #B56B82; color: #96506A; }
+    
+    .section { display: none; }
+    .section.active { display: block; }
+    
+    .box { background: #fff; border-radius: 15px; padding: 18px; margin-bottom: 15px; box-shadow: 0 3px 15px rgba(181,107,130,0.08); }
+    .box h3 { color: #96506A; font-size: 15px; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #F5D5E0; }
+    
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 11px; color: #96506A; font-weight: 700; margin-bottom: 5px; }
+    .field input, .field select, .field textarea { width: 100%; padding: 10px 12px; border: 2px solid #F5D5E0; border-radius: 9px; font-family: inherit; font-size: 13px; background: #FFF5F7; }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: #B56B82; background: #fff; }
+    .field textarea { resize: vertical; min-height: 70px; }
+    
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    
+    .btn-save { width: 100%; padding: 13px; background: #27ae60; color: #fff; border: none; border-radius: 10px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 8px; }
+    .btn-save:hover { background: #219a52; }
+    .btn-cancel { width: 100%; padding: 11px; background: #F5D5E0; color: #96506A; border: none; border-radius: 10px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 8px; }
+    
+    .product-row { display: flex; align-items: center; gap: 12px; background: #FFF5F7; padding: 12px; border-radius: 12px; margin-bottom: 10px; border: 1px solid #F5D5E0; }
+    .product-row img { width: 55px; height: 55px; border-radius: 10px; object-fit: cover; background: #fff; flex-shrink: 0; }
+    .product-row .info { flex: 1; min-width: 0; }
+    .product-row .info strong { display: block; font-size: 13px; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .product-row .info small { font-size: 10px; color: #96506A; }
+    .product-row .actions { display: flex; gap: 5px; }
+    .product-row .actions button { width: 34px; height: 34px; border-radius: 8px; border: none; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+    .btn-edit { background: #FFF3CD; color: #856404; }
+    .btn-delete { background: #FCEAEA; color: #C75B5B; }
+    
+    .img-preview { max-width: 120px; max-height: 120px; border-radius: 10px; margin-top: 10px; display: none; border: 2px solid #F5D5E0; }
     .img-preview.show { display: block; }
-    .tab-content { display: none; }
-    .tab-content.show { display: block; }
+    
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(80px); background: #333; color: #fff; padding: 12px 22px; border-radius: 10px; font-size: 13px; font-weight: 600; transition: 0.3s; z-index: 999; }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    
+    .empty { text-align: center; color: #A09098; padding: 25px; font-size: 13px; }
 </style>
 </head>
 <body>
 
-<div id="loginScreen">
-    <h1>🔐 ورود به پنل مدیریت</h1>
-    <div id="loginError"></div>
-    <label>ایمیل</label>
-    <input type="email" id="email" value="hoor@collection.com" autocomplete="email">
-    <label>رمز عبور</label>
-    <input type="password" id="password" placeholder="رمز عبور" autocomplete="current-password">
-    <button onclick="doLogin()">ورود</button>
+<!-- لاگین -->
+<div id="loginBox" class="login-box">
+    <h1>🔐 ورود به مدیریت</h1>
+    <div class="err" id="errBox"></div>
+    <input type="email" id="loginEmail" placeholder="ایمیل" value="hoor@collection.com">
+    <input type="password" id="loginPass" placeholder="رمز عبور">
+    <button onclick="login()">ورود به پنل</button>
 </div>
 
-<div id="panel">
-    <div class="topbar">
-        <h2>⚙️ پنل مدیریت حور</h2>
-        <button onclick="doLogout()">خروج</button>
+<!-- پنل -->
+<div id="mainPanel" class="panel">
+    <div class="header">
+        <h2>⚙️ مدیریت حور کالکشن</h2>
+        <button onclick="logout()">خروج</button>
     </div>
-
-    <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab('products', this)">👕 محصولات</button>
-        <button class="tab-btn" onclick="switchTab('settings', this)">⚙️ تنظیمات سایت</button>
+    
+    <div class="nav-buttons">
+        <button id="btnProducts" class="active" onclick="showSection('products')">👕 محصولات</button>
+        <button id="btnSettings" onclick="showSection('settings')">⚙️ تنظیمات</button>
     </div>
-
-    <!-- ===== محصولات ===== -->
-    <div id="tab-products" class="tab-content show">
-        <div class="card">
-            <h3 id="formTitle">➕ افزودن محصول جدید</h3>
-            <input type="hidden" id="pId">
-            <label>نام محصول *</label>
-            <input type="text" id="pName" placeholder="مثلاً کت آهویی">
-            <label>دسته‌بندی *</label>
-            <select id="pCategory">
-                <option value="هودی و کت">هودی و کت</option>
-                <option value="بلوز">بلوز</option>
-                <option value="دورس">دورس</option>
-                <option value="اکسسوری">اکسسوری</option>
-                <option value="شلوار و دامن">شلوار و دامن</option>
-                <option value="شال و روسری">شال و روسری</option>
-            </select>
-            <div class="grid-2">
-                <div>
-                    <label>قیمت (تومان) *</label>
-                    <input type="number" id="pPrice" placeholder="4980000">
+    
+    <!-- بخش محصولات -->
+    <div id="sectionProducts" class="section active">
+        <div class="box">
+            <h3 id="formHeader">➕ افزودن محصول جدید</h3>
+            <input type="hidden" id="editId">
+            
+            <div class="field">
+                <label>نام محصول *</label>
+                <input type="text" id="fName" placeholder="کت آهویی">
+            </div>
+            
+            <div class="field">
+                <label>دسته‌بندی *</label>
+                <select id="fCategory">
+                    <option>هودی و کت</option>
+                    <option>بلوز</option>
+                    <option>دورس</option>
+                    <option>اکسسوری</option>
+                    <option>شلوار و دامن</option>
+                    <option>شال و روسری</option>
+                </select>
+            </div>
+            
+            <div class="row">
+                <div class="field">
+                    <label>قیمت *</label>
+                    <input type="number" id="fPrice" placeholder="4980000">
                 </div>
-                <div>
+                <div class="field">
                     <label>موجودی</label>
-                    <input type="number" id="pStock" placeholder="3">
+                    <input type="number" id="fStock" placeholder="3">
                 </div>
             </div>
-            <label>عکس محصول</label>
-            <input type="file" id="pImageFile" accept="image/*" onchange="previewImage(this)">
-            <img id="imgPreview" class="img-preview">
-            <input type="hidden" id="pImage" placeholder="یا نام فایل عکس">
-            <label>توضیحات</label>
-            <textarea id="pDescription" rows="2" placeholder="توضیح کوتاه محصول..."></textarea>
-            <button class="btn-add" onclick="saveProduct()">💾 ذخیره محصول</button>
-            <button class="btn-add" onclick="resetForm()" style="background: #F5D5E0; color: #96506A; box-shadow: none;">❌ پاک کردن فرم</button>
+            
+            <div class="field">
+                <label>عکس محصول (آپلود از گوشی)</label>
+                <input type="file" id="fImageFile" accept="image/*" onchange="showPreview(this)">
+                <input type="hidden" id="fImageUrl">
+                <img id="preview" class="img-preview">
+            </div>
+            
+            <div class="field">
+                <label>توضیحات</label>
+                <textarea id="fDescription" placeholder="توضیح کوتاه..."></textarea>
+            </div>
+            
+            <button class="btn-save" onclick="saveProduct()">💾 ذخیره</button>
+            <button class="btn-cancel" onclick="clearForm()">❌ پاک کردن فرم</button>
         </div>
-
-        <div class="card">
-            <h3>📦 لیست محصولات</h3>
-            <div id="productsList"><p class="empty-msg">در حال بارگذاری...</p></div>
+        
+        <div class="box">
+            <h3>📋 محصولات موجود</h3>
+            <div id="productsContainer"><p class="empty">در حال بارگذاری...</p></div>
         </div>
     </div>
-
-    <!-- ===== تنظیمات ===== -->
-    <div id="tab-settings" class="tab-content">
-        <div class="card">
-            <h3>⚙️ تنظیمات سایت</h3>
-            <label>متن اصلی هدر (زیر لوگو)</label>
-            <input type="text" id="setHeroText" placeholder="پروانه‌ای برای بال‌های تو">
-            <label>زیرنویس هدر</label>
-            <input type="text" id="setHeroSubtitle" placeholder="پوشاک زنانه اسپرت با طعم لطافت">
-            <label>متن درباره ما</label>
-            <textarea id="setAboutText" rows="4" placeholder="درباره ما..."></textarea>
-            <label>شماره تماس</label>
-            <input type="text" id="setPhone" placeholder="۰۹۱۵۵۸۳۸۷۰۷">
-            <label>آدرس</label>
-            <input type="text" id="setAddress" placeholder="درگز - جانبازان ۴ نبش کوچه آرامش">
-            <label>آیدی اینستاگرام</label>
-            <input type="text" id="setInstagram" placeholder="Hoor_collectioon">
-            <button class="btn-add" onclick="saveSettings()">💾 ذخیره تنظیمات</button>
+    
+    <!-- بخش تنظیمات -->
+    <div id="sectionSettings" class="section">
+        <div class="box">
+            <h3>⚙️ تنظیمات متن‌های سایت</h3>
+            <div class="field">
+                <label>متن اصلی هدر</label>
+                <input type="text" id="sHeroText" placeholder="پروانه‌ای برای بال‌های تو">
+            </div>
+            <div class="field">
+                <label>زیرنویس هدر</label>
+                <input type="text" id="sHeroSub" placeholder="پوشاک زنانه اسپرت...">
+            </div>
+            <div class="field">
+                <label>درباره ما</label>
+                <textarea id="sAbout"></textarea>
+            </div>
+            <div class="field">
+                <label>شماره تماس</label>
+                <input type="text" id="sPhone" placeholder="۰۹۱۵۵۸۳۸۷۰۷">
+            </div>
+            <div class="field">
+                <label>آدرس</label>
+                <input type="text" id="sAddress" placeholder="درگز...">
+            </div>
+            <div class="field">
+                <label>آیدی اینستاگرام</label>
+                <input type="text" id="sInstagram" placeholder="Hoor_collectioon">
+            </div>
+            <button class="btn-save" onclick="saveSettings()">💾 ذخیره تنظیمات</button>
         </div>
     </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toastBox"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var SUPABASE_URL = 'https://qcxtxuesbvuhraokyzyu.supabase.co';
-var SUPABASE_KEY = 'sb_publishable_yCHUbgjbnsMNlZWlimYJQg_LlzkSpyE';
-var db = null;
-var editingId = null;
+var URL = 'https://qcxtxuesbvuhraokyzyu.supabase.co';
+var KEY = 'sb_publishable_yCHUbgjbnsMNlZWlimYJQg_LlzkSpyE';
+var client = null;
+var currentEditId = null;
 
-if (typeof window.supabase !== 'undefined') {
-    db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+if (window.supabase) {
+    client = window.supabase.createClient(URL, KEY);
 }
 
-function showToast(msg) {
-    var t = document.getElementById('toast');
+function toast(msg) {
+    var t = document.getElementById('toastBox');
     t.textContent = msg;
     t.classList.add('show');
     setTimeout(function() { t.classList.remove('show'); }, 2500);
 }
 
-async function doLogin() {
-    var email = document.getElementById('email').value.trim();
-    var password = document.getElementById('password').value;
-    var errEl = document.getElementById('loginError');
-    if (!email || !password) { errEl.textContent = 'ایمیل و رمز را وارد کنید'; return; }
-    if (!db) { errEl.textContent = 'اتصال به دیتابیس برقرار نیست'; return; }
+async function login() {
+    var email = document.getElementById('loginEmail').value.trim();
+    var pass = document.getElementById('loginPass').value;
+    var errEl = document.getElementById('errBox');
+    if (!email || !pass) { errEl.textContent = 'ایمیل و رمز را وارد کنید'; return; }
+    if (!client) { errEl.textContent = 'دیتابیس متصل نیست'; return; }
     errEl.textContent = '';
-    showToast('در حال ورود...');
-    try {
-        var result = await db.auth.signInWithPassword({ email: email, password: password });
-        if (result.error) { errEl.textContent = 'خطا: ' + result.error.message; return; }
-        document.getElementById('loginScreen').style.display = 'none';
-        document.getElementById('panel').style.display = 'block';
-        showToast('خوش آمدید ✅');
-        loadProducts();
-        loadSettings();
-    } catch(e) {
-        errEl.textContent = 'خطای غیرمنتظره: ' + e.message;
-    }
+    toast('در حال ورود...');
+    var result = await client.auth.signInWithPassword({ email: email, password: pass });
+    if (result.error) { errEl.textContent = result.error.message; return; }
+    document.getElementById('loginBox').style.display = 'none';
+    document.getElementById('mainPanel').style.display = 'block';
+    toast('خوش آمدید ✅');
+    loadProducts();
+    loadSettings();
 }
 
-async function doLogout() {
-    if (db) await db.auth.signOut();
+async function logout() {
+    if (client) await client.auth.signOut();
     location.reload();
 }
 
-function switchTab(name, btn) {
-    document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
-    btn.classList.add('active');
-    document.querySelectorAll('.tab-content').forEach(function(t) { t.classList.remove('show'); });
-    document.getElementById('tab-' + name).classList.add('show');
+function showSection(name) {
+    document.querySelectorAll('.section').forEach(function(s) { s.classList.remove('active'); });
+    document.querySelectorAll('.nav-buttons button').forEach(function(b) { b.classList.remove('active'); });
+    document.getElementById('section' + name.charAt(0).toUpperCase() + name.slice(1)).classList.add('active');
+    document.getElementById('btn' + name.charAt(0).toUpperCase() + name.slice(1)).classList.add('active');
 }
 
-function previewImage(input) {
-    var preview = document.getElementById('imgPreview');
+function showPreview(input) {
     if (input.files && input.files[0]) {
         var reader = new FileReader();
         reader.onload = function(e) {
-            preview.src = e.target.result;
-            preview.classList.add('show');
+            var p = document.getElementById('preview');
+            p.src = e.target.result;
+            p.classList.add('show');
         };
         reader.readAsDataURL(input.files[0]);
     }
 }
 
 async function loadProducts() {
-    var container = document.getElementById('productsList');
-    if (!db) { container.innerHTML = '<p class="empty-msg">دیتابیس متصل نیست</p>'; return; }
-    try {
-        var result = await db.from('products').select('*').order('created_at', { ascending: false });
-        if (result.error) { container.innerHTML = '<p class="empty-msg">خطا: ' + result.error.message + '</p>'; return; }
-        if (!result.data || result.data.length === 0) {
-            container.innerHTML = '<p class="empty-msg">هنوز محصولی اضافه نشده</p>';
-            return;
-        }
-        var html = '';
-        result.data.forEach(function(p) {
-            html += '<div class="product-item">';
-            html += '<img src="' + (p.image || 'logo.jpg') + '" onerror="this.src=\'logo.jpg\'">';
-            html += '<div class="product-item-info">';
-            html += '<h4>' + p.name + '</h4>';
-            html += '<span>' + Number(p.price).toLocaleString() + ' ت | موجودی: ' + p.stock + ' | ' + p.category + '</span>';
-            html += '</div>';
-            html += '<button class="btn-icon" onclick=\'editProduct(' + JSON.stringify(p).replace(/'/g, "&#39;") + ')\'>✏️</button>';
-            html += '<button class="btn-icon btn-del" onclick="deleteProduct(\'' + p.id + '\')">🗑️</button>';
-            html += '</div>';
-        });
-        container.innerHTML = html;
-    } catch(e) {
-        container.innerHTML = '<p class="empty-msg">خطا در بارگذاری</p>';
+    var container = document.getElementById('productsContainer');
+    if (!client) { container.innerHTML = '<p class="empty">دیتابیس متصل نیست</p>'; return; }
+    var result = await client.from('products').select('*').order('created_at', { ascending: false });
+    if (result.error || !result.data || result.data.length === 0) {
+        container.innerHTML = '<p class="empty">هنوز محصولی اضافه نشده</p>';
+        return;
     }
+    var html = '';
+    result.data.forEach(function(p) {
+        html += '<div class="product-row">';
+        html += '<img src="' + (p.image || 'logo.jpg') + '" onerror="this.src=\'logo.jpg\'">';
+        html += '<div class="info">';
+        html += '<strong>' + p.name + '</strong>';
+        html += '<small>' + Number(p.price).toLocaleString() + ' ت | موجودی: ' + p.stock + '</small>';
+        html += '</div>';
+        html += '<div class="actions">';
+        html += '<button class="btn-edit" onclick=\'startEdit(' + JSON.stringify(p).replace(/'/g, "&apos;") + ')\'>✏️</button>';
+        html += '<button class="btn-delete" onclick="removeProduct(\'' + p.id + '\')">🗑️</button>';
+        html += '</div>';
+        html += '</div>';
+    });
+    container.innerHTML = html;
 }
 
-function editProduct(p) {
-    editingId = p.id;
-    document.getElementById('formTitle').textContent = '✏️ ویرایش محصول';
-    document.getElementById('pId').value = p.id;
-    document.getElementById('pName').value = p.name;
-    document.getElementById('pCategory').value = p.category;
-    document.getElementById('pPrice').value = p.price;
-    document.getElementById('pStock').value = p.stock;
-    document.getElementById('pImage').value = p.image || '';
-    document.getElementById('pDescription').value = p.description || '';
+function startEdit(p) {
+    currentEditId = p.id;
+    document.getElementById('formHeader').textContent = '✏️ ویرایش: ' + p.name;
+    document.getElementById('editId').value = p.id;
+    document.getElementById('fName').value = p.name;
+    document.getElementById('fCategory').value = p.category;
+    document.getElementById('fPrice').value = p.price;
+    document.getElementById('fStock').value = p.stock;
+    document.getElementById('fDescription').value = p.description || '';
+    document.getElementById('fImageUrl').value = p.image || '';
     if (p.image) {
-        var preview = document.getElementById('imgPreview');
+        var preview = document.getElementById('preview');
         preview.src = p.image;
         preview.classList.add('show');
     }
-    document.querySelector('[onclick*="switchTab"]');
-    switchTab('products', document.querySelector('.tab-btn'));
     window.scrollTo(0, 0);
 }
 
-function resetForm() {
-    editingId = null;
-    document.getElementById('formTitle').textContent = '➕ افزودن محصول جدید';
-    document.getElementById('pId').value = '';
-    document.getElementById('pName').value = '';
-    document.getElementById('pCategory').value = 'هودی و کت';
-    document.getElementById('pPrice').value = '';
-    document.getElementById('pStock').value = '';
-    document.getElementById('pImage').value = '';
-    document.getElementById('pImageFile').value = '';
-    document.getElementById('pDescription').value = '';
-    document.getElementById('imgPreview').classList.remove('show');
+function clearForm() {
+    currentEditId = null;
+    document.getElementById('formHeader').textContent = '➕ افزودن محصول جدید';
+    document.getElementById('editId').value = '';
+    document.getElementById('fName').value = '';
+    document.getElementById('fCategory').value = 'هودی و کت';
+    document.getElementById('fPrice').value = '';
+    document.getElementById('fStock').value = '';
+    document.getElementById('fDescription').value = '';
+    document.getElementById('fImageUrl').value = '';
+    document.getElementById('fImageFile').value = '';
+    document.getElementById('preview').classList.remove('show');
 }
 
 async function saveProduct() {
-    if (!db) { showToast('دیتابیس متصل نیست'); return; }
-    var id = document.getElementById('pId').value;
-    var name = document.getElementById('pName').value.trim();
-    var category = document.getElementById('pCategory').value;
-    var price = document.getElementById('pPrice').value;
-    var stock = document.getElementById('pStock').value;
-    var image = document.getElementById('pImage').value.trim();
-    var description = document.getElementById('pDescription').value.trim();
-    var fileInput = document.getElementById('pImageFile');
+    if (!client) { toast('دیتابیس متصل نیست'); return; }
+    var id = document.getElementById('editId').value;
+    var name = document.getElementById('fName').value.trim();
+    var category = document.getElementById('fCategory').value;
+    var price = document.getElementById('fPrice').value;
+    var stock = document.getElementById('fStock').value;
+    var desc = document.getElementById('fDescription').value.trim();
+    var imageUrl = document.getElementById('fImageUrl').value;
+    var fileInput = document.getElementById('fImageFile');
     
-    if (!name || !price) { showToast('نام و قیمت الزامیست'); return; }
+    if (!name || !price) { toast('نام و قیمت الزامیست'); return; }
     
-    // اگه عکس جدید آپلود شده
     if (fileInput.files && fileInput.files[0]) {
         var file = fileInput.files[0];
-        var fileName = 'product_' + Date.now() + '_' + file.name.replace(/[^a-zA-Z0-9.]/g, '_');
-        try {
-            var upload = await db.storage.from('products').upload(fileName, file);
-            if (!upload.error) {
-                var url = db.storage.from('products').getPublicUrl(fileName);
-                image = url.data.publicUrl;
-            }
-        } catch(e) {
-            console.log('Upload error:', e);
+        var fname = 'img_' + Date.now() + '.' + file.name.split('.').pop();
+        var upload = await client.storage.from('products').upload(fname, file);
+        if (!upload.error) {
+            var publicUrl = client.storage.from('products').getPublicUrl(fname);
+            imageUrl = publicUrl.data.publicUrl;
         }
     }
     
@@ -293,91 +323,73 @@ async function saveProduct() {
         category: category,
         price: parseInt(price),
         stock: parseInt(stock) || 0,
-        image: image || 'logo.jpg',
-        description: description,
+        image: imageUrl || 'logo.jpg',
+        description: desc,
         active: true
     };
     
     var result;
     if (id) {
-        result = await db.from('products').update(data).eq('id', id);
+        result = await client.from('products').update(data).eq('id', id);
     } else {
-        result = await db.from('products').insert([data]);
+        result = await client.from('products').insert([data]);
     }
     
-    if (result.error) { showToast('خطا: ' + result.error.message); return; }
-    showToast(id ? '✅ ویرایش شد' : '✅ محصول اضافه شد');
-    resetForm();
+    if (result.error) { toast('خطا: ' + result.error.message); return; }
+    toast(id ? '✅ ویرایش شد' : '✅ اضافه شد');
+    clearForm();
     loadProducts();
 }
 
-async function deleteProduct(id) {
-    if (!confirm('این محصول حذف شود؟')) return;
-    if (!db) return;
-    try {
-        await db.from('products').delete().eq('id', id);
-        showToast('🗑️ حذف شد');
-        loadProducts();
-    } catch(e) {
-        showToast('خطا در حذف');
-    }
+async function removeProduct(id) {
+    if (!confirm('حذف شود؟')) return;
+    await client.from('products').delete().eq('id', id);
+    toast('🗑️ حذف شد');
+    loadProducts();
 }
 
-// ===== تنظیمات =====
 async function loadSettings() {
-    if (!db) return;
-    try {
-        var result = await db.from('settings').select('*').eq('id', 1).single();
-        if (result.data) {
-            document.getElementById('setHeroText').value = result.data.hero_text || '';
-            document.getElementById('setHeroSubtitle').value = result.data.hero_subtitle || '';
-            document.getElementById('setAboutText').value = result.data.about_text || '';
-            document.getElementById('setPhone').value = result.data.phone || '';
-            document.getElementById('setAddress').value = result.data.address || '';
-            document.getElementById('setInstagram').value = result.data.instagram || '';
-        }
-    } catch(e) {
-        console.log('Settings error:', e);
+    if (!client) return;
+    var result = await client.from('settings').select('*').eq('id', 1).single();
+    if (result.data) {
+        document.getElementById('sHeroText').value = result.data.hero_text || '';
+        document.getElementById('sHeroSub').value = result.data.hero_subtitle || '';
+        document.getElementById('sAbout').value = result.data.about_text || '';
+        document.getElementById('sPhone').value = result.data.phone || '';
+        document.getElementById('sAddress').value = result.data.address || '';
+        document.getElementById('sInstagram').value = result.data.instagram || '';
     }
 }
 
 async function saveSettings() {
-    if (!db) { showToast('دیتابیس متصل نیست'); return; }
+    if (!client) { toast('دیتابیس متصل نیست'); return; }
     var data = {
-        hero_text: document.getElementById('setHeroText').value,
-        hero_subtitle: document.getElementById('setHeroSubtitle').value,
-        about_text: document.getElementById('setAboutText').value,
-        phone: document.getElementById('setPhone').value,
-        address: document.getElementById('setAddress').value,
-        instagram: document.getElementById('setInstagram').value
+        hero_text: document.getElementById('sHeroText').value,
+        hero_subtitle: document.getElementById('sHeroSub').value,
+        about_text: document.getElementById('sAbout').value,
+        phone: document.getElementById('sPhone').value,
+        address: document.getElementById('sAddress').value,
+        instagram: document.getElementById('sInstagram').value
     };
-    try {
-        var result = await db.from('settings').update(data).eq('id', 1);
-        if (result.error) {
-            // اگه رکورد وجود نداشت، ایجاد کن
-            await db.from('settings').insert([Object.assign({ id: 1 }, data)]);
-        }
-        showToast('✅ تنظیمات ذخیره شد');
-    } catch(e) {
-        showToast('خطا در ذخیره تنظیمات');
+    var result = await client.from('settings').update(data).eq('id', 1);
+    if (result.error) {
+        await client.from('settings').insert([Object.assign({ id: 1 }, data)]);
     }
+    toast('✅ تنظیمات ذخیره شد');
 }
 
-// ===== بررسی سشن =====
 window.addEventListener('load', async function() {
-    if (!db) {
-        document.getElementById('loginError').textContent = 'کتابخانه Supabase لود نشد. VPN را روشن کنید.';
+    if (!client) {
+        document.getElementById('errBox').textContent = 'Supabase لود نشد. VPN را روشن کنید.';
         return;
     }
-    try {
-        var session = await db.auth.getSession();
-        if (session.data && session.data.session) {
-            document.getElementById('loginScreen').style.display = 'none';
-            document.getElementById('panel').style.display = 'block';
-            loadProducts();
-            loadSettings();
-        }
-    } catch(e) {}
+    var session = await client.auth.getSession();
+    if (session.data && session.data.session) {
+        document.getElementById('loginBox').style.display = 'none';
+        document.getElementById('mainPanel').style.display = 'block';
+        loadProducts();
+        loadSettings();
+    }
 });
 </script>
 </body>
