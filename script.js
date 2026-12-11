@@ -595,3 +595,4 @@ window.loginUserSub = loginUserSub;
 window.logoutUser = logoutUser;
 window.checkUserLogin = checkUserLogin;
 window.showToast = showToast;
+window.goToShop = goToShop;
