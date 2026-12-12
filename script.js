@@ -246,7 +246,7 @@ function renderAllProducts(filter) {
     renderFilterTabs();
 }
 
-// ===== TOAST (اصلاح شده برای نمایش روی صفحات) =====
+// ===== TOAST =====
 function showToast(msg) {
     var t = document.getElementById('toast');
     if (!t) return;
@@ -473,7 +473,7 @@ function checkout() {
     openPage('checkoutPage');
 }
 
-// ===== PAYMENT (اصلاح شده) =====
+// ===== PAYMENT =====
 function payWithTorobPay() {
     var address = document.getElementById('checkoutAddress').value.trim();
     var province = document.getElementById('checkoutProvince').value.trim();
