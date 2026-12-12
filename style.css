@@ -168,22 +168,20 @@ img { max-width: 100%; display: block; }
 .form-group input, .form-group textarea { width: 100%; padding: 4px 0; border-radius: 0; border: none; background: transparent; font-family: inherit; font-size: 14px; outline: none; text-align: right; color: #3D2C38; }
 .form-group textarea { resize: vertical; min-height: 60px; }
 .form-group input::placeholder, .form-group textarea::placeholder { color: #D1C4C9; font-size: 12px;}
-
-/* دکمه‌های پرداخت (طراحی لاکچری و شیشه‌ای با فونت تیره) */
+/* دکمه‌های پرداخت (شفاف، شیک و با فونت تیره) */
 .pay-btn { 
     width: 100%; 
     padding: 16px; 
-    border-radius: 16px; /* گوشه‌های گردتر برای ظرافت بیشتر */
-    background: rgba(255, 255, 255, 0.7); /* پس‌زمینه شیشه‌ای سفید */
-    backdrop-filter: blur(10px); /* افکت بلور پشت دکمه */
+    border-radius: 14px; 
+    background: #fff; /* پس‌زمینه سفید */
     color: #3D2C38; /* فونت تیره */
     font-size: 15px; 
     font-weight: 700; 
     margin-top: 15px; 
-    border: 1.5px solid #F5D5E0; /* حاشیه صورتی خیلی ظریف */
+    border: 1.5px solid #F5D5E0; /* حاشیه صورتی ملایم */
     cursor: pointer; 
-    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); /* انیمیشن نرم */
-    box-shadow: 0 4px 15px rgba(181,107,130,0.08), inset 0 0 0 1px rgba(255,255,255,0.5); /* سایه بیرونی و درونی */
+    transition: 0.3s; 
+    box-shadow: 0 4px 15px rgba(181,107,130,0.05); /* سایه ملایم */
     display: flex;
     align-items: center;
     justify-content: center;
@@ -191,16 +189,19 @@ img { max-width: 100%; display: block; }
 }
 
 .pay-btn:hover { 
-    background: #fff; 
+    background: #FBEDF2; /* تغییر رنگ ملایم در هاور */
     border-color: #D48CA0;
-    box-shadow: 0 8px 25px rgba(181,107,130,0.15); /* سایه عمیق‌تر در هاور */
-    transform: translateY(-2px); /* افکت بالا آمدن */
+    transform: translateY(-2px); 
 }
 
 .pay-btn-alt {
     margin-top: 12px;
-    border: 1px dashed #D48CA0; /* حاشیه خط‌چین برای تفکیک */
-    background: transparent;
+    border: 1.5px solid #D48CA0; /* دکمه دوم با حاشیه کمی پررنگ‌تر */
+    background: #fff;
+}
+
+.pay-btn-alt:hover {
+    background: #FBEDF2;
 }
 
 .pay-btn-alt:hover {
