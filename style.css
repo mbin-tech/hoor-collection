@@ -162,10 +162,36 @@ img { max-width: 100%; display: block; }
 .form-group textarea { resize: vertical; min-height: 60px; }
 .form-group input::placeholder, .form-group textarea::placeholder { color: #D1C4C9; font-size: 12px;}
 
-/* دکمه اصلی */
-.primary-btn { width: 100%; padding: 16px; border-radius: 14px; background: #B56B82; color: #fff; font-size: 15px; font-weight: 700; margin-top: 15px; border: none; cursor: pointer; transition: 0.3s; box-shadow: 0 8px 20px rgba(181,107,130,0.25); }
-.primary-btn:hover { background: #96506A; transform: translateY(-2px); }
+/* دکمه‌های پرداخت (دقیقا مثل عکس) */
+.pay-btn { 
+    width: 100%; 
+    padding: 16px; 
+    border-radius: 14px; 
+    background: #B56B82; 
+    color: #fff; 
+    font-size: 15px; 
+    font-weight: 700; 
+    margin-top: 15px; 
+    border: none; 
+    cursor: pointer; 
+    transition: 0.3s; 
+    box-shadow: 0 8px 20px rgba(181,107,130,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+.pay-btn:hover { background: #96506A; transform: translateY(-2px); }
+.pay-btn-alt {
+    background: #fff;
+    color: #B56B82;
+    border: 1.5px solid #D48CA0;
+    box-shadow: none;
+    margin-top: 12px;
+}
+.pay-btn-alt:hover { background: #FBEDF2; }
 
+/* بقیه استایل‌ها */
 .menu-list { background: #fff; border-radius: 18px; overflow: hidden; border: 1px solid #F5D5E0; margin-bottom: 20px; }
 .menu-list button { width: 100%; padding: 16px 18px; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #FBEDF2; text-align: right; }
 .menu-list button:last-child { border-bottom: none; }
@@ -247,4 +273,4 @@ img { max-width: 100%; display: block; }
     .section-title { font-size: 18px; }
     .hero-slider { height: 200px; }
     .pd-name { font-size: 20px; }
-             }
+}
