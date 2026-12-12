@@ -473,7 +473,7 @@ function checkout() {
     openPage('checkoutPage');
 }
 
-// ===== PAYMENT (اصلاح شده برای نمایش پیام در همان صفحه) =====
+// ===== PAYMENT (اصلاح شده) =====
 function payWithTorobPay() {
     var address = document.getElementById('checkoutAddress').value.trim();
     var province = document.getElementById('checkoutProvince').value.trim();
