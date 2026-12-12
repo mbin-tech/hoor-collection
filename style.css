@@ -28,10 +28,12 @@ img { max-width: 100%; display: block; }
 /* منوی کناری */
 .side-menu { position: fixed; top: 0; right: -280px; width: 270px; height: 100vh; background: #fff; z-index: 9999; transition: right 0.4s; box-shadow: -25px 0 70px rgba(61,44,56,0.15); overflow-y: auto; }
 .side-menu.show { right: 0; }
-.menu-header { background: linear-gradient(135deg, #FBEDF2, #F5D5E0); padding: 30px 22px 25px; display: flex; justify-content: space-between; align-items: flex-start; }
-.menu-logo-wrap { width: 60px; height: 60px; border-radius: 50%; background: #fff; border: 3px solid #fff; padding: 4px; }
+.menu-header { background: linear-gradient(135deg, #FBEDF2, #F5D5E0); padding: 30px 22px 25px; display: flex; justify-content: space-between; align-items: flex-start; position: relative; overflow: hidden; }
+/* استایل پروانه داخل منو */
+.menu-deco-butterfly { position: absolute; bottom: -10px; left: -10px; width: 70px; opacity: 0.3; pointer-events: none; }
+.menu-logo-wrap { width: 60px; height: 60px; border-radius: 50%; background: #fff; border: 3px solid #fff; padding: 4px; z-index: 2;}
 .menu-logo-wrap img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
-.menu-header button { width: 36px; height: 36px; background: #fff; border-radius: 50%; color: #96506A; font-size: 15px; font-weight: 700; }
+.menu-header button { width: 36px; height: 36px; background: #fff; border-radius: 50%; color: #96506A; font-size: 15px; font-weight: 700; z-index: 2;}
 .side-menu > button { width: calc(100% - 24px); margin: 0 12px 6px; padding: 14px 16px; text-align: right; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 12px; border-radius: 12px; color: #3D2C38; }
 .side-menu > button:first-of-type { margin-top: 20px; }
 .side-menu > button:hover { background: #FBEDF2; color: #96506A; }
@@ -96,12 +98,16 @@ img { max-width: 100%; display: block; }
 .fav-btn.active { background: #B56B82; color: #fff; }
 
 /* فوتر */
-.site-footer { text-align: center; padding: 40px 16px 30px; background: linear-gradient(180deg, #FBEDF2, #F5D5E0); margin-top: 60px; border-top: 1px solid #F5D5E0; position: relative; z-index: 2; }
+.site-footer { text-align: center; padding: 40px 16px 30px; background: linear-gradient(180deg, #FBEDF2, #F5D5E0); margin-top: 60px; border-top: 1px solid #F5D5E0; position: relative; z-index: 2; overflow: hidden; }
 .footer-logo-wrap { width: 90px; height: 90px; margin: 0 auto 18px; border-radius: 50%; background: #fff; border: 2px solid #D48CA0; padding: 6px; }
 .footer-logo-wrap img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
 .footer-item { font-size: 14px; padding: 4px 0; display: flex; align-items: center; justify-content: center; gap: 8px; }
 .footer-divider { display: block; width: 30px; height: 2px; background: #D48CA0; margin: 10px auto; opacity: 0.3; }
 .footer-copy { font-size: 12px; margin-top: 6px; opacity: 0.7; }
+
+/* استایل استیکرهای فوتر */
+.footer-deco-left { position: absolute; bottom: 20px; left: 20px; width: 60px; opacity: 0.6; pointer-events: none; }
+.footer-deco-right { position: absolute; bottom: 30px; right: 20px; width: 50px; opacity: 0.6; pointer-events: none; }
 
 /* نوار سبد */
 .cart-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #F5D5E0; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; z-index: 1000; box-shadow: 0 -6px 25px rgba(181,107,130,0.1); }
@@ -163,34 +169,33 @@ img { max-width: 100%; display: block; }
 .form-group textarea { resize: vertical; min-height: 60px; }
 .form-group input::placeholder, .form-group textarea::placeholder { color: #D1C4C9; font-size: 12px;}
 
-/* دکمه‌های پرداخت (دقیقا مثل عکس) */
+/* دکمه‌های پرداخت (شفاف با فونت تیره) */
 .pay-btn { 
     width: 100%; 
     padding: 16px; 
     border-radius: 14px; 
-    background: #B56B82; 
-    color: #fff; 
+    background: #fff; /* پس زمینه سفید/شفاف */
+    color: #3D2C38; /* فونت تیره */
     font-size: 15px; 
     font-weight: 700; 
     margin-top: 15px; 
-    border: none; 
+    border: 1.5px solid #F5D5E0; /* حاشیه ملایم */
     cursor: pointer; 
     transition: 0.3s; 
-    box-shadow: 0 8px 20px rgba(181,107,130,0.25);
+    box-shadow: 0 4px 15px rgba(181,107,130,0.05); /* سایه خیلی ملایم */
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
 }
-.pay-btn:hover { background: #96506A; transform: translateY(-2px); }
+.pay-btn:hover { 
+    background: #FBEDF2; 
+    border-color: #D48CA0;
+    transform: translateY(-2px); 
+}
 .pay-btn-alt {
-    background: #fff;
-    color: #B56B82;
-    border: 1.5px solid #D48CA0;
-    box-shadow: none;
     margin-top: 12px;
 }
-.pay-btn-alt:hover { background: #FBEDF2; }
 
 /* بقیه استایل‌ها */
 .menu-list { background: #fff; border-radius: 18px; overflow: hidden; border: 1px solid #F5D5E0; margin-bottom: 20px; }
