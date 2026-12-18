@@ -457,34 +457,21 @@ function checkout() {
 
 var TELEGRAM_BOT_TOKEN = '9268175476:AAHRxwEdj_hhWqe8o80bb5grSbYa5dH4HeU';
 var TELEGRAM_CHAT_ID = '-1005762820481';
+var TELEGRAM_PROXY = 'https://hoor-proxy.mobinabaezzat.workers.dev/?url=';
 
 var uploadedReceiptFile = null;
 
 function sendOrderToTelegram(orderText) {
-    if (!TELEGRAM_CHAT_ID || TELEGRAM_CHAT_ID === '-1005762820481') {
-        return Promise.reject('Chat ID not set');
-    }
-    var url = 'https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/sendMessage';
-    return fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-            chat_id: TELEGRAM_CHAT_ID,
-            text: orderText,
-            parse_mode: 'HTML'
-        })
-    });
+    var targetUrl = 'https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/sendMessage?chat_id=' + TELEGRAM_CHAT_ID + '&parse_mode=HTML&text=' + encodeURIComponent(orderText);
+    return fetch(TELEGRAM_PROXY + encodeURIComponent(targetUrl));
 }
 
 function sendPhotoToTelegram(file) {
-    if (!TELEGRAM_CHAT_ID || TELEGRAM_CHAT_ID === '-1005762820481') {
-        return Promise.reject('Chat ID not set');
-    }
+    var targetUrl = 'https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/sendPhoto';
     var formData = new FormData();
     formData.append('chat_id', TELEGRAM_CHAT_ID);
     formData.append('photo', file);
-    var url = 'https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/sendPhoto';
-    return fetch(url, {
+    return fetch(TELEGRAM_PROXY + encodeURIComponent(targetUrl), {
         method: 'POST',
         body: formData
     });
