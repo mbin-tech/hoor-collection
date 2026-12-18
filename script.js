@@ -581,7 +581,6 @@ function copyCardNumber() {
 }
 
 function confirmCardPayment() {
-function confirmCardPayment() {
     if (!uploadedReceiptFile) {
         showToast('لطفاً ابتدا تصویر رسید پرداخت را بارگذاری کنید');
         return;
@@ -627,22 +626,6 @@ function confirmCardPayment() {
             }
         }, 5000);
     });
-}
-        .catch(function() {
-            setTimeout(function() {
-                showToast('سفارش ثبت شد ✓ پس از بررسی رسید، ارسال انجام می‌شود');
-                cart = [];
-                saveCart();
-                updateCartBar();
-                closePage('cardPage');
-                closePage('checkoutPage');
-                if (btn) {
-                    btn.disabled = false;
-                    btn.style.opacity = '1';
-                    btn.innerHTML = '<span>✅</span> تایید و ثبت سفارش';
-                }
-            }, 5000); // ۵ ثانیه
-        });
 }
 
 function payWithZarinpal() { showToast('درگاه زرین‌پال در حال راه‌اندازی است...'); }
