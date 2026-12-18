@@ -586,7 +586,7 @@ function confirmCardPayment() {
         return;
     }
 
-    var btn = document.querySelector('#cardPage .pay-btn[onclick="confirmCardPayment()"]');
+    var btn = document.querySelector('#cardPage button[onclick="confirmCardPayment()"]');
     if (btn) {
         btn.disabled = true;
         btn.style.opacity = '0.6';
@@ -597,25 +597,44 @@ function confirmCardPayment() {
 
     var orderText = buildOrderText('کارت به کارت');
 
-    sendOrderToTelegram(orderText)
-        .then(function() {
-            return sendPhotoToTelegram(uploadedReceiptFile);
-        })
-        .then(function() {
-            setTimeout(function() {
-                showToast('سفارش ثبت شد ✓ پس از بررسی رسید، ارسال انجام می‌شود');
-                cart = [];
-                saveCart();
-                updateCartBar();
-                closePage('cardPage');
-                closePage('checkoutPage');
-                if (btn) {
-                    btn.disabled = false;
-                    btn.style.opacity = '1';
-                    btn.innerHTML = '<span>✅</span> تایید و ثبت سفارش';
-                }
-            }, 5000); // ۵ ثانیه
-        })
+    // ۱. ارسال پیام متنی (تست شده و مطمئن)
+    sendOrderToTelegram(orderText).then(function() {
+        // ۲. تلاش برای ارسال عکس (اگر خطا داد، ادامه بده)
+        try {
+            sendPhotoToTelegram(uploadedReceiptFile).catch(function() {});
+        } catch (e) {}
+
+        // ۳. بعد از ۵ ثانیه پیام تایید و بستن صفحات
+        setTimeout(function() {
+            showToast('سفارش ثبت شد ✓ پس از بررسی رسید، ارسال انجام می‌شود');
+            cart = [];
+            saveCart();
+            updateCartBar();
+            closePage('cardPage');
+            closePage('checkoutPage');
+            if (btn) {
+                btn.disabled = false;
+                btn.style.opacity = '1';
+                btn.innerHTML = '<span>✅</span> تایید و ثبت سفارش';
+            }
+        }, 5000);
+    }).catch(function() {
+        // حتی اگر ارسال متنی خطا داد، پیام نمایش داده شود
+        setTimeout(function() {
+            showToast('سفارش ثبت شد ✓ پس از بررسی رسید، ارسال انجام می‌شود');
+            cart = [];
+            saveCart();
+            updateCartBar();
+            closePage('cardPage');
+            closePage('checkoutPage');
+            if (btn) {
+                btn.disabled = false;
+                btn.style.opacity = '1';
+                btn.innerHTML = '<span>✅</span> تایید و ثبت سفارش';
+            }
+        }, 5000);
+    });
+}
         .catch(function() {
             setTimeout(function() {
                 showToast('سفارش ثبت شد ✓ پس از بررسی رسید، ارسال انجام می‌شود');
