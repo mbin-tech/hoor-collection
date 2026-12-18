@@ -456,12 +456,12 @@ function checkout() {
 }
 
 var TELEGRAM_BOT_TOKEN = '9268175476:AAHRxwEdj_hhWqe8o80bb5grSbYa5dH4HeU';
-var TELEGRAM_CHAT_ID = '6671398575';
+var TELEGRAM_CHAT_ID = '-1005762820481';
 
 var uploadedReceiptFile = null;
 
 function sendOrderToTelegram(orderText) {
-    if (!TELEGRAM_CHAT_ID || TELEGRAM_CHAT_ID === '6671398575') {
+    if (!TELEGRAM_CHAT_ID || TELEGRAM_CHAT_ID === '-1005762820481') {
         return Promise.reject('Chat ID not set');
     }
     var url = 'https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/sendMessage';
@@ -477,7 +477,7 @@ function sendOrderToTelegram(orderText) {
 }
 
 function sendPhotoToTelegram(file) {
-    if (!TELEGRAM_CHAT_ID || TELEGRAM_CHAT_ID === 'CHAT_ID_خود_را_اینجا_بگذارید') {
+    if (!TELEGRAM_CHAT_ID || TELEGRAM_CHAT_ID === '-1005762820481') {
         return Promise.reject('Chat ID not set');
     }
     var formData = new FormData();
