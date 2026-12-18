@@ -1,7 +1,6 @@
 /* eslint-disable */
 // @ts-nocheck
 
-// ===== SLIDER =====
 var currentSlide = 0;
 var sliderWrapper = document.getElementById('sliderWrapper');
 var slidesCount = sliderWrapper ? sliderWrapper.children.length : 0;
@@ -51,7 +50,6 @@ function resetSliderTimer() {
     startSliderTimer();
 }
 
-// ===== LANDING =====
 function goToShop() {
     var landing = document.getElementById('landing-page');
     var main = document.getElementById('main-page');
@@ -60,7 +58,6 @@ function goToShop() {
     window.scrollTo(0, 0);
 }
 
-// ===== MENU =====
 function toggleMenu() {
     var menu = document.getElementById('sideMenu');
     var overlay = document.getElementById('menuOverlay');
@@ -74,12 +71,10 @@ function closeMenu() {
     if (overlay) overlay.classList.remove('show');
 }
 
-// ===== MODALS =====
 function openModal(id) { var el = document.getElementById(id); if (el) el.classList.add('show'); }
 function closeModal(id) { var el = document.getElementById(id); if (el) el.classList.remove('show'); }
 function openCart() { openModal('cartModal'); renderCartItems(); }
 
-// ===== SUB PAGES =====
 function openPage(pageId) {
     if (!pageId) return;
     closeMenu();
@@ -119,7 +114,6 @@ function openPortfolio() {
     }
 }
 
-// ===== TEMP DATA =====
 var tempCategories = [
     { id: 1, name: 'شلوار و دامن', icon: 'cat-shlvar.png' },
     { id: 2, name: 'شال و روسری', icon: 'cat-shal.png' },
@@ -149,7 +143,6 @@ try {
     favorites = [];
 }
 
-// ===== RENDER CATEGORIES =====
 function renderCategories() {
     var grid = document.getElementById('categoriesGrid');
     if (!grid) return;
@@ -165,7 +158,6 @@ function renderCategories() {
     grid.innerHTML = html;
 }
 
-// ===== CREATE PRODUCT CARD =====
 function createProductCard(p) {
     var id = p.id;
     var badge = '';
@@ -196,7 +188,6 @@ function createProductCard(p) {
     return html;
 }
 
-// ===== RENDER FEATURED =====
 function renderFeaturedProducts() {
     var grid = document.getElementById('featuredGrid');
     if (!grid) return;
@@ -206,7 +197,6 @@ function renderFeaturedProducts() {
     grid.innerHTML = html;
 }
 
-// ===== ALL PRODUCTS =====
 function openAllProducts() {
     var page = document.getElementById('allProductsPage');
     if (!page) return;
@@ -246,7 +236,6 @@ function renderAllProducts(filter) {
     renderFilterTabs();
 }
 
-// ===== TOAST =====
 function showToast(msg) {
     var t = document.getElementById('toast');
     if (!t) return;
@@ -255,7 +244,6 @@ function showToast(msg) {
     setTimeout(function() { t.classList.remove('show'); }, 2500);
 }
 
-// ===== CART =====
 function saveCart() { localStorage.setItem('hoor_cart', JSON.stringify(cart)); }
 
 function addToCart(productId) {
@@ -325,7 +313,6 @@ function changeQty(id, delta) {
     saveCart(); renderCartItems(); updateCartBar();
 }
 
-// ===== FAVORITES =====
 function saveFavorites() { localStorage.setItem('hoor_favorites', JSON.stringify(favorites)); }
 function toggleFavorite(id) {
     id = String(id);
@@ -353,7 +340,6 @@ function renderFavoritesPage() {
     container.innerHTML = html;
 }
 
-// ===== SEARCH =====
 function searchProducts() {
     var input = document.getElementById('searchInput');
     var results = document.getElementById('searchResults');
@@ -377,10 +363,8 @@ function searchProducts() {
     results.classList.add('show');
 }
 
-// ===== CATEGORY =====
 function filterByCategory(catName) { openAllProducts(); renderAllProducts(catName); }
 
-// ===== PRODUCT =====
 function openProduct(id) {
     var p = tempProducts.find(function(x) { return String(x.id) === String(id); });
     if (!p) { showToast('محصول یافت نشد'); return; }
@@ -424,7 +408,6 @@ function pdSwitchImg(el, src) {
 }
 function pdAddAndBack(id) { addToCart(id); }
 
-// ===== LOGIN =====
 function checkUserLogin() {
     var user = null;
     try { user = JSON.parse(localStorage.getItem('hoor_user')) || null; } catch (e) { user = null; }
@@ -459,7 +442,6 @@ function logoutUser() {
     checkUserLogin();
 }
 
-// ===== CHECKOUT =====
 function checkout() {
     if (cart.length === 0) { showToast('سبد خرید خالی است'); return; }
     var user = null;
@@ -473,16 +455,11 @@ function checkout() {
     openPage('checkoutPage');
 }
 
-// ===== TELEGRAM CONFIG =====
-// توکن ربات تلگرام (از BotFather)
 var TELEGRAM_BOT_TOKEN = '9268175476:AAHRxwEdj_hhWqe8o80bb5grSbYa5dH4HeU';
-// ⚠️ Chat ID خود را اینجا بگذارید (عدد)
 var TELEGRAM_CHAT_ID = 'CHAT_ID_خود_را_اینجا_بگذارید';
 
-// ===== SEND TO TELEGRAM =====
 function sendOrderToTelegram(orderText) {
     if (!TELEGRAM_CHAT_ID || TELEGRAM_CHAT_ID === 'CHAT_ID_خود_را_اینجا_بگذارید') {
-        console.log('Chat ID not set');
         return Promise.reject('Chat ID not set');
     }
     var url = 'https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/sendMessage';
@@ -497,7 +474,6 @@ function sendOrderToTelegram(orderText) {
     });
 }
 
-// ===== BUILD ORDER TEXT =====
 function buildOrderText(paymentMethod) {
     var name = document.getElementById('checkoutName').value.trim();
     var phone = document.getElementById('checkoutPhone').value.trim();
@@ -523,7 +499,6 @@ function buildOrderText(paymentMethod) {
     return text;
 }
 
-// ===== PAY WITH TOROB =====
 function payWithTorobPay() {
     var province = document.getElementById('checkoutProvince').value.trim();
     var city = document.getElementById('checkoutCity').value.trim();
@@ -553,7 +528,6 @@ function payWithTorobPay() {
         });
 }
 
-// ===== PAY WITH CARD =====
 function payWithCard() {
     var province = document.getElementById('checkoutProvince').value.trim();
     var city = document.getElementById('checkoutCity').value.trim();
@@ -570,7 +544,6 @@ function payWithCard() {
     openModal('cardModal');
 }
 
-// ===== COPY CARD NUMBER =====
 function copyCardNumber() {
     var cardNumber = '6062561005215929';
     navigator.clipboard.writeText(cardNumber).then(function() {
@@ -580,7 +553,6 @@ function copyCardNumber() {
     });
 }
 
-// ===== CONFIRM CARD PAYMENT =====
 function confirmCardPayment() {
     var orderText = buildOrderText('کارت به کارت');
     sendOrderToTelegram(orderText)
@@ -598,10 +570,8 @@ function confirmCardPayment() {
         });
 }
 
-// ===== PAY WITH ZARINPAL =====
 function payWithZarinpal() { showToast('درگاه زرین‌پال در حال راه‌اندازی است...'); }
 
-// ===== INIT =====
 function initializeStore() {
     if (slidesCount > 0) { updateDots(); startSliderTimer(); }
     renderCategories();
