@@ -535,7 +535,7 @@ function payWithCard() {
 
     var total = cart.reduce(function(sum, i) { return sum + (Number(i.price) * Number(i.qty)); }, 0);
     document.getElementById('cardAmount').textContent = total.toLocaleString() + ' تومان';
-    openModal('cardModal');
+    openPage('cardPage');
 }
 
 function copyCardNumber() {
@@ -552,12 +552,12 @@ function confirmCardPayment() {
     sendOrderToTelegram(orderText).then(function() {
         showToast('سفارش ثبت شد ✓ پس از بررسی رسید، ارسال انجام می‌شود');
         cart = []; saveCart(); updateCartBar();
-        closeModal('cardModal');
+        closePage('cardPage');
         closePage('checkoutPage');
     }).catch(function() {
         showToast('سفارش ثبت شد ✓ پس از بررسی رسید، ارسال انجام می‌شود');
         cart = []; saveCart(); updateCartBar();
-        closeModal('cardModal');
+        closePage('cardPage');
         closePage('checkoutPage');
     });
 }
