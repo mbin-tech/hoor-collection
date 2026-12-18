@@ -253,7 +253,7 @@
     </div>
 </div>
 
-<!-- صفحه جدید کارت به کارت با قابلیت آپلود عکس -->
+<!-- صفحه پرداخت کارت به کارت با باکس آپلود عکس -->
 <div id="cardPage" class="sub-page">
     <header class="sub-page-header">
         <button class="back-btn" onclick="closePage('cardPage')">→</button>
@@ -262,18 +262,16 @@
     <div class="sub-page-body" style="text-align: center; padding-top: 20px;">
         <h3 class="page-title" style="margin-bottom: 15px;">واریز مبلغ سفارش</h3>
         <p class="page-sub" style="margin-bottom: 25px;">مبلغ سفارش را به کارت زیر واریز و تصویر رسید را بارگذاری کنید.</p>
-        
-        <!-- باکس شماره کارت -->
+
         <div style="background: #FBEDF2; border-radius: 16px; padding: 20px; margin-bottom: 15px; border: 1px solid #F5D5E0;">
             <div style="font-size: 13px; color: #A09098; margin-bottom: 8px;">شماره کارت مقصد</div>
             <div id="cardNumberDisplay" style="font-size: 22px; font-weight: 800; color: #3D2C38; letter-spacing: 2px; direction: ltr; user-select: all; margin-bottom: 10px;">6062 5610 0521 5929</div>
-            <div style="font-size: 14px; color: #3D2C38; font-weight: 700;">به نام: سحر موافقی</div>
-            <button type="button" class="pay-btn" onclick="copyCardNumber()" style="margin-top: 15px; padding: 10px; background: #FBEDF2; border-color: #D48CA0;">
+            <div style="font-size: 14px; color: #3D2C38; font-weight: 700; margin-bottom: 15px;">به نام: سحر موافقی</div>
+            <button type="button" class="pay-btn" onclick="copyCardNumber()" style="margin-top: 0; padding: 10px; background: #FBEDF2; border-color: #D48CA0;">
                 <span>📋</span> کپی شماره کارت
             </button>
         </div>
 
-        <!-- باکس آپلود رسید -->
         <div style="border: 2px dashed #D48CA0; border-radius: 16px; padding: 25px 20px; margin-bottom: 15px; background: #fff;">
             <div style="font-size: 40px; margin-bottom: 10px;">📷</div>
             <div style="font-size: 15px; font-weight: 700; color: #3D2C38; margin-bottom: 8px;">بارگذاری تصویر رسید</div>
@@ -284,7 +282,6 @@
             </div>
         </div>
 
-        <!-- اطلاع‌رسانی -->
         <div style="background: #FBF3D4; border: 1px solid #F0D68C; border-radius: 12px; padding: 14px; font-size: 12px; line-height: 2; margin-bottom: 15px; color: #6B5762; text-align: right;">
             <div>⚠️ پس از واریز، تصویر رسید پرداخت را بارگذاری کنید. سفارش شما پس از بررسی و تأیید پرداخت نهایی می‌شود.</div>
         </div>
