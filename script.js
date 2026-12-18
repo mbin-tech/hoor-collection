@@ -511,21 +511,15 @@ function payWithTorobPay() {
     }
 
     var orderText = buildOrderText('ترب پی (پرداخت اقساطی)');
-    sendOrderToTelegram(orderText)
-        .then(function() {
-            showToast('سفارش ثبت شد. انتقال به ترب پی...');
-            cart = []; saveCart(); updateCartBar();
-            setTimeout(function() {
-                window.location.href = 'https://torobpay.com/pay/00287566';
-            }, 1500);
-        })
-        .catch(function() {
-            showToast('سفارش ثبت شد. انتقال به ترب پی...');
-            cart = []; saveCart(); updateCartBar();
-            setTimeout(function() {
-                window.location.href = 'https://torobpay.com/pay/00287566';
-            }, 1500);
-        });
+    sendOrderToTelegram(orderText).then(function() {
+        showToast('سفارش ثبت شد. انتقال به ترب پی...');
+        cart = []; saveCart(); updateCartBar();
+        setTimeout(function() { window.location.href = 'https://torobpay.com/pay/00287566'; }, 1500);
+    }).catch(function() {
+        showToast('سفارش ثبت شد. انتقال به ترب پی...');
+        cart = []; saveCart(); updateCartBar();
+        setTimeout(function() { window.location.href = 'https://torobpay.com/pay/00287566'; }, 1500);
+    });
 }
 
 function payWithCard() {
@@ -555,19 +549,17 @@ function copyCardNumber() {
 
 function confirmCardPayment() {
     var orderText = buildOrderText('کارت به کارت');
-    sendOrderToTelegram(orderText)
-        .then(function() {
-            showToast('سفارش ثبت شد ✓ پس از بررسی رسید، ارسال انجام می‌شود');
-            cart = []; saveCart(); updateCartBar();
-            closeModal('cardModal');
-            closePage('checkoutPage');
-        })
-        .catch(function() {
-            showToast('سفارش ثبت شد ✓ پس از بررسی رسید، ارسال انجام می‌شود');
-            cart = []; saveCart(); updateCartBar();
-            closeModal('cardModal');
-            closePage('checkoutPage');
-        });
+    sendOrderToTelegram(orderText).then(function() {
+        showToast('سفارش ثبت شد ✓ پس از بررسی رسید، ارسال انجام می‌شود');
+        cart = []; saveCart(); updateCartBar();
+        closeModal('cardModal');
+        closePage('checkoutPage');
+    }).catch(function() {
+        showToast('سفارش ثبت شد ✓ پس از بررسی رسید، ارسال انجام می‌شود');
+        cart = []; saveCart(); updateCartBar();
+        closeModal('cardModal');
+        closePage('checkoutPage');
+    });
 }
 
 function payWithZarinpal() { showToast('درگاه زرین‌پال در حال راه‌اندازی است...'); }
