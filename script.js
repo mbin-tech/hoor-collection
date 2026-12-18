@@ -586,20 +586,51 @@ function confirmCardPayment() {
         return;
     }
 
+    var btn = document.querySelector('#cardPage .pay-btn[onclick="confirmCardPayment()"]');
+    if (btn) {
+        btn.disabled = true;
+        btn.style.opacity = '0.6';
+        btn.innerHTML = '<span>⏳</span> در حال ثبت سفارش...';
+    }
+
+    showToast('لطفاً صبر کنید...');
+
     var orderText = buildOrderText('کارت به کارت');
-    sendOrderToTelegram(orderText).then(function() {
-        return sendPhotoToTelegram(uploadedReceiptFile);
-    }).then(function() {
-        showToast('سفارش ثبت شد ✓ پس از بررسی رسید، ارسال انجام می‌شود');
-        cart = []; saveCart(); updateCartBar();
-        closePage('cardPage');
-        closePage('checkoutPage');
-    }).catch(function() {
-        showToast('سفارش ثبت شد ✓ پس از بررسی رسید، ارسال انجام می‌شود');
-        cart = []; saveCart(); updateCartBar();
-        closePage('cardPage');
-        closePage('checkoutPage');
-    });
+
+    sendOrderToTelegram(orderText)
+        .then(function() {
+            return sendPhotoToTelegram(uploadedReceiptFile);
+        })
+        .then(function() {
+            setTimeout(function() {
+                showToast('سفارش ثبت شد ✓ پس از بررسی رسید، ارسال انجام می‌شود');
+                cart = [];
+                saveCart();
+                updateCartBar();
+                closePage('cardPage');
+                closePage('checkoutPage');
+                if (btn) {
+                    btn.disabled = false;
+                    btn.style.opacity = '1';
+                    btn.innerHTML = '<span>✅</span> تایید و ثبت سفارش';
+                }
+            }, 5000); // ۵ ثانیه
+        })
+        .catch(function() {
+            setTimeout(function() {
+                showToast('سفارش ثبت شد ✓ پس از بررسی رسید، ارسال انجام می‌شود');
+                cart = [];
+                saveCart();
+                updateCartBar();
+                closePage('cardPage');
+                closePage('checkoutPage');
+                if (btn) {
+                    btn.disabled = false;
+                    btn.style.opacity = '1';
+                    btn.innerHTML = '<span>✅</span> تایید و ثبت سفارش';
+                }
+            }, 5000); // ۵ ثانیه
+        });
 }
 
 function payWithZarinpal() { showToast('درگاه زرین‌پال در حال راه‌اندازی است...'); }
