@@ -473,25 +473,132 @@ function checkout() {
     openPage('checkoutPage');
 }
 
-// ===== PAYMENT =====
-function payWithTorobPay() {
-    var address = document.getElementById('checkoutAddress').value.trim();
+// ===== TELEGRAM CONFIG =====
+// توکن ربات تلگرام (از BotFather)
+var TELEGRAM_BOT_TOKEN = '9268175476:AAHRxwEdj_hhWqe8o80bb5grSbYa5dH4HeU';
+// ⚠️ Chat ID خود را اینجا بگذارید (عدد)
+var TELEGRAM_CHAT_ID = 'CHAT_ID_خود_را_اینجا_بگذارید';
+
+// ===== SEND TO TELEGRAM =====
+function sendOrderToTelegram(orderText) {
+    if (!TELEGRAM_CHAT_ID || TELEGRAM_CHAT_ID === 'CHAT_ID_خود_را_اینجا_بگذارید') {
+        console.log('Chat ID not set');
+        return Promise.reject('Chat ID not set');
+    }
+    var url = 'https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/sendMessage';
+    return fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            chat_id: TELEGRAM_CHAT_ID,
+            text: orderText,
+            parse_mode: 'HTML'
+        })
+    });
+}
+
+// ===== BUILD ORDER TEXT =====
+function buildOrderText(paymentMethod) {
+    var name = document.getElementById('checkoutName').value.trim();
+    var phone = document.getElementById('checkoutPhone').value.trim();
     var province = document.getElementById('checkoutProvince').value.trim();
     var city = document.getElementById('checkoutCity').value.trim();
+    var address = document.getElementById('checkoutAddress').value.trim();
+    var postal = document.getElementById('checkoutPostalCode').value.trim();
+
+    var text = '🛍️ <b>سفارش جدید از حور کالکشن</b>\n\n';
+    text += '👤 نام: ' + name + '\n';
+    text += '📞 تلفن: ' + phone + '\n';
+    text += '📍 استان: ' + province + '\n';
+    text += '🏙️ شهر: ' + city + '\n';
+    text += '📮 کد پستی: ' + postal + '\n';
+    text += '🏠 آدرس: ' + address + '\n\n';
+    text += '🛒 <b>محصولات:</b>\n';
+    cart.forEach(function(item) {
+        text += '• ' + item.name + ' (' + item.qty + ' عدد) - ' + (item.price * item.qty).toLocaleString() + ' تومان\n';
+    });
+    var total = cart.reduce(function(sum, i) { return sum + (Number(i.price) * Number(i.qty)); }, 0);
+    text += '\n💰 <b>مبلغ کل:</b> ' + total.toLocaleString() + ' تومان\n';
+    text += '💳 <b>روش پرداخت:</b> ' + paymentMethod;
+    return text;
+}
+
+// ===== PAY WITH TOROB =====
+function payWithTorobPay() {
+    var province = document.getElementById('checkoutProvince').value.trim();
+    var city = document.getElementById('checkoutCity').value.trim();
+    var address = document.getElementById('checkoutAddress').value.trim();
     var postal = document.getElementById('checkoutPostalCode').value.trim();
 
     if (!province || !city || !address || !postal) { 
         showToast('لطفاً استان، شهر، آدرس کامل و کد پستی را پر کنید'); 
         return; 
     }
-    
-    showToast('سفارش ثبت شد. انتقال به ترب پی...');
-    cart = []; saveCart(); updateCartBar();
-    
-    setTimeout(function() {
-        window.location.href = 'https://torobpay.com/pay/00287566';
-    }, 1500);
+
+    var orderText = buildOrderText('ترب پی (پرداخت اقساطی)');
+    sendOrderToTelegram(orderText)
+        .then(function() {
+            showToast('سفارش ثبت شد. انتقال به ترب پی...');
+            cart = []; saveCart(); updateCartBar();
+            setTimeout(function() {
+                window.location.href = 'https://torobpay.com/pay/00287566';
+            }, 1500);
+        })
+        .catch(function() {
+            showToast('سفارش ثبت شد. انتقال به ترب پی...');
+            cart = []; saveCart(); updateCartBar();
+            setTimeout(function() {
+                window.location.href = 'https://torobpay.com/pay/00287566';
+            }, 1500);
+        });
 }
+
+// ===== PAY WITH CARD =====
+function payWithCard() {
+    var province = document.getElementById('checkoutProvince').value.trim();
+    var city = document.getElementById('checkoutCity').value.trim();
+    var address = document.getElementById('checkoutAddress').value.trim();
+    var postal = document.getElementById('checkoutPostalCode').value.trim();
+
+    if (!province || !city || !address || !postal) { 
+        showToast('لطفاً استان، شهر، آدرس کامل و کد پستی را پر کنید'); 
+        return; 
+    }
+
+    var total = cart.reduce(function(sum, i) { return sum + (Number(i.price) * Number(i.qty)); }, 0);
+    document.getElementById('cardAmount').textContent = total.toLocaleString() + ' تومان';
+    openModal('cardModal');
+}
+
+// ===== COPY CARD NUMBER =====
+function copyCardNumber() {
+    var cardNumber = '6062561005215929';
+    navigator.clipboard.writeText(cardNumber).then(function() {
+        showToast('شماره کارت کپی شد ✓');
+    }).catch(function() {
+        showToast('خطا در کپی. لطفاً دستی کپی کنید');
+    });
+}
+
+// ===== CONFIRM CARD PAYMENT =====
+function confirmCardPayment() {
+    var orderText = buildOrderText('کارت به کارت');
+    sendOrderToTelegram(orderText)
+        .then(function() {
+            showToast('سفارش ثبت شد ✓ پس از بررسی رسید، ارسال انجام می‌شود');
+            cart = []; saveCart(); updateCartBar();
+            closeModal('cardModal');
+            closePage('checkoutPage');
+        })
+        .catch(function() {
+            showToast('سفارش ثبت شد ✓ پس از بررسی رسید، ارسال انجام می‌شود');
+            cart = []; saveCart(); updateCartBar();
+            closeModal('cardModal');
+            closePage('checkoutPage');
+        });
+}
+
+// ===== PAY WITH ZARINPAL =====
 function payWithZarinpal() { showToast('درگاه زرین‌پال در حال راه‌اندازی است...'); }
 
 // ===== INIT =====
