@@ -253,31 +253,45 @@
     </div>
 </div>
 
+<!-- صفحه جدید کارت به کارت با قابلیت آپلود عکس -->
 <div id="cardPage" class="sub-page">
     <header class="sub-page-header">
         <button class="back-btn" onclick="closePage('cardPage')">→</button>
         <h2>پرداخت کارت به کارت</h2><div style="width:40px;"></div>
     </header>
     <div class="sub-page-body" style="text-align: center; padding-top: 20px;">
-        <div class="page-icon-circle" style="margin: 0 auto 15px;">💳</div>
-        <h3 class="page-title" style="margin-bottom: 25px;">اطلاعات واریز</h3>
+        <h3 class="page-title" style="margin-bottom: 15px;">واریز مبلغ سفارش</h3>
+        <p class="page-sub" style="margin-bottom: 25px;">مبلغ سفارش را به کارت زیر واریز و تصویر رسید را بارگذاری کنید.</p>
         
+        <!-- باکس شماره کارت -->
         <div style="background: #FBEDF2; border-radius: 16px; padding: 20px; margin-bottom: 15px; border: 1px solid #F5D5E0;">
-            <div style="font-size: 12px; color: #A09098; margin-bottom: 8px;">شماره کارت</div>
-            <div id="cardNumberDisplay" style="font-size: 22px; font-weight: 800; color: #3D2C38; letter-spacing: 2px; direction: ltr; user-select: all;">6062 5610 0521 5929</div>
-            <div style="font-size: 13px; color: #96506A; font-weight: 700; margin-top: 10px;">به نام: سحر موافقی</div>
+            <div style="font-size: 13px; color: #A09098; margin-bottom: 8px;">شماره کارت مقصد</div>
+            <div id="cardNumberDisplay" style="font-size: 22px; font-weight: 800; color: #3D2C38; letter-spacing: 2px; direction: ltr; user-select: all; margin-bottom: 10px;">6062 5610 0521 5929</div>
+            <div style="font-size: 14px; color: #3D2C38; font-weight: 700;">به نام: سحر موافقی</div>
+            <button type="button" class="pay-btn" onclick="copyCardNumber()" style="margin-top: 15px; padding: 10px; background: #FBEDF2; border-color: #D48CA0;">
+                <span>📋</span> کپی شماره کارت
+            </button>
         </div>
-        
-        <div style="background: #FBF3D4; border: 1px solid #F0D68C; border-radius: 12px; padding: 14px; font-size: 13px; line-height: 2; margin-bottom: 20px;">
-            <div>💰 مبلغ قابل پرداخت: <strong id="cardAmount" style="color: #B56B82;"></strong></div>
-            <div style="font-size: 11px; color: #6B5762; margin-top: 8px;">پس از واریز مبلغ، لطفاً تصویر رسید پرداخت را به واتساپ یا تلگرام ارسال کنید.</div>
+
+        <!-- باکس آپلود رسید -->
+        <div style="border: 2px dashed #D48CA0; border-radius: 16px; padding: 25px 20px; margin-bottom: 15px; background: #fff;">
+            <div style="font-size: 40px; margin-bottom: 10px;">📷</div>
+            <div style="font-size: 15px; font-weight: 700; color: #3D2C38; margin-bottom: 8px;">بارگذاری تصویر رسید</div>
+            <div style="font-size: 12px; color: #A09098; margin-bottom: 15px;">حداکثر حجم عکس ۵ مگابایت</div>
+            <input type="file" id="receiptFile" accept="image/*" onchange="handleReceiptUpload(this)" style="width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #F5D5E0; background: #FEFAFB; font-family: inherit; font-size: 13px; text-align: right;">
+            <div id="receiptPreview" style="margin-top: 15px; display: none;">
+                <img id="receiptImage" src="" style="max-width: 100%; max-height: 200px; border-radius: 10px; margin: 0 auto;">
+            </div>
         </div>
-        
-        <div style="display: flex; flex-direction: column; gap: 10px;">
-            <button type="button" class="pay-btn" onclick="copyCardNumber()" style="margin-top: 0; padding: 12px;"><span>📋</span> کپی شماره کارت</button>
-            <a href="https://wa.me/989155838707" target="_blank" class="pay-btn" style="text-decoration: none; margin-top: 0; padding: 12px;"><span>💬</span> ارسال رسید به واتساپ</a>
-            <button type="button" class="pay-btn" onclick="confirmCardPayment()" style="background: linear-gradient(135deg, #B56B82, #D48CA0); color: #fff; border: none; margin-top: 0; padding: 14px;"><span>✅</span> تایید و ثبت سفارش</button>
+
+        <!-- اطلاع‌رسانی -->
+        <div style="background: #FBF3D4; border: 1px solid #F0D68C; border-radius: 12px; padding: 14px; font-size: 12px; line-height: 2; margin-bottom: 15px; color: #6B5762; text-align: right;">
+            <div>⚠️ پس از واریز، تصویر رسید پرداخت را بارگذاری کنید. سفارش شما پس از بررسی و تأیید پرداخت نهایی می‌شود.</div>
         </div>
+
+        <button type="button" class="pay-btn" onclick="confirmCardPayment()" style="background: linear-gradient(135deg, #B56B82, #D48CA0); color: #fff; border: none; padding: 14px;">
+            <span>✅</span> تایید و ثبت سفارش
+        </button>
     </div>
 </div>
 
@@ -330,4 +344,4 @@
 
 <script src="script.js"></script>
 </body>
-            </html>
+</html>
