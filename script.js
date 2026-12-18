@@ -581,6 +581,7 @@ function copyCardNumber() {
 }
 
 function confirmCardPayment() {
+function confirmCardPayment() {
     if (!uploadedReceiptFile) {
         showToast('لطفاً ابتدا تصویر رسید پرداخت را بارگذاری کنید');
         return;
@@ -597,14 +598,7 @@ function confirmCardPayment() {
 
     var orderText = buildOrderText('کارت به کارت');
 
-    // ۱. ارسال پیام متنی (تست شده و مطمئن)
     sendOrderToTelegram(orderText).then(function() {
-        // ۲. تلاش برای ارسال عکس (اگر خطا داد، ادامه بده)
-        try {
-            sendPhotoToTelegram(uploadedReceiptFile).catch(function() {});
-        } catch (e) {}
-
-        // ۳. بعد از ۵ ثانیه پیام تایید و بستن صفحات
         setTimeout(function() {
             showToast('سفارش ثبت شد ✓ پس از بررسی رسید، ارسال انجام می‌شود');
             cart = [];
@@ -619,7 +613,6 @@ function confirmCardPayment() {
             }
         }, 5000);
     }).catch(function() {
-        // حتی اگر ارسال متنی خطا داد، پیام نمایش داده شود
         setTimeout(function() {
             showToast('سفارش ثبت شد ✓ پس از بررسی رسید، ارسال انجام می‌شود');
             cart = [];
