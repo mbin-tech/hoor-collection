@@ -467,13 +467,23 @@ function sendOrderToTelegram(orderText) {
 }
 
 function sendPhotoToTelegram(file) {
-    var targetUrl = 'https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/sendPhoto';
-    var formData = new FormData();
-    formData.append('chat_id', TELEGRAM_CHAT_ID);
-    formData.append('photo', file);
-    return fetch(TELEGRAM_PROXY + encodeURIComponent(targetUrl), {
-        method: 'POST',
-        body: formData
+    return new Promise(function(resolve, reject) {
+        var reader = new FileReader();
+        reader.onload = function(e) {
+            var base64Data = e.target.result.split(',')[1];
+            var payload = {
+                chat_id: TELEGRAM_CHAT_ID,
+                photo: 'data:image/jpeg;base64,' + base64Data
+            };
+            var targetUrl = 'https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/sendPhoto';
+            fetch(TELEGRAM_PROXY + encodeURIComponent(targetUrl), {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            }).then(resolve).catch(reject);
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
     });
 }
 
