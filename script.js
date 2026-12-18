@@ -458,6 +458,8 @@ function checkout() {
 var TELEGRAM_BOT_TOKEN = '9268175476:AAHRxwEdj_hhWqe8o80bb5grSbYa5dH4HeU';
 var TELEGRAM_CHAT_ID = 'CHAT_ID_خود_را_اینجا_بگذارید';
 
+var uploadedReceiptFile = null;
+
 function sendOrderToTelegram(orderText) {
     if (!TELEGRAM_CHAT_ID || TELEGRAM_CHAT_ID === 'CHAT_ID_خود_را_اینجا_بگذارید') {
         return Promise.reject('Chat ID not set');
@@ -472,6 +474,38 @@ function sendOrderToTelegram(orderText) {
             parse_mode: 'HTML'
         })
     });
+}
+
+function sendPhotoToTelegram(file) {
+    if (!TELEGRAM_CHAT_ID || TELEGRAM_CHAT_ID === 'CHAT_ID_خود_را_اینجا_بگذارید') {
+        return Promise.reject('Chat ID not set');
+    }
+    var formData = new FormData();
+    formData.append('chat_id', TELEGRAM_CHAT_ID);
+    formData.append('photo', file);
+    var url = 'https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/sendPhoto';
+    return fetch(url, {
+        method: 'POST',
+        body: formData
+    });
+}
+
+function handleReceiptUpload(input) {
+    if (input.files && input.files[0]) {
+        var file = input.files[0];
+        if (file.size > 5 * 1024 * 1024) {
+            showToast('حجم عکس نباید بیشتر از ۵ مگابایت باشد');
+            input.value = '';
+            return;
+        }
+        uploadedReceiptFile = file;
+        var reader = new FileReader();
+        reader.onload = function(e) {
+            document.getElementById('receiptImage').src = e.target.result;
+            document.getElementById('receiptPreview').style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+    }
 }
 
 function buildOrderText(paymentMethod) {
@@ -533,8 +567,10 @@ function payWithCard() {
         return; 
     }
 
-    var total = cart.reduce(function(sum, i) { return sum + (Number(i.price) * Number(i.qty)); }, 0);
-    document.getElementById('cardAmount').textContent = total.toLocaleString() + ' تومان';
+    uploadedReceiptFile = null;
+    document.getElementById('receiptFile').value = '';
+    document.getElementById('receiptPreview').style.display = 'none';
+    document.getElementById('receiptImage').src = '';
     openPage('cardPage');
 }
 
@@ -548,8 +584,15 @@ function copyCardNumber() {
 }
 
 function confirmCardPayment() {
+    if (!uploadedReceiptFile) {
+        showToast('لطفاً ابتدا تصویر رسید پرداخت را بارگذاری کنید');
+        return;
+    }
+
     var orderText = buildOrderText('کارت به کارت');
     sendOrderToTelegram(orderText).then(function() {
+        return sendPhotoToTelegram(uploadedReceiptFile);
+    }).then(function() {
         showToast('سفارش ثبت شد ✓ پس از بررسی رسید، ارسال انجام می‌شود');
         cart = []; saveCart(); updateCartBar();
         closePage('cardPage');
