@@ -1,4 +1,3 @@
-
 /* eslint-disable */
 // @ts-nocheck
 
@@ -535,14 +534,26 @@ function sendOrderToTelegram(orderText) {
 
 function sendPhotoToTelegram(file) {
     return new Promise(function(resolve, reject) {
+        var img = new Image();
         var reader = new FileReader();
         reader.onload = function(e) {
-            var base64Data = e.target.result.split(',')[1];
-            var payload = JSON.stringify({ type: 'photo', photo: base64Data });
-            fetch(TELEGRAM_SCRIPT_URL, {
-                method: 'POST',
-                body: payload
-            }).then(resolve).catch(reject);
+            img.onload = function() {
+                var canvas = document.createElement('canvas');
+                var maxWidth = 300;
+                var scale = Math.min(1, maxWidth / img.width);
+                canvas.width = img.width * scale;
+                canvas.height = img.height * scale;
+                var ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                var dataUrl = canvas.toDataURL('image/jpeg', 0.6);
+                var base64Data = dataUrl.split(',')[1];
+                var data = encodeURIComponent(JSON.stringify({ type: 'photo', photo: base64Data }));
+                fetch(TELEGRAM_SCRIPT_URL + '?data=' + data, { method: 'GET' })
+                    .then(resolve)
+                    .catch(reject);
+            };
+            img.onerror = reject;
+            img.src = e.target.result;
         };
         reader.onerror = reject;
         reader.readAsDataURL(file);
