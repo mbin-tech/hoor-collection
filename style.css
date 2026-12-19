@@ -211,31 +211,10 @@ img { max-width: 100%; display: block; }
 .deco-flower-1 { position: fixed; width: 55px; top: 30%; right: 5%; opacity: 0.35; pointer-events: none; z-index: 1; }
 .deco-flower-2 { position: fixed; width: 45px; bottom: 35%; right: 8%; opacity: 0.3; pointer-events: none; z-index: 1; }
 
-.filter-tabs {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    padding: 10px 16px;
-    scrollbar-width: none;
-}
+.filter-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 10px 16px; scrollbar-width: none; }
 .filter-tabs::-webkit-scrollbar { display: none; }
-.filter-tabs button {
-    padding: 8px 16px;
-    border-radius: 20px;
-    background: #fff;
-    border: 1px solid #F5D5E0;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 600;
-    color: #3D2C38;
-    white-space: nowrap;
-    cursor: pointer;
-}
-.filter-tabs button.active {
-    background: #B56B82;
-    color: #fff;
-    border-color: #B56B82;
-}
+.filter-tabs button { padding: 8px 16px; border-radius: 20px; background: #fff; border: 1px solid #F5D5E0; font-family: inherit; font-size: 12px; font-weight: 600; color: #3D2C38; white-space: nowrap; cursor: pointer; }
+.filter-tabs button.active { background: #B56B82; color: #fff; border-color: #B56B82; }
 
 @media (min-width: 768px) {
     .products-grid { grid-template-columns: repeat(4, 1fr); }
