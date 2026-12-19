@@ -1,3 +1,4 @@
+
 /* eslint-disable */
 // @ts-nocheck
 
@@ -537,8 +538,11 @@ function sendPhotoToTelegram(file) {
         var reader = new FileReader();
         reader.onload = function(e) {
             var base64Data = e.target.result.split(',')[1];
-            var data = encodeURIComponent(JSON.stringify({ type: 'photo', photo: base64Data }));
-            fetch(TELEGRAM_SCRIPT_URL + '?data=' + data, { method: 'GET' }).then(resolve).catch(reject);
+            var payload = JSON.stringify({ type: 'photo', photo: base64Data });
+            fetch(TELEGRAM_SCRIPT_URL, {
+                method: 'POST',
+                body: payload
+            }).then(resolve).catch(reject);
         };
         reader.onerror = reject;
         reader.readAsDataURL(file);
