@@ -307,12 +307,15 @@ function addItemToCart(product, selectedImage) {
     if (existing) {
         existing.qty++;
     } else {
+        var colorIndex = selectedImage && product.images ? product.images.indexOf(selectedImage) : -1;
+        var colorLabel = colorIndex !== -1 ? 'رنگ ' + (colorIndex + 1) : '';
         cart.push({
             id: productId,
             name: product.name,
             price: product.price,
             qty: 1,
-            selectedImage: selectedImage || null
+            selectedImage: selectedImage || null,
+            selectedColorLabel: colorLabel
         });
     }
     showToast('به سبد اضافه شد ✓');
@@ -355,11 +358,12 @@ function renderCartItems() {
     var total = 0;
     cart.forEach(function(item) {
         total += item.price * item.qty;
+        var colorText = item.selectedColorLabel ? ' (' + item.selectedColorLabel + ')' : '';
         html += '<div class="cart-item">';
         if (item.selectedImage) {
             html += '<img src="' + item.selectedImage + '" style="width:40px; height:50px; object-fit:cover; border-radius:6px; margin-left:8px;">';
         }
-        html += '<div class="cart-item-info"><div class="cart-item-name">' + item.name + (item.selectedImage ? ' (رنگ انتخاب‌شده)' : '') + '</div><div class="cart-item-price">' + item.price.toLocaleString() + ' تومان</div></div><div class="cart-item-qty"><button onclick="changeQty(\'' + item.id + '\', -1)">−</button><span>' + item.qty + '</span><button onclick="changeQty(\'' + item.id + '\', 1)">+</button></div></div>';
+        html += '<div class="cart-item-info"><div class="cart-item-name">' + item.name + colorText + '</div><div class="cart-item-price">' + item.price.toLocaleString() + ' تومان</div></div><div class="cart-item-qty"><button onclick="changeQty(\'' + item.id + '\', -1)">−</button><span>' + item.qty + '</span><button onclick="changeQty(\'' + item.id + '\', 1)">+</button></div></div>';
     });
     container.innerHTML = html;
     document.getElementById('cartModalTotal').textContent = total.toLocaleString() + ' تومان';
@@ -591,7 +595,8 @@ function buildOrderText(paymentMethod) {
     }
     text += '\n🛒 <b>محصولات:</b>\n';
     cart.forEach(function(item) {
-        text += '• ' + item.name + (item.selectedImage ? ' (رنگ انتخاب‌شده)' : '') + ' (' + item.qty + ' عدد) - ' + (item.price * item.qty).toLocaleString() + ' تومان\n';
+        var colorPart = item.selectedColorLabel ? ' (' + item.selectedColorLabel + ')' : '';
+        text += '• ' + item.name + colorPart + ' (' + item.qty + ' عدد) - ' + (item.price * item.qty).toLocaleString() + ' تومان\n';
     });
     var total = cart.reduce(function(sum, i) { return sum + (Number(i.price) * Number(i.qty)); }, 0);
     text += '\n💰 <b>مبلغ کل:</b> ' + total.toLocaleString() + ' تومان\n';
