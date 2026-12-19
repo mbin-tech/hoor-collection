@@ -667,8 +667,10 @@ function confirmCardPayment() {
     var orderText = buildOrderText('کارت به کارت');
 
     sendOrderToTelegram(orderText).then(function() {
-        return sendPhotoToTelegram(uploadedReceiptFile);
-    }).then(function() {
+        try {
+            sendPhotoToTelegram(uploadedReceiptFile).catch(function() {});
+        } catch (e) {}
+
         setTimeout(function() {
             showToast('سفارش ثبت شد ✓ پس از بررسی رسید، ارسال انجام می‌شود');
             cart = [];
