@@ -523,15 +523,16 @@ function checkout() {
     openPage('checkoutPage');
 }
 
-var TELEGRAM_BOT_TOKEN = '9268175476:AAHRxwEdj_hhWqe8o80bb5grSbYa5dH4HeU';
-var TELEGRAM_CHAT_ID = '-1005762820481';
-var TELEGRAM_PROXY = 'https://hoor-proxy.mobinabaezzat.workers.dev/?url=';
+var TELEGRAM_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz_-dRM3huAnR0DpewrjTRB6zuP5qda9_TuS96pzcZAgmyrjlXPqm_2QoE70AjHoiFy/exec';
 
 var uploadedReceiptFile = null;
 
 function sendOrderToTelegram(orderText) {
-    var targetUrl = 'https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/sendMessage?chat_id=' + TELEGRAM_CHAT_ID + '&parse_mode=HTML&text=' + encodeURIComponent(orderText);
-    return fetch(TELEGRAM_PROXY + encodeURIComponent(targetUrl));
+    var payload = JSON.stringify({ type: 'text', text: orderText });
+    return fetch(TELEGRAM_SCRIPT_URL, {
+        method: 'POST',
+        body: payload
+    });
 }
 
 function sendPhotoToTelegram(file) {
@@ -539,15 +540,10 @@ function sendPhotoToTelegram(file) {
         var reader = new FileReader();
         reader.onload = function(e) {
             var base64Data = e.target.result.split(',')[1];
-            var payload = {
-                chat_id: TELEGRAM_CHAT_ID,
-                photo: 'data:image/jpeg;base64,' + base64Data
-            };
-            var targetUrl = 'https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/sendPhoto';
-            fetch(TELEGRAM_PROXY + encodeURIComponent(targetUrl), {
+            var payload = JSON.stringify({ type: 'photo', photo: base64Data });
+            fetch(TELEGRAM_SCRIPT_URL, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
+                body: payload
             }).then(resolve).catch(reject);
         };
         reader.onerror = reject;
