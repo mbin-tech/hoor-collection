@@ -246,6 +246,12 @@
         <div class="form-group"><label>آدرس کامل پستی</label><textarea id="checkoutAddress" rows="3" placeholder="خیابان، کوچه، پلاک، واحد و سایر جزئیات"></textarea></div>
         <div class="form-group"><label>کد پستی ۱۰ رقمی</label><input type="text" id="checkoutPostalCode" placeholder="کد پستی"></div>
 
+        <!-- فیلد جدید: توضیحات -->
+        <div class="form-group">
+            <label>توضیحات (رنگ، سایز و...)</label>
+            <textarea id="checkoutNote" rows="2" placeholder="مثلاً: رنگ مشکی، سایز ۳۸"></textarea>
+        </div>
+
         <h3 class="page-title" style="font-size: 15px; margin-top: 25px; margin-bottom: 15px; border-top: 1px dashed #D48CA0; padding-top: 20px;">روش پرداخت</h3>
         <button type="button" class="pay-btn" onclick="payWithTorobPay()"><span>💰</span> پرداخت با ترب پی</button>
         <button type="button" class="pay-btn pay-btn-alt" onclick="payWithZarinpal()"><span>💳</span> پرداخت آنلاین (به زودی)</button>
@@ -253,7 +259,6 @@
     </div>
 </div>
 
-<!-- صفحه پرداخت کارت به کارت با باکس آپلود عکس -->
 <div id="cardPage" class="sub-page">
     <header class="sub-page-header">
         <button class="back-btn" onclick="closePage('cardPage')">→</button>
@@ -336,6 +341,18 @@
             </div>
         </div>
         <p class="rules-note">ثبت سفارش به منزله پذیرش قوانین فروشگاه است.</p>
+    </div>
+</div>
+
+<!-- مودال انتخاب رنگ -->
+<div id="colorModal" class="modal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal('colorModal')">✕</button>
+        <h2>انتخاب رنگ / مدل</h2>
+        <div id="colorOptions" style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 15px;"></div>
+        <button type="button" class="pay-btn" onclick="confirmColorSelection()" style="margin-top: 0;">
+            <span>✅</span> افزودن به سبد خرید
+        </button>
     </div>
 </div>
 
