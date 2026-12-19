@@ -523,16 +523,13 @@ function checkout() {
     openPage('checkoutPage');
 }
 
-var TELEGRAM_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz_-dRM3huAnR0DpewrjTRB6zuP5qda9_TuS96pzcZAgmyrjlXPqm_2QoE70AjHoiFy/exec';
+var TELEGRAM_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw3-fhHSXiNtHWx6qCc3OjmyGRIZq9KizPTMb_-n-SUC6ny952fAV5EgMc7yivWGAhM/exec';
 
 var uploadedReceiptFile = null;
 
 function sendOrderToTelegram(orderText) {
-    var payload = JSON.stringify({ type: 'text', text: orderText });
-    return fetch(TELEGRAM_SCRIPT_URL, {
-        method: 'POST',
-        body: payload
-    });
+    var data = encodeURIComponent(JSON.stringify({ type: 'text', text: orderText }));
+    return fetch(TELEGRAM_SCRIPT_URL + '?data=' + data, { method: 'GET' });
 }
 
 function sendPhotoToTelegram(file) {
@@ -540,11 +537,8 @@ function sendPhotoToTelegram(file) {
         var reader = new FileReader();
         reader.onload = function(e) {
             var base64Data = e.target.result.split(',')[1];
-            var payload = JSON.stringify({ type: 'photo', photo: base64Data });
-            fetch(TELEGRAM_SCRIPT_URL, {
-                method: 'POST',
-                body: payload
-            }).then(resolve).catch(reject);
+            var data = encodeURIComponent(JSON.stringify({ type: 'photo', photo: base64Data }));
+            fetch(TELEGRAM_SCRIPT_URL + '?data=' + data, { method: 'GET' }).then(resolve).catch(reject);
         };
         reader.onerror = reject;
         reader.readAsDataURL(file);
