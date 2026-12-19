@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -244,7 +245,10 @@
         <div class="form-group"><label>استان</label><input type="text" id="checkoutProvince" placeholder="مثلا: خراسان رضوی"></div>
         <div class="form-group"><label>شهر</label><input type="text" id="checkoutCity" placeholder="مثلا: درگز"></div>
         <div class="form-group"><label>آدرس کامل پستی</label><textarea id="checkoutAddress" rows="3" placeholder="خیابان، کوچه، پلاک، واحد و سایر جزئیات"></textarea></div>
-        <div class="form-group"><label>کد پستی ۱۰ رقمی</label><input type="text" id="checkoutPostalCode" placeholder="کد پستی"></div>
+        <div class="form-group">
+            <label>کد پستی ۱۰ رقمی <span style="font-size:10px; color:#A09098; font-weight:400;">(اختیاری)</span></label>
+            <input type="text" id="checkoutPostalCode" placeholder="کد پستی (اختیاری)">
+        </div>
         <div class="form-group">
             <label>توضیحات (رنگ، سایز و...)</label>
             <textarea id="checkoutNote" rows="2" placeholder="مثلاً: رنگ مشکی، سایز ۳۸"></textarea>
@@ -302,7 +306,6 @@
     </header>
     <div id="productPageBody"></div>
 
-    <!-- مودال انتخاب رنگ داخل صفحه محصول -->
     <div id="colorModal" class="modal">
         <div class="modal-box">
             <button class="modal-close" onclick="closeModal('colorModal')">✕</button>
