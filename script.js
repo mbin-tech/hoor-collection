@@ -524,7 +524,7 @@ function checkout() {
     openPage('checkoutPage');
 }
 
-var TELEGRAM_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzVt1XxVv0pOun_b5ozn_kOu9Np210TrTEd9MmnMbaf5Hchr2iys4rVTox2UetD3zvr/exec';
+var TELEGRAM_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxc_YL-L6YWQbpWOGdCFh3BAWDuZC7o2mMKaeg5GJGlrLmJBP4C-BidEx_2k5zrc6S9/exec';
 
 var uploadedReceiptFile = null;
 
