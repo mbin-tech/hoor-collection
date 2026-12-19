@@ -126,7 +126,7 @@ var tempCategories = [
 var tempProducts = [
     { id: "1", name: 'کت آهویی', category: 'هودی و کت', price: 4980000, old_price: null, img: 'kat-ahooi-1.jpg', images: ['kat-ahooi-1.jpg'], stock: 3, description: 'فری سایز تا ۴۴' },
     { id: "2", name: 'کت کابوی', category: 'هودی و کت', price: 5100000, old_price: null, img: 'kat-cowboy-1.jpg', images: ['kat-cowboy-1.jpg'], stock: 3, description: 'قد ۶۰ - فری سایز تا ۴۴' },
-    { id: "3", name: 'بافت', category: 'بلوز', price: 3980000, old_price: null, img: 'bafte-1.jpg', images: ['bafte-1.jpg', 'bafte-2.jpg', 'bafte-3.jpg', 'bafte-4.jpg', 'bafte-5.jpg'], stock: 1, description: 'قد ۵۶ - فری سایز ۳۴ تا ۴۴' },
+    { id: "3", name: 'بافت', category: 'بلوز', price: 3980000, old_price: null, img: 'bafte-1.jpg', images: ['bafte-1.jpg', 'bafte-2.jpg', 'bafte-3.jpg', 'bafte-4.jpg', 'bafte-5.jpg'], stock: 1, description: 'قد ۵۶ - فری سایز 34 تا ۴۴' },
     { id: "4", name: 'دورس', category: 'دورس', price: 3980000, old_price: null, img: 'doores-1.jpg', images: ['doores-1.jpg','doores-2.jpg', 'doores-3.jpg', 'doores-4.jpg', 'doores-5.jpg'], stock: 1, description: '' },
     { id: "5", name: 'تل پرادا', category: 'اکسسوری', price: 480000, old_price: null, img: 'telle-parada-1.jpg', images: ['telle-parada-1.jpg'], stock: 11, description: 'تزئین مو' }
 ];
@@ -250,11 +250,71 @@ function addToCart(productId) {
     var product = tempProducts.find(function(p) { return String(p.id) === String(productId); });
     if (!product) return;
     if (product.stock <= 0) { showToast('این محصول اتمام موجودی است'); return; }
-    var existing = cart.find(function(item) { return String(item.id) === String(productId); });
+
+    if (product.images && product.images.length > 1) {
+        openColorModal(product);
+        return;
+    }
+
+    addItemToCart(product, null);
+}
+
+function openColorModal(product) {
+    var optionsDiv = document.getElementById('colorOptions');
+    var html = '';
+    product.images.forEach(function(src, i) {
+        html += '<div style="text-align:center; cursor:pointer; border:2px solid #F5D5E0; border-radius:12px; padding:5px;" onclick="selectColorOption(' + i + ')" id="colorOpt' + i + '">';
+        html += '<img src="' + src + '" style="width:70px; height:90px; object-fit:cover; border-radius:8px;">';
+        html += '<div style="font-size:11px; margin-top:4px; color:#6B5762;">رنگ ' + (i + 1) + '</div>';
+        html += '</div>';
+    });
+    optionsDiv.innerHTML = html;
+    window._currentColorProduct = product;
+    window._selectedColorIndex = null;
+    openModal('colorModal');
+}
+
+function selectColorOption(index) {
+    window._selectedColorIndex = index;
+    document.querySelectorAll('#colorOptions > div').forEach(function(el, i) {
+        el.style.borderColor = (i === index) ? '#B56B82' : '#F5D5E0';
+        el.style.borderWidth = (i === index) ? '3px' : '2px';
+    });
+}
+
+function confirmColorSelection() {
+    if (window._selectedColorIndex === null) {
+        showToast('لطفاً یک رنگ انتخاب کنید');
+        return;
+    }
+    var product = window._currentColorProduct;
+    if (!product) return;
+    var selectedImage = product.images[window._selectedColorIndex];
+    addItemToCart(product, selectedImage);
+    closeModal('colorModal');
+    window._currentColorProduct = null;
+    window._selectedColorIndex = null;
+}
+
+function addItemToCart(product, selectedImage) {
+    var productId = String(product.id);
+    var existing = cart.find(function(item) {
+        return String(item.id) === productId && (!selectedImage || item.selectedImage === selectedImage);
+    });
     var alreadyInCart = existing ? existing.qty : 0;
     if (alreadyInCart >= product.stock) { showToast('بیشتر از موجودی نمی‌توانید سفارش دهید'); return; }
-    if (existing) { existing.qty++; }
-    else { cart.push({ id: productId, name: product.name, price: product.price, qty: 1 }); }
+
+    if (existing) {
+        existing.qty++;
+    } else {
+        cart.push({
+            id: productId,
+            name: product.name,
+            price: product.price,
+            qty: 1,
+            selectedImage: selectedImage || null
+        });
+    }
     showToast('به سبد اضافه شد ✓');
     saveCart(); updateCartBar();
 }
@@ -295,7 +355,11 @@ function renderCartItems() {
     var total = 0;
     cart.forEach(function(item) {
         total += item.price * item.qty;
-        html += '<div class="cart-item"><div class="cart-item-info"><div class="cart-item-name">' + item.name + '</div><div class="cart-item-price">' + item.price.toLocaleString() + ' تومان</div></div><div class="cart-item-qty"><button onclick="changeQty(\'' + item.id + '\', -1)">−</button><span>' + item.qty + '</span><button onclick="changeQty(\'' + item.id + '\', 1)">+</button></div></div>';
+        html += '<div class="cart-item">';
+        if (item.selectedImage) {
+            html += '<img src="' + item.selectedImage + '" style="width:40px; height:50px; object-fit:cover; border-radius:6px; margin-left:8px;">';
+        }
+        html += '<div class="cart-item-info"><div class="cart-item-name">' + item.name + (item.selectedImage ? ' (رنگ انتخاب‌شده)' : '') + '</div><div class="cart-item-price">' + item.price.toLocaleString() + ' تومان</div></div><div class="cart-item-qty"><button onclick="changeQty(\'' + item.id + '\', -1)">−</button><span>' + item.qty + '</span><button onclick="changeQty(\'' + item.id + '\', 1)">+</button></div></div>';
     });
     container.innerHTML = html;
     document.getElementById('cartModalTotal').textContent = total.toLocaleString() + ' تومان';
@@ -512,6 +576,8 @@ function buildOrderText(paymentMethod) {
     var city = document.getElementById('checkoutCity').value.trim();
     var address = document.getElementById('checkoutAddress').value.trim();
     var postal = document.getElementById('checkoutPostalCode').value.trim();
+    var noteEl = document.getElementById('checkoutNote');
+    var note = noteEl ? noteEl.value.trim() : '';
 
     var text = '🛍️ <b>سفارش جدید از حور کالکشن</b>\n\n';
     text += '👤 نام: ' + name + '\n';
@@ -519,10 +585,13 @@ function buildOrderText(paymentMethod) {
     text += '📍 استان: ' + province + '\n';
     text += '🏙️ شهر: ' + city + '\n';
     text += '📮 کد پستی: ' + postal + '\n';
-    text += '🏠 آدرس: ' + address + '\n\n';
-    text += '🛒 <b>محصولات:</b>\n';
+    text += '🏠 آدرس: ' + address + '\n';
+    if (note) {
+        text += '📝 توضیحات: ' + note + '\n';
+    }
+    text += '\n🛒 <b>محصولات:</b>\n';
     cart.forEach(function(item) {
-        text += '• ' + item.name + ' (' + item.qty + ' عدد) - ' + (item.price * item.qty).toLocaleString() + ' تومان\n';
+        text += '• ' + item.name + (item.selectedImage ? ' (رنگ انتخاب‌شده)' : '') + ' (' + item.qty + ' عدد) - ' + (item.price * item.qty).toLocaleString() + ' تومان\n';
     });
     var total = cart.reduce(function(sum, i) { return sum + (Number(i.price) * Number(i.qty)); }, 0);
     text += '\n💰 <b>مبلغ کل:</b> ' + total.toLocaleString() + ' تومان\n';
@@ -598,6 +667,8 @@ function confirmCardPayment() {
     var orderText = buildOrderText('کارت به کارت');
 
     sendOrderToTelegram(orderText).then(function() {
+        return sendPhotoToTelegram(uploadedReceiptFile);
+    }).then(function() {
         setTimeout(function() {
             showToast('سفارش ثبت شد ✓ پس از بررسی رسید، ارسال انجام می‌شود');
             cart = [];
