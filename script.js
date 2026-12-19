@@ -523,7 +523,7 @@ function checkout() {
     openPage('checkoutPage');
 }
 
-var TELEGRAM_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw3-fhHSXiNtHWx6qCc3OjmyGRIZq9KizPTMb_-n-SUC6ny952fAV5EgMc7yivWGAhM/exec';
+var TELEGRAM_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzVt1XxVv0pOun_b5ozn_kOu9Np210TrTEd9MmnMbaf5Hchr2iys4rVTox2UetD3zvr/exec';
 
 var uploadedReceiptFile = null;
 
@@ -578,7 +578,9 @@ function buildOrderText(paymentMethod) {
     text += '📞 تلفن: ' + phone + '\n';
     text += '📍 استان: ' + province + '\n';
     text += '🏙️ شهر: ' + city + '\n';
-    text += '📮 کد پستی: ' + postal + '\n';
+    if (postal) {
+        text += '📮 کد پستی: ' + postal + '\n';
+    }
     text += '🏠 آدرس: ' + address + '\n';
     if (note) {
         text += '📝 توضیحات: ' + note + '\n';
@@ -598,10 +600,9 @@ function payWithTorobPay() {
     var province = document.getElementById('checkoutProvince').value.trim();
     var city = document.getElementById('checkoutCity').value.trim();
     var address = document.getElementById('checkoutAddress').value.trim();
-    var postal = document.getElementById('checkoutPostalCode').value.trim();
 
-    if (!province || !city || !address || !postal) { 
-        showToast('لطفاً استان، شهر، آدرس کامل و کد پستی را پر کنید'); 
+    if (!province || !city || !address) { 
+        showToast('لطفاً استان، شهر و آدرس کامل را پر کنید'); 
         return; 
     }
 
@@ -621,10 +622,9 @@ function payWithCard() {
     var province = document.getElementById('checkoutProvince').value.trim();
     var city = document.getElementById('checkoutCity').value.trim();
     var address = document.getElementById('checkoutAddress').value.trim();
-    var postal = document.getElementById('checkoutPostalCode').value.trim();
 
-    if (!province || !city || !address || !postal) { 
-        showToast('لطفاً استان، شهر، آدرس کامل و کد پستی را پر کنید'); 
+    if (!province || !city || !address) { 
+        showToast('لطفاً استان، شهر و آدرس کامل را پر کنید'); 
         return; 
     }
 
