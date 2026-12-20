@@ -719,6 +719,26 @@ function initializeStore() {
     renderFeaturedProducts();
     updateCartBar();
     checkUserLogin();
+
+    // لود کردن تنظیمات از Supabase برای عکس‌های هدر و درباره ما
+    if (typeof window.db !== 'undefined') {
+        window.db.from('settings').select('*').eq('id', 1).single().then(function(res) {
+            if (res.data) {
+                if (res.data.header_image) {
+                    var headerLogo = document.querySelector('.header-logo-wrap img');
+                    if (headerLogo) headerLogo.src = res.data.header_image;
+                }
+                if (res.data.about_image) {
+                    var aboutImg = document.getElementById('aboutImage');
+                    if (aboutImg) aboutImg.src = res.data.about_image;
+                }
+                if (res.data.about_text) {
+                    var aboutText1 = document.getElementById('aboutText1');
+                    if (aboutText1) aboutText1.textContent = res.data.about_text;
+                }
+            }
+        });
+    }
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initializeStore);
