@@ -173,16 +173,18 @@
 
 <div class="toast" id="toastBox"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
 <script>
 var URL = 'https://qcxtxuesbvuhraokyzyu.supabase.co';
 var KEY = 'sb_publishable_yCHUbgjbnsMNlZWlimYJQg_LlzkSpyE';
 var client = null;
 var currentEditId = null;
 
-   if (window.Supabase) {
+if (window.supabase) {
+    client = window.supabase.createClient(URL, KEY);
+} else if (window.Supabase) {
     client = window.Supabase.createClient(URL, KEY);
-   }
+}
 
 function toast(msg) {
     var t = document.getElementById('toastBox');
