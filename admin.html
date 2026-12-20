@@ -166,8 +166,27 @@
                 <label>آیدی اینستاگرام</label>
                 <input type="text" id="sInstagram" placeholder="Hoor_collectioon">
             </div>
-            <button class="btn-save" onclick="saveSettings()">💾 ذخیره تنظیمات</button>
         </div>
+
+        <div class="box">
+            <h3>🖼️ عکس‌های سایت</h3>
+
+            <div class="field">
+                <label>عکس هدر (بالای صفحه اصلی)</label>
+                <input type="file" id="sHeaderImageFile" accept="image/*" onchange="showSitePreview(this, 'sHeaderPreview')">
+                <input type="hidden" id="sHeaderImageUrl">
+                <img id="sHeaderPreview" class="img-preview">
+            </div>
+
+            <div class="field">
+                <label>عکس درباره ما (صفحه داستان ما)</label>
+                <input type="file" id="sAboutImageFile" accept="image/*" onchange="showSitePreview(this, 'sAboutPreview')">
+                <input type="hidden" id="sAboutImageUrl">
+                <img id="sAboutPreview" class="img-preview">
+            </div>
+        </div>
+
+        <button class="btn-save" onclick="saveSettings()">💾 ذخیره تنظیمات</button>
     </div>
 </div>
 
@@ -230,6 +249,18 @@ function showPreview(input) {
         var reader = new FileReader();
         reader.onload = function(e) {
             var p = document.getElementById('preview');
+            p.src = e.target.result;
+            p.classList.add('show');
+        };
+        reader.readAsDataURL(input.files[0]);
+    }
+}
+
+function showSitePreview(input, previewId) {
+    if (input.files && input.files[0]) {
+        var reader = new FileReader();
+        reader.onload = function(e) {
+            var p = document.getElementById(previewId);
             p.src = e.target.result;
             p.classList.add('show');
         };
@@ -357,24 +388,64 @@ async function loadSettings() {
         document.getElementById('sPhone').value = result.data.phone || '';
         document.getElementById('sAddress').value = result.data.address || '';
         document.getElementById('sInstagram').value = result.data.instagram || '';
+        document.getElementById('sHeaderImageUrl').value = result.data.header_image || '';
+        document.getElementById('sAboutImageUrl').value = result.data.about_image || '';
+        if (result.data.header_image) {
+            var hp = document.getElementById('sHeaderPreview');
+            hp.src = result.data.header_image;
+            hp.classList.add('show');
+        }
+        if (result.data.about_image) {
+            var ap = document.getElementById('sAboutPreview');
+            ap.src = result.data.about_image;
+            ap.classList.add('show');
+        }
     }
 }
 
 async function saveSettings() {
     if (!db) { toast('دیتابیس متصل نیست'); return; }
+    var headerUrl = document.getElementById('sHeaderImageUrl').value;
+    var aboutUrl = document.getElementById('sAboutImageUrl').value;
+    var headerFile = document.getElementById('sHeaderImageFile');
+    var aboutFile = document.getElementById('sAboutImageFile');
+
+    if (headerFile.files && headerFile.files[0]) {
+        var file = headerFile.files[0];
+        var fname = 'header_' + Date.now() + '.' + file.name.split('.').pop();
+        var upload = await db.storage.from('products').upload(fname, file);
+        if (!upload.error) {
+            var publicUrl = db.storage.from('products').getPublicUrl(fname);
+            headerUrl = publicUrl.data.publicUrl;
+        }
+    }
+
+    if (aboutFile.files && aboutFile.files[0]) {
+        var file2 = aboutFile.files[0];
+        var fname2 = 'about_' + Date.now() + '.' + file2.name.split('.').pop();
+        var upload2 = await db.storage.from('products').upload(fname2, file2);
+        if (!upload2.error) {
+            var publicUrl2 = db.storage.from('products').getPublicUrl(fname2);
+            aboutUrl = publicUrl2.data.publicUrl;
+        }
+    }
+
     var data = {
         hero_text: document.getElementById('sHeroText').value,
         hero_subtitle: document.getElementById('sHeroSub').value,
         about_text: document.getElementById('sAbout').value,
         phone: document.getElementById('sPhone').value,
         address: document.getElementById('sAddress').value,
-        instagram: document.getElementById('sInstagram').value
+        instagram: document.getElementById('sInstagram').value,
+        header_image: headerUrl,
+        about_image: aboutUrl
     };
     var result = await db.from('settings').update(data).eq('id', 1);
     if (result.error) {
         await db.from('settings').insert([Object.assign({ id: 1 }, data)]);
     }
     toast('✅ تنظیمات ذخیره شد');
+    loadSettings();
 }
 
 window.addEventListener('load', async function() {
