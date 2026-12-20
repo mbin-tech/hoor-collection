@@ -180,9 +180,9 @@ var KEY = 'sb_publishable_yCHUbgjbnsMNlZWlimYJQg_LlzkSpyE';
 var client = null;
 var currentEditId = null;
 
-if (window.supabase) {
-    client = window.supabase.createClient(URL, KEY);
-}
+   if (window.Supabase) {
+    client = window.Supabase.createClient(URL, KEY);
+   }
 
 function toast(msg) {
     var t = document.getElementById('toastBox');
