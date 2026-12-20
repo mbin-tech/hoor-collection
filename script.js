@@ -719,20 +719,6 @@ function initializeStore() {
     renderFeaturedProducts();
     updateCartBar();
     checkUserLogin();
-
-    // لود کردن عکس هدر از Supabase
-    if (typeof window.db !== 'undefined') {
-        window.db.from('settings').select('*').eq('id', 1).single().then(function(res) {
-            if (res.data && res.data.header_image) {
-                var headerLogo = document.querySelector('.header-logo-wrap img');
-                if (headerLogo) headerLogo.src = res.data.header_image;
-            }
-        }).catch(function(err) {
-            console.log('Settings load error:', err);
-        });
-    } else {
-        console.log('window.db is undefined - supabase-config.js not loaded');
-    }
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initializeStore);
