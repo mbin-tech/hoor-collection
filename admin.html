@@ -176,12 +176,12 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
 <script>
-var client = null;
+var db = null;
 
 if (typeof window.db !== 'undefined') {
-    client = window.db;
+    db = window.db;
 } else if (typeof window.supabase !== 'undefined') {
-    client = window.supabase.createClient(
+    db = window.supabase.createClient(
         'https://qcxtxuesbvuhraokyzyu.supabase.co',
         'sb_publishable_yCHUbgjbnsMNlZWlimYJQg_LlzkSpyE'
     );
@@ -201,10 +201,10 @@ async function login() {
     var pass = document.getElementById('loginPass').value;
     var errEl = document.getElementById('errBox');
     if (!email || !pass) { errEl.textContent = 'ایمیل و رمز را وارد کنید'; return; }
-    if (!client) { errEl.textContent = 'دیتابیس متصل نیست'; return; }
+    if (!db) { errEl.textContent = 'دیتابیس متصل نیست'; return; }
     errEl.textContent = '';
     toast('در حال ورود...');
-    var result = await client.auth.signInWithPassword({ email: email, password: pass });
+    var result = await db.auth.signInWithPassword({ email: email, password: pass });
     if (result.error) { errEl.textContent = result.error.message; return; }
     document.getElementById('loginBox').style.display = 'none';
     document.getElementById('mainPanel').style.display = 'block';
@@ -214,7 +214,7 @@ async function login() {
 }
 
 async function logout() {
-    if (client) await client.auth.signOut();
+    if (db) await db.auth.signOut();
     location.reload();
 }
 
@@ -239,8 +239,8 @@ function showPreview(input) {
 
 async function loadProducts() {
     var container = document.getElementById('productsContainer');
-    if (!client) { container.innerHTML = '<p class="empty">دیتابیس متصل نیست</p>'; return; }
-    var result = await client.from('products').select('*').order('created_at', { ascending: false });
+    if (!db) { container.innerHTML = '<p class="empty">دیتابیس متصل نیست</p>'; return; }
+    var result = await db.from('products').select('*').order('created_at', { ascending: false });
     if (result.error || !result.data || result.data.length === 0) {
         container.innerHTML = '<p class="empty">هنوز محصولی اضافه نشده</p>';
         return;
@@ -295,7 +295,7 @@ function clearForm() {
 }
 
 async function saveProduct() {
-    if (!client) { toast('دیتابیس متصل نیست'); return; }
+    if (!db) { toast('دیتابیس متصل نیست'); return; }
     var id = document.getElementById('editId').value;
     var name = document.getElementById('fName').value.trim();
     var category = document.getElementById('fCategory').value;
@@ -310,9 +310,9 @@ async function saveProduct() {
     if (fileInput.files && fileInput.files[0]) {
         var file = fileInput.files[0];
         var fname = 'img_' + Date.now() + '.' + file.name.split('.').pop();
-        var upload = await client.storage.from('products').upload(fname, file);
+        var upload = await db.storage.from('products').upload(fname, file);
         if (!upload.error) {
-            var publicUrl = client.storage.from('products').getPublicUrl(fname);
+            var publicUrl = db.storage.from('products').getPublicUrl(fname);
             imageUrl = publicUrl.data.publicUrl;
         }
     }
@@ -329,9 +329,9 @@ async function saveProduct() {
     
     var result;
     if (id) {
-        result = await client.from('products').update(data).eq('id', id);
+        result = await db.from('products').update(data).eq('id', id);
     } else {
-        result = await client.from('products').insert([data]);
+        result = await db.from('products').insert([data]);
     }
     
     if (result.error) { toast('خطا: ' + result.error.message); return; }
@@ -342,14 +342,14 @@ async function saveProduct() {
 
 async function removeProduct(id) {
     if (!confirm('حذف شود؟')) return;
-    await client.from('products').delete().eq('id', id);
+    await db.from('products').delete().eq('id', id);
     toast('🗑️ حذف شد');
     loadProducts();
 }
 
 async function loadSettings() {
-    if (!client) return;
-    var result = await client.from('settings').select('*').eq('id', 1).single();
+    if (!db) return;
+    var result = await db.from('settings').select('*').eq('id', 1).single();
     if (result.data) {
         document.getElementById('sHeroText').value = result.data.hero_text || '';
         document.getElementById('sHeroSub').value = result.data.hero_subtitle || '';
@@ -361,7 +361,7 @@ async function loadSettings() {
 }
 
 async function saveSettings() {
-    if (!client) { toast('دیتابیس متصل نیست'); return; }
+    if (!db) { toast('دیتابیس متصل نیست'); return; }
     var data = {
         hero_text: document.getElementById('sHeroText').value,
         hero_subtitle: document.getElementById('sHeroSub').value,
@@ -370,19 +370,19 @@ async function saveSettings() {
         address: document.getElementById('sAddress').value,
         instagram: document.getElementById('sInstagram').value
     };
-    var result = await client.from('settings').update(data).eq('id', 1);
+    var result = await db.from('settings').update(data).eq('id', 1);
     if (result.error) {
-        await client.from('settings').insert([Object.assign({ id: 1 }, data)]);
+        await db.from('settings').insert([Object.assign({ id: 1 }, data)]);
     }
     toast('✅ تنظیمات ذخیره شد');
 }
 
 window.addEventListener('load', async function() {
-    if (!client) {
+    if (!db) {
         document.getElementById('errBox').textContent = 'Supabase لود نشد. VPN را روشن کنید.';
         return;
     }
-    var session = await client.auth.getSession();
+    var session = await db.auth.getSession();
     if (session.data && session.data.session) {
         document.getElementById('loginBox').style.display = 'none';
         document.getElementById('mainPanel').style.display = 'block';
