@@ -143,6 +143,50 @@ try {
     favorites = [];
 }
 
+// ===== اتصال به Supabase =====
+var supabaseDb = null;
+function initSupabaseForStock() {
+    if (typeof window.db !== 'undefined' && window.db) {
+        supabaseDb = window.db;
+    } else if (typeof window.supabase !== 'undefined' && window.supabase.createClient) {
+        try {
+            supabaseDb = window.supabase.createClient(
+                'https://qcxtxuesbvuhraokyzyu.supabase.co',
+                'sb_publishable_yCHUbgjbnsMNlZWlimYJQg_LlzkSpyE'
+            );
+        } catch (e) {}
+    }
+}
+
+async function checkStockFromDB(productId) {
+    if (!supabaseDb) return null;
+    try {
+        var result = await supabaseDb.from('products').select('stock').eq('id', productId).single();
+        if (result.data && result.data.stock !== undefined) {
+            return result.data.stock;
+        }
+    } catch (e) {}
+    return null;
+}
+
+// ===== کم کردن موجودی از Supabase بعد از سفارش =====
+async function decreaseStockInDB() {
+    if (!supabaseDb) return;
+    for (var i = 0; i < cart.length; i++) {
+        var item = cart[i];
+        try {
+            var res = await supabaseDb.from('products').select('stock').eq('id', item.id).single();
+            if (res.data && res.data.stock !== undefined) {
+                var newStock = res.data.stock - item.qty;
+                if (newStock < 0) newStock = 0;
+                await supabaseDb.from('products').update({ stock: newStock }).eq('id', item.id);
+            }
+        } catch (e) {
+            console.log('Stock decrease error:', e);
+        }
+    }
+}
+
 function renderCategories() {
     var grid = document.getElementById('categoriesGrid');
     if (!grid) return;
@@ -246,10 +290,22 @@ function showToast(msg) {
 
 function saveCart() { localStorage.setItem('hoor_cart', JSON.stringify(cart)); }
 
-function addToCart(productId) {
+async function addToCart(productId) {
     var product = tempProducts.find(function(p) { return String(p.id) === String(productId); });
     if (!product) return;
-    if (product.stock <= 0) { showToast('این محصول اتمام موجودی است'); return; }
+
+    var dbStock = await checkStockFromDB(productId);
+    if (dbStock !== null) {
+        product.stock = dbStock;
+        if (dbStock <= 0) {
+            showToast('اتمام موجودی');
+            renderFeaturedProducts();
+            if (document.getElementById('allProductsPage').classList.contains('show')) renderAllProducts(currentFilter);
+            return;
+        }
+    }
+
+    if (product.stock <= 0) { showToast('اتمام موجودی'); return; }
 
     if (product.images && product.images.length > 1) {
         openColorModal(product);
@@ -282,13 +338,26 @@ function selectColorOption(index) {
     });
 }
 
-function confirmColorSelection() {
+async function confirmColorSelection() {
     if (window._selectedColorIndex === null) {
         showToast('لطفاً یک رنگ انتخاب کنید');
         return;
     }
     var product = window._currentColorProduct;
     if (!product) return;
+
+    var dbStock = await checkStockFromDB(product.id);
+    if (dbStock !== null) {
+        product.stock = dbStock;
+        if (dbStock <= 0) {
+            showToast('اتمام موجودی');
+            closeModal('colorModal');
+            renderFeaturedProducts();
+            if (document.getElementById('allProductsPage').classList.contains('show')) renderAllProducts(currentFilter);
+            return;
+        }
+    }
+
     var selectedImage = product.images[window._selectedColorIndex];
     addItemToCart(product, selectedImage);
     closeModal('colorModal');
@@ -611,7 +680,7 @@ function buildOrderText(paymentMethod) {
     return text;
 }
 
-function payWithTorobPay() {
+async function payWithTorobPay() {
     var province = document.getElementById('checkoutProvince').value.trim();
     var city = document.getElementById('checkoutCity').value.trim();
     var address = document.getElementById('checkoutAddress').value.trim();
@@ -622,11 +691,13 @@ function payWithTorobPay() {
     }
 
     var orderText = buildOrderText('ترب پی (پرداخت اقساطی)');
-    sendOrderToTelegram(orderText).then(function() {
+    sendOrderToTelegram(orderText).then(async function() {
+        await decreaseStockInDB();
         showToast('سفارش ثبت شد. انتقال به ترب پی...');
         cart = []; saveCart(); updateCartBar();
         setTimeout(function() { window.location.href = 'https://torobpay.com/pay/00287566'; }, 1500);
-    }).catch(function() {
+    }).catch(async function() {
+        await decreaseStockInDB();
         showToast('سفارش ثبت شد. انتقال به ترب پی...');
         cart = []; saveCart(); updateCartBar();
         setTimeout(function() { window.location.href = 'https://torobpay.com/pay/00287566'; }, 1500);
@@ -659,7 +730,7 @@ function copyCardNumber() {
     });
 }
 
-function confirmCardPayment() {
+async function confirmCardPayment() {
     if (!uploadedReceiptFile) {
         showToast('لطفاً ابتدا تصویر رسید پرداخت را بارگذاری کنید');
         return;
@@ -676,7 +747,8 @@ function confirmCardPayment() {
 
     var orderText = buildOrderText('کارت به کارت');
 
-    sendOrderToTelegram(orderText).then(function() {
+    sendOrderToTelegram(orderText).then(async function() {
+        await decreaseStockInDB();
         try {
             sendPhotoToTelegram(uploadedReceiptFile).catch(function() {});
         } catch (e) {}
@@ -694,7 +766,8 @@ function confirmCardPayment() {
                 btn.innerHTML = '<span>✅</span> تایید و ثبت سفارش';
             }
         }, 5000);
-    }).catch(function() {
+    }).catch(async function() {
+        await decreaseStockInDB();
         setTimeout(function() {
             showToast('سفارش ثبت شد ✓ پس از بررسی رسید، ارسال انجام می‌شود');
             cart = [];
@@ -715,6 +788,7 @@ function payWithZarinpal() { showToast('درگاه زرین‌پال در حال
 
 function initializeStore() {
     if (slidesCount > 0) { updateDots(); startSliderTimer(); }
+    initSupabaseForStock();
     renderCategories();
     renderFeaturedProducts();
     updateCartBar();
