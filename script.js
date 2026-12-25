@@ -123,13 +123,7 @@ var tempCategories = [
     { id: 6, name: 'بلوز', icon: 'cat-bloooz.png' }
 ];
 
-var tempProducts = [
-    { id: "1", name: 'کت آهویی', category: 'هودی و کت', price: 4980000, old_price: null, img: 'kat-ahooi-1.jpg', images: ['kat-ahooi-1.jpg'], stock: 3, description: 'فری سایز تا ۴۴' },
-    { id: "2", name: 'کت کابوی', category: 'هودی و کت', price: 5100000, old_price: null, img: 'kat-cowboy-1.jpg', images: ['kat-cowboy-1.jpg'], stock: 3, description: 'قد ۶۰ - فری سایز تا ۴۴' },
-    { id: "3", name: 'بافت', category: 'بلوز', price: 3980000, old_price: null, img: 'bafte-1.jpg', images: ['bafte-1.jpg', 'bafte-2.jpg', 'bafte-3.jpg', 'bafte-4.jpg', 'bafte-5.jpg'], stock: 1, description: 'قد ۵۶ - فری سایز 34 تا ۴۴' },
-    { id: "4", name: 'دورس', category: 'دورس', price: 3980000, old_price: null, img: 'doores-1.jpg', images: ['doores-1.jpg','doores-2.jpg', 'doores-3.jpg', 'doores-4.jpg', 'doores-5.jpg'], stock: 1, description: '' },
-    { id: "5", name: 'تل پرادا', category: 'اکسسوری', price: 480000, old_price: null, img: 'telle-parada-1.jpg', images: ['telle-parada-1.jpg'], stock: 11, description: 'تزئین مو' }
-];
+var tempProducts = []; // از Supabase پر می‌شود
 
 var currentFilter = 'all';
 var cart = [];
@@ -143,9 +137,8 @@ try {
     favorites = [];
 }
 
-// ===== اتصال به Supabase =====
 var supabaseDb = null;
-function initSupabaseForStock() {
+function initSupabase() {
     if (typeof window.db !== 'undefined' && window.db) {
         supabaseDb = window.db;
     } else if (typeof window.supabase !== 'undefined' && window.supabase.createClient) {
@@ -158,32 +151,29 @@ function initSupabaseForStock() {
     }
 }
 
-async function checkStockFromDB(productId) {
-    if (!supabaseDb) return null;
-    try {
-        var result = await supabaseDb.from('products').select('stock').eq('id', productId).single();
-        if (result.data && result.data.stock !== undefined) {
-            return result.data.stock;
-        }
-    } catch (e) {}
-    return null;
-}
-
-// ===== کم کردن موجودی از Supabase بعد از سفارش =====
-async function decreaseStockInDB() {
+async function loadProductsFromDB() {
     if (!supabaseDb) return;
-    for (var i = 0; i < cart.length; i++) {
-        var item = cart[i];
-        try {
-            var res = await supabaseDb.from('products').select('stock').eq('id', item.id).single();
-            if (res.data && res.data.stock !== undefined) {
-                var newStock = res.data.stock - item.qty;
-                if (newStock < 0) newStock = 0;
-                await supabaseDb.from('products').update({ stock: newStock }).eq('id', item.id);
-            }
-        } catch (e) {
-            console.log('Stock decrease error:', e);
+    try {
+        var result = await supabaseDb.from('products').select('*').eq('active', true).order('created_at', { ascending: false });
+        if (result.data && result.data.length > 0) {
+            tempProducts = result.data.map(function(p) {
+                var imgs = [];
+                if (p.image) imgs.push(p.image);
+                return {
+                    id: p.id,
+                    name: p.name,
+                    category: p.category,
+                    price: p.price,
+                    old_price: p.old_price || null,
+                    img: p.image || 'logo.jpg',
+                    images: imgs,
+                    stock: p.stock || 0,
+                    description: p.description || ''
+                };
+            });
         }
+    } catch (e) {
+        console.log('Load products error:', e);
     }
 }
 
@@ -290,21 +280,9 @@ function showToast(msg) {
 
 function saveCart() { localStorage.setItem('hoor_cart', JSON.stringify(cart)); }
 
-async function addToCart(productId) {
+function addToCart(productId) {
     var product = tempProducts.find(function(p) { return String(p.id) === String(productId); });
     if (!product) return;
-
-    var dbStock = await checkStockFromDB(productId);
-    if (dbStock !== null) {
-        product.stock = dbStock;
-        if (dbStock <= 0) {
-            showToast('اتمام موجودی');
-            renderFeaturedProducts();
-            if (document.getElementById('allProductsPage').classList.contains('show')) renderAllProducts(currentFilter);
-            return;
-        }
-    }
-
     if (product.stock <= 0) { showToast('اتمام موجودی'); return; }
 
     if (product.images && product.images.length > 1) {
@@ -338,26 +316,13 @@ function selectColorOption(index) {
     });
 }
 
-async function confirmColorSelection() {
+function confirmColorSelection() {
     if (window._selectedColorIndex === null) {
         showToast('لطفاً یک رنگ انتخاب کنید');
         return;
     }
     var product = window._currentColorProduct;
     if (!product) return;
-
-    var dbStock = await checkStockFromDB(product.id);
-    if (dbStock !== null) {
-        product.stock = dbStock;
-        if (dbStock <= 0) {
-            showToast('اتمام موجودی');
-            closeModal('colorModal');
-            renderFeaturedProducts();
-            if (document.getElementById('allProductsPage').classList.contains('show')) renderAllProducts(currentFilter);
-            return;
-        }
-    }
-
     var selectedImage = product.images[window._selectedColorIndex];
     addItemToCart(product, selectedImage);
     closeModal('colorModal');
@@ -680,6 +645,23 @@ function buildOrderText(paymentMethod) {
     return text;
 }
 
+async function decreaseStockInDB() {
+    if (!supabaseDb) return;
+    for (var i = 0; i < cart.length; i++) {
+        var item = cart[i];
+        try {
+            var res = await supabaseDb.from('products').select('stock').eq('id', item.id).single();
+            if (res.data && res.data.stock !== undefined) {
+                var newStock = res.data.stock - item.qty;
+                if (newStock < 0) newStock = 0;
+                await supabaseDb.from('products').update({ stock: newStock }).eq('id', item.id);
+            }
+        } catch (e) {
+            console.log('Stock decrease error:', e);
+        }
+    }
+}
+
 async function payWithTorobPay() {
     var province = document.getElementById('checkoutProvince').value.trim();
     var city = document.getElementById('checkoutCity').value.trim();
@@ -786,9 +768,10 @@ async function confirmCardPayment() {
 
 function payWithZarinpal() { showToast('درگاه زرین‌پال در حال راه‌اندازی است...'); }
 
-function initializeStore() {
+async function initializeStore() {
     if (slidesCount > 0) { updateDots(); startSliderTimer(); }
-    initSupabaseForStock();
+    initSupabase();
+    await loadProductsFromDB();
     renderCategories();
     renderFeaturedProducts();
     updateCartBar();
