@@ -176,18 +176,21 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
 <script>
-var db = null;
-
-if (typeof window.db !== 'undefined') {
-    db = window.db;
-} else if (typeof window.supabase !== 'undefined') {
-    db = window.supabase.createClient(
-        'https://qcxtxuesbvuhraokyzyu.supabase.co',
-        'sb_publishable_yCHUbgjbnsMNlZWlimYJQg_LlzkSpyE'
-    );
-}
-
+var db = window.db || null;
 var currentEditId = null;
+
+if (window.supabase && window.db === undefined) {
+    // اگر supabase-config.js بارگذاری نشده بود، خودمان بسازیم
+    try {
+        window.db = window.supabase.createClient(
+            'https://qcxtxuesbvuhraokyzyu.supabase.co',
+            'sb_publishable_yCHUbgjbnsMNlZWlimYJQg_LlzkSpyE'
+        );
+        db = window.db;
+    } catch (e) {
+        console.log('Supabase init error:', e);
+    }
+}
 
 function toast(msg) {
     var t = document.getElementById('toastBox');
