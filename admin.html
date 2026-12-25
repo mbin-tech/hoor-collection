@@ -173,24 +173,46 @@
 
 <div class="toast" id="toastBox"></div>
 
+<!-- کتابخانه Supabase از CDN -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js"></script>
 <script>
-var db = window.db || null;
-var currentEditId = null;
+// صبر می‌کنیم تا کتابخانه لود شود، سپس کلاینت را می‌سازیم
+var db = null;
+var initAttempts = 0;
 
-if (window.supabase && window.db === undefined) {
-    // اگر supabase-config.js بارگذاری نشده بود، خودمان بسازیم
-    try {
-        window.db = window.supabase.createClient(
+function initSupabase() {
+    initAttempts++;
+    if (typeof window.supabase !== 'undefined' && window.supabase.createClient) {
+        db = window.supabase.createClient(
             'https://qcxtxuesbvuhraokyzyu.supabase.co',
             'sb_publishable_yCHUbgjbnsMNlZWlimYJQg_LlzkSpyE'
         );
-        db = window.db;
-    } catch (e) {
-        console.log('Supabase init error:', e);
+        console.log('Supabase initialized successfully');
+        checkSession();
+    } else if (initAttempts < 20) {
+        setTimeout(initSupabase, 500);
+    } else {
+        document.getElementById('errBox').textContent = 'Supabase لود نشد. VPN را روشن کنید.';
     }
 }
+
+async function checkSession() {
+    try {
+        var session = await db.auth.getSession();
+        if (session.data && session.data.session) {
+            document.getElementById('loginBox').style.display = 'none';
+            document.getElementById('mainPanel').style.display = 'block';
+            loadProducts();
+            loadSettings();
+        }
+    } catch (e) {
+        console.log('Session check error:', e);
+    }
+}
+
+window.addEventListener('load', initSupabase);
+
+var currentEditId = null;
 
 function toast(msg) {
     var t = document.getElementById('toastBox');
@@ -379,20 +401,6 @@ async function saveSettings() {
     }
     toast('✅ تنظیمات ذخیره شد');
 }
-
-window.addEventListener('load', async function() {
-    if (!db) {
-        document.getElementById('errBox').textContent = 'Supabase لود نشد. VPN را روشن کنید.';
-        return;
-    }
-    var session = await db.auth.getSession();
-    if (session.data && session.data.session) {
-        document.getElementById('loginBox').style.display = 'none';
-        document.getElementById('mainPanel').style.display = 'block';
-        loadProducts();
-        loadSettings();
-    }
-});
 </script>
 </body>
 </html>
